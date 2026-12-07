@@ -1,0 +1,47 @@
+---
+// Heading on the left, content on the right. On a phone they stack.
+interface Props {
+  title: string;
+  id?: string;
+  tone?: "white" | "blue" | "pale";
+  ruled?: boolean; // line above, for two white sections in a row
+}
+const { title, id, tone = "white", ruled = false } = Astro.props;
+---
+
+<section id={id} class:list={[tone]}>
+  <div class="wrap">
+    <div class:list={["cols", ruled && "ruled"]}>
+      <h2>{title}</h2>
+      <div class="body">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .blue {
+    background: var(--color-brand-100);
+  }
+  .pale {
+    background: var(--color-brand-50);
+  }
+  .cols {
+    display: grid;
+    gap: 1.75rem;
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+  .ruled {
+    border-top: 1px solid var(--color-rule);
+  }
+  .body {
+    min-width: 0;
+  }
+  @media (min-width: 900px) {
+    .cols {
+      grid-template-columns: 1fr 2.6fr;
+      gap: 4rem;
+    }
+  }
+</style>

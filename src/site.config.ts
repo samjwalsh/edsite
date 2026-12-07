@@ -1,29 +1,51 @@
-// Single source of truth for business details. Everything placeholder-ish lives here.
+// Single source of truth for business details.
 
 export const site = {
-  url: "https://example.com",
-  name: "Business Name Loss Assessors",
-  shortName: "Business Name",
-  tagline: "Independent loss assessors working for you, not your insurer.",
+  // Set to true only when the site is on its real domain and the content has been signed off.
+  // While false, every page is noindex so the staging copy can't compete with the real domain.
+  live: false,
+
+  url: "https://claimmanagementservices.ie",
+  name: "Claim Management Services",
+  legalName: "Edmond Walsh",
+  tagline: "Loss assessor in Wicklow, covering all of Ireland",
   description:
-    "Independent loss assessors handling fire, flood, storm and burglary insurance claims for homeowners and businesses.",
+    "Loss assessor based in Kilpedder, Co. Wicklow. We prepare property insurance claims and negotiate them with your insurer, for homes and businesses across Ireland.",
 
-  phone: "+353 1 234 5678", // display format
-  phoneHref: "tel:+35312345678", // dialable format
-  email: "info@example.com",
+  phone: "01 524 2980",
+  phoneHref: "tel:+35315242980",
+  mobile: "087 912 2270",
+  mobileHref: "tel:+353879122270",
+  email: "info@claimmanagementservices.ie",
 
-  // Shown in the footer and used for LocalBusiness structured data. Leave fields "" to omit.
   address: {
-    street: "",
-    locality: "Dublin",
-    region: "Co. Dublin",
+    street: "Johnstown Avenue, Kilpedder",
+    locality: "Kilpedder",
+    region: "Co. Wicklow",
     postalCode: "",
     country: "IE",
   },
-  hours: "Mon–Fri 9:00–17:30, emergency calls 24/7",
+  hours: "", // e.g. "Mon–Fri 9am–5.30pm". Hidden while empty.
 
-  // Trust signals shown in the footer/about page, e.g. memberships, authorisation numbers.
-  credentials: [] as string[],
+  // Wording is fixed by Regulation 71(4) of S.I. 81/2025 and must not have anything added to it.
+  regulatoryStatement: "Edmond Walsh, trading as Claim Management Services is regulated by the Central Bank of Ireland",
+  centralBankRef: "C48645",
+  centralBankUrl: "https://registers.centralbank.ie/FirmDataPage.aspx?firmReferenceNumber=C48645",
+
+  // Regulation 68 requires a schedule of fees on the website. The build fails if live is true and this is empty.
+  fees: [
+    { service: "First call and visit", fee: "No charge" },
+    {
+      service: "Preparing and negotiating an insurance claim",
+      fee: "10% of the settlement, plus VAT",
+      notes: "Due once the claim is settled. If the claim is refused, you owe nothing.",
+    },
+  ] as { service: string; fee: string; notes?: string }[],
+
+  sameAs: [
+    "https://www.facebook.com/claimmanagementservices",
+    "https://registers.centralbank.ie/FirmDataPage.aspx?firmReferenceNumber=C48645",
+  ],
 
   // Umami analytics. Leave websiteId empty to disable tracking.
   analytics: {
@@ -32,10 +54,18 @@ export const site = {
   },
 };
 
+if (site.live && site.fees.length === 0) {
+  throw new Error(
+    "site.fees is empty: a fee schedule must be published before the site goes live (S.I. 81/2025, reg. 68).",
+  );
+}
+
 export const nav = [
-  { href: "/services", label: "Services" },
-  { href: "/areas", label: "Areas" },
-  { href: "/blog", label: "Advice" },
+  { href: "/services", label: "Claims" },
+  { href: "/who-we-help", label: "Who we help" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/fees", label: "Fees" },
+  { href: "/guides", label: "Guides" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

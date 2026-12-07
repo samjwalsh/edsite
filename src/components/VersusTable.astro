@@ -1,0 +1,52 @@
+---
+import { versus } from "../data/content";
+---
+
+<table>
+  <thead>
+    <tr>
+      <td></td>
+      <th scope="col">Us, your loss assessor</th>
+      <th scope="col">The insurer's loss adjuster</th>
+    </tr>
+  </thead>
+  <tbody>
+    {versus.map((v) => (
+      <tr>
+        <th scope="row">{v.q}</th>
+        <td>{v.assessor}</td>
+        <td>{v.adjuster}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    line-height: 1.4;
+  }
+  th,
+  td {
+    padding: 1rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+  }
+  tbody tr > * {
+    border-top: 1px solid var(--color-rule);
+  }
+  tr > :first-child {
+    padding-left: 0;
+  }
+  thead th {
+    font-weight: 700;
+  }
+  tr > :nth-child(2) {
+    border-color: #3c5b7a;
+    background: var(--color-brand-900);
+    color: #fff;
+    font-weight: 700;
+  }
+</style>

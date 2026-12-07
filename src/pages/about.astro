@@ -1,0 +1,37 @@
+---
+import ProseLayout from "../layouts/ProseLayout.astro";
+import { site } from "../site.config";
+---
+
+<ProseLayout
+  title="About us"
+  description="Claim Management Services is a small loss assessing firm in Kilpedder, Co. Wicklow, handling insurance claims for policyholders since 2008."
+  heading="A small firm, on your side of the claim"
+  summary="Claim Management Services has handled insurance claims for policyholders since 2008, from our base in Kilpedder, Co. Wicklow."
+  photo="valley"
+>
+  <h2>Personal service</h2>
+  <p>
+    It's the reason most people choose us. The person who takes your call is the person who visits, reads your policy,
+    prepares the claim and sits down with the loss adjuster. You won't have to explain it all again to someone new.
+  </p>
+
+  <h2>Where our work comes from</h2>
+  <p>
+    Mostly from people who have seen us work: insurance brokers, contractors, professional firms and past clients. If
+    that's you, see <a href="/who-we-help/brokers">how referrals work</a>. We don't take commission or referral fees.
+  </p>
+
+  <h2>Who can help with the rest</h2>
+  <p>
+    We don't carry out repairs. If you need a building made safe, dried out or inspected, we can suggest people to call.
+    Who you use is up to you.
+  </p>
+
+  <h2>Check us out</h2>
+  <p>
+    Handling claims for policyholders is a regulated activity in Ireland, so look up anyone you're thinking of
+    appointing. Our entry on the Central Bank register is under reference{" "}
+    <a href={site.centralBankUrl}>{site.centralBankRef}</a>.
+  </p>
+</ProseLayout>

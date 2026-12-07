@@ -1,0 +1,31 @@
+---
+import ProseLayout from "../layouts/ProseLayout.astro";
+import { site } from "../site.config";
+---
+
+<ProseLayout
+  title="Regulation and complaints"
+  description="Regulatory details for Claim Management Services and how to make a complaint."
+  heading="Regulation and complaints"
+>
+  <h2>Regulation</h2>
+  <p>
+    Edmond Walsh is registered as an insurance intermediary under the European Union (Insurance Distribution)
+    Regulations 2018. You can check the entry on the <a href={site.centralBankUrl}>Central Bank register</a>, reference{" "}
+    {site.centralBankRef}.
+  </p>
+  <h2>Making a complaint</h2>
+  <p>
+    If something has gone wrong, call {site.phone}, email <a href={`mailto:${site.email}`}>{site.email}</a> or write to{" "}
+    {site.address.street}, {site.address.region}.
+  </p>
+  <ul>
+    <li>You'll get a written acknowledgement within 5 working days.</li>
+    <li>You'll get an update at least every 20 working days until it is resolved.</li>
+    <li>We will try to resolve it within 40 working days.</li>
+  </ul>
+  <p>
+    If you're not satisfied with the outcome, or 40 working days have passed, you can bring the complaint to the{" "}
+    <a href="https://www.fspo.ie">Financial Services and Pensions Ombudsman</a>. The service is free.
+  </p>
+</ProseLayout>

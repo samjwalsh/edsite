@@ -1,0 +1,88 @@
+---
+import ProseLayout from "../layouts/ProseLayout.astro";
+import WeighItUp from "../components/WeighItUp.astro";
+import { site } from "../site.config";
+---
+
+<ProseLayout
+  title="Loss assessor fees"
+  description="What Claim Management Services charges: 10% of the settlement plus VAT, due once the claim is settled. With a worked example."
+  heading="Fees"
+  summary="10% of the settlement plus value added tax (VAT). You pay it, not your insurer, so it comes out of what you receive."
+>
+  <h2>Schedule of fees</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Fee</th>
+      </tr>
+    </thead>
+    <tbody>
+      {site.fees.map((f) => (
+        <tr>
+          <td>{f.service}</td>
+          <td>
+            <strong>{f.fee}</strong>
+            {f.notes && (
+              <>
+                <br />
+                {f.notes}
+              </>
+            )}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>We'll give you the fee in writing before you appoint us.</p>
+
+  <h2>An example</h2>
+  <table>
+    <tbody>
+      <tr>
+        <td>Your insurer pays</td>
+        <td class="num">€20,000</td>
+      </tr>
+      <tr>
+        <td>Our fee, 10%</td>
+        <td class="num">€2,000</td>
+      </tr>
+      <tr>
+        <td>VAT at 23%</td>
+        <td class="num">€460</td>
+      </tr>
+      <tr>
+        <td>
+          <strong>You keep</strong>
+        </td>
+        <td class="num">
+          <strong>€17,540</strong>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Does the insurer pay any of it?</h2>
+  <p>
+    Normally no. Home policies often cover architects' and surveyors' fees for the repair work, but they usually exclude
+    the cost of preparing the claim, which is what a loss assessor does.
+  </p>
+
+  <h2>Questions to ask any loss assessor</h2>
+  <ul>
+    <li>Is the fee a percentage, and of what exactly: the whole settlement, or only part of it?</li>
+    <li>Is VAT included?</li>
+    <li>What do I owe if the claim is refused, or if I change my mind?</li>
+    <li>When is the fee due if the insurer holds back part of the payment?</li>
+    <li>Are you on the Central Bank register, and under what name?</li>
+  </ul>
+  <WeighItUp slot="after" />
+</ProseLayout>
+
+<style>
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

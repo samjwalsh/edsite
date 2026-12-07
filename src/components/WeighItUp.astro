@@ -1,0 +1,41 @@
+---
+// Regulation 80(c) of S.I. 81/2025: where benefits are advertised, the risks go alongside in equally large type.
+import Section from "./Section.astro";
+---
+
+<Section title="Is a loss assessor worth it?" tone="blue">
+  <div class="sides">
+    <div>
+      <h3>It usually helps when</h3>
+      <ul>
+        <li>The damage is extensive, or you have had to move out.</li>
+        <li>The insurer has sent a loss adjuster and you want someone on your side.</li>
+        <li>The offer looks low, or part of the claim has been refused.</li>
+        <li>You don't have the time or energy to price, document and argue it yourself.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Weigh up first</h3>
+      <ul>
+        <li>You pay the fee yourself, so it reduces what you're left with.</li>
+        <li>Nobody can guarantee a higher settlement. Your policy sets the limit.</li>
+        <li>You can make the claim yourself. For a small, simple one that is often the better choice.</li>
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .sides {
+    display: grid;
+    gap: 2rem 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  ul {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+</style>

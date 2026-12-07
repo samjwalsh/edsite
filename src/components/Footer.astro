@@ -1,72 +1,128 @@
 ---
 import { getCollection } from "astro:content";
+import Logo from "./Logo.astro";
 import { site } from "../site.config";
 
-const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
-const areas = (await getCollection("areas")).sort((a, b) => a.data.order - b.data.order);
-const { street, locality, region, postalCode } = site.address;
-const address = [street, locality, region, postalCode].filter(Boolean).join(", ");
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+const services = (await getCollection("services")).sort(byOrder);
+const clients = (await getCollection("clients")).sort(byOrder);
+const areas = (await getCollection("areas")).sort(byOrder);
 ---
 
-<footer class="bg-brand-900 pb-24 text-brand-100 md:pb-0">
-  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
-    <div>
-      <p class="text-lg font-bold text-white">{site.name}</p>
-      <p class="mt-2 text-sm">{site.tagline}</p>
-      {site.credentials.length > 0 && (
-        <ul class="mt-4 space-y-1 text-xs">
-          {site.credentials.map((c) => (
-            <li>{c}</li>
-          ))}
-        </ul>
-      )}
-    </div>
-
-    <div>
-      <p class="font-semibold text-white">Contact</p>
-      <ul class="mt-2 space-y-1 text-sm">
-        <li>
-          <a href={site.phoneHref} class="hover:text-white">
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <Logo light />
+        <p>
+          {site.address.street}
+          <br />
+          {site.address.region}
+        </p>
+        <p>
+          <a href={site.phoneHref} data-umami-event="call" data-umami-event-place="footer">
             {site.phone}
           </a>
-        </li>
-        <li>
-          <a href={`mailto:${site.email}`} class="hover:text-white">
+          <br />
+          <a href={site.mobileHref} data-umami-event="call" data-umami-event-place="footer-mobile">
+            {site.mobile}
+          </a>
+          <br />
+          <a href={`mailto:${site.email}`} data-umami-event="email">
             {site.email}
           </a>
-        </li>
-        {address && <li>{address}</li>}
-        <li>{site.hours}</li>
-      </ul>
-    </div>
-
-    <div>
-      <p class="font-semibold text-white">Services</p>
-      <ul class="mt-2 space-y-1 text-sm">
-        {services.map((s) => (
+        </p>
+        {site.hours && <p>{site.hours}</p>}
+      </div>
+      <div class="claims">
+        <h2>Claims</h2>
+        <ul>
+          {services.map((s) => (
+            <li>
+              <a href={`/services/${s.id}`}>{s.data.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>Who we help</h2>
+        <ul>
+          {clients.map((c) => (
+            <li>
+              <a href={`/who-we-help/${c.id}`}>{c.data.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>More</h2>
+        <ul>
+          {areas.map((a) => (
+            <li>
+              <a href={`/areas/${a.id}`}>Loss assessor in {a.data.title}</a>
+            </li>
+          ))}
           <li>
-            <a href={`/services/${s.id}`} class="hover:text-white">
-              {s.data.title}
-            </a>
+            <a href="/areas">Areas covered</a>
           </li>
-        ))}
-      </ul>
-    </div>
-
-    <div>
-      <p class="font-semibold text-white">Areas covered</p>
-      <ul class="mt-2 space-y-1 text-sm">
-        {areas.map((a) => (
           <li>
-            <a href={`/areas/${a.id}`} class="hover:text-white">
-              {a.data.title}
-            </a>
+            <a href="/fees">Fees</a>
           </li>
-        ))}
-      </ul>
+          <li>
+            <a href="/complaints">Regulation and complaints</a>
+          </li>
+          <li>
+            <a href="/privacy">Privacy</a>
+          </li>
+        </ul>
+      </div>
     </div>
-  </div>
-  <div class="border-t border-white/10 py-4 text-center text-xs">
-    © {new Date().getFullYear()} {site.name}
+    <p class="reg">{site.regulatoryStatement}</p>
   </div>
 </footer>
+
+<style>
+  footer {
+    background: var(--color-brand-900);
+    color: #fff;
+  }
+  .cols {
+    display: grid;
+    gap: 2.25rem 3rem;
+    padding-block: 3.5rem 2.5rem;
+  }
+  .cols p {
+    margin-top: 1.1rem;
+  }
+  h2 {
+    margin-bottom: 0.6rem;
+    color: #fff;
+    font-size: 1.375rem;
+  }
+  li a {
+    display: inline-block;
+    padding-block: 0.2rem;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .claims ul {
+    columns: 2;
+    column-gap: 1.5rem;
+  }
+  .reg {
+    padding-block: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.25);
+  }
+  @media (min-width: 640px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1000px) {
+    .cols {
+      grid-template-columns: 1.3fr 1.5fr 0.9fr 1fr;
+    }
+  }
+</style>

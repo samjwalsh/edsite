@@ -1,0 +1,50 @@
+---
+// Compact grid of links, each with a line of text.
+interface Props {
+  items: { href: string; title: string; text: string }[];
+  brief?: boolean; // on a phone, show only the names in two columns
+}
+const { items, brief = false } = Astro.props;
+---
+
+<ul class:list={[brief && "brief"]}>
+  {items.map((item) => (
+    <li>
+      <a href={item.href}>{item.title}</a>
+      <p>{item.text}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+    gap: 1.4rem 2.25rem;
+    line-height: 1.5;
+  }
+  a {
+    color: var(--color-brand-600);
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (max-width: 599px) {
+    .brief {
+      grid-template-columns: 1fr 1fr;
+      gap: 0 1.25rem;
+    }
+    .brief a {
+      display: block;
+      padding-block: 0.6rem;
+      font-size: 1.0625rem;
+      line-height: 1.3;
+    }
+    .brief p {
+      display: none;
+    }
+  }
+</style>

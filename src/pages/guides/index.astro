@@ -1,0 +1,62 @@
+---
+import { getCollection } from "astro:content";
+import Faq from "../../components/Faq.astro";
+import PageTop from "../../components/PageTop.astro";
+import Section from "../../components/Section.astro";
+import SpeakToUs from "../../components/SpeakToUs.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Guides to property insurance claims in Ireland"
+  description="Plain-English guides to home insurance claims in Ireland: your rights, retentions, underinsurance, refused claims and what to do after a fire or leak."
+>
+  <PageTop
+    heading="Guides to claiming in Ireland"
+    summary="What the rules say, what to do first and what to watch for."
+  />
+  <ul class="wrap">
+    {guides.map((g) => (
+      <li>
+        <a href={`/guides/${g.id}`}>
+          <h2>{g.data.title}</h2>
+          <p>{g.data.summary}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <Section title="Common questions" tone="blue">
+    <Faq />
+  </Section>
+  <SpeakToUs />
+</BaseLayout>
+
+<style>
+  ul {
+    padding-bottom: clamp(3rem, 6vw, 5.5rem);
+  }
+  a {
+    display: grid;
+    gap: 0.4rem 4rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    text-wrap: pretty;
+  }
+  a:hover h2 {
+    color: var(--color-brand-600);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+  @media (min-width: 900px) {
+    a {
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+</style>

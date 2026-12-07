@@ -1,0 +1,48 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import ProseLayout from "../../layouts/ProseLayout.astro";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("guides", ({ data }) => !data.draft);
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: guide }));
+}
+type Props = CollectionEntry<"guides">;
+
+const guide = Astro.props;
+const { Content } = await render(guide);
+const { title, description, summary, pubDate, updatedDate } = guide.data;
+const fmt = new Intl.DateTimeFormat("en-IE", { dateStyle: "long" });
+const business = { "@id": new URL("/#business", Astro.site).href };
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    datePublished: pubDate.toISOString(),
+    dateModified: (updatedDate ?? pubDate).toISOString(),
+    author: business,
+    publisher: business,
+    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  },
+];
+---
+
+<ProseLayout
+  title={title}
+  description={description}
+  heading={title}
+  summary={summary}
+  crumb={{ href: "/guides", label: "Guides" }}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <p slot="meta" class="mt-5">
+    {updatedDate ? "Updated" : "Published"}{" "}
+    <time datetime={(updatedDate ?? pubDate).toISOString()}>{fmt.format(updatedDate ?? pubDate)}</time>
+  </p>
+  <Content />
+  <hr />
+  <p>This guide is general information, not legal advice. Your own policy wording decides what is covered.</p>
+</ProseLayout>

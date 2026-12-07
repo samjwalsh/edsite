@@ -1,0 +1,28 @@
+---
+// Heading block for pages that aren't long text.
+interface Props {
+  heading: string;
+  summary?: string;
+}
+const { heading, summary } = Astro.props;
+---
+
+<div class="wrap">
+  <h1>{heading}</h1>
+  {summary && <p>{summary}</p>}
+</div>
+
+<style>
+  div {
+    padding-block: clamp(1.25rem, 3vw, 2.75rem) clamp(2rem, 4vw, 3.25rem);
+  }
+  h1 {
+    max-width: 56rem;
+  }
+  p {
+    max-width: 44rem;
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+</style>

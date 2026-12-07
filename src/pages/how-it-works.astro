@@ -1,0 +1,66 @@
+---
+import ClaimStages from "../components/ClaimStages.astro";
+import Faq from "../components/Faq.astro";
+import PageTop from "../components/PageTop.astro";
+import Photo from "../components/Photo.astro";
+import Section from "../components/Section.astro";
+import SpeakToUs from "../components/SpeakToUs.astro";
+import Steps from "../components/Steps.astro";
+import VersusTable from "../components/VersusTable.astro";
+import WeighItUp from "../components/WeighItUp.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="How it works"
+  description="What happens when you appoint a loss assessor in Ireland, from the first call to the settlement, and how we differ from the insurer's loss adjuster."
+>
+  <PageTop
+    heading="How it works"
+    summary="We do the preparing and negotiating. You stay in charge of the decisions, and nothing is accepted without your say."
+  />
+  <Photo name="papers" width={2200} height={700} eager class="band" />
+  <Section title="From first call to settlement">
+    <Steps />
+  </Section>
+  <Section title="What helps us most" ruled>
+    <ul class="have">
+      <li>Your policy booklet and schedule</li>
+      <li>Photos and video of the damage, and of the property before it</li>
+      <li>Letters and emails from the insurer or its loss adjuster</li>
+      <li>Quotes, invoices and receipts</li>
+    </ul>
+    <p>Don't have them all? Call anyway. We can work out what's missing together.</p>
+  </Section>
+  <ClaimStages />
+  <Section title="Assessor or adjuster?">
+    <VersusTable />
+    <p>
+      <a class="text-link" href="/guides/loss-assessor-vs-loss-adjuster">
+        More on the difference
+      </a>
+    </p>
+  </Section>
+  <WeighItUp />
+  <Section title="Common questions">
+    <Faq />
+  </Section>
+  <SpeakToUs />
+</BaseLayout>
+
+<style>
+  .band {
+    width: 100%;
+    height: clamp(13rem, 27vw, 25rem);
+    object-fit: cover;
+  }
+  .have {
+    display: grid;
+    gap: 0.6rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  p {
+    margin-top: 1.25rem;
+  }
+</style>

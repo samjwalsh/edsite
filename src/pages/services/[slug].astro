@@ -1,7 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import ProseLayout from "../../layouts/ProseLayout.astro";
-import { site } from "../../site.config";
+import WeighItUp from "../../components/WeighItUp.astro";
 
 export async function getStaticPaths() {
   const services = await getCollection("services");
@@ -11,25 +11,31 @@ type Props = CollectionEntry<"services">;
 
 const service = Astro.props;
 const { Content } = await render(service);
+const { title, seoTitle, description, summary, label, photo } = service.data;
 
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: service.data.title,
-    description: service.data.description,
+    name: seoTitle,
+    alternateName: label,
+    description,
     serviceType: "Loss assessment",
+    areaServed: { "@type": "Country", name: "Ireland" },
     provider: { "@id": new URL("/#business", Astro.site).href },
   },
 ];
 ---
 
 <ProseLayout
-  title={service.data.title}
-  description={service.data.description}
-  heading={service.data.title}
-  eyebrow={site.shortName}
+  title={seoTitle}
+  description={description}
+  heading={title}
+  summary={summary}
+  photo={photo}
+  crumb={{ href: "/services", label: "Claims" }}
   jsonLd={jsonLd}
 >
   <Content />
+  <WeighItUp slot="after" />
 </ProseLayout>

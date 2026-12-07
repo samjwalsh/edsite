@@ -1,131 +1,254 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CallButton from "../components/CallButton.astro";
+import ClaimStages from "../components/ClaimStages.astro";
+import EnquiryForm from "../components/EnquiryForm.astro";
+import Faq from "../components/Faq.astro";
+import LinkList from "../components/LinkList.astro";
+import Photo from "../components/Photo.astro";
+import Section from "../components/Section.astro";
+import SpeakToUs from "../components/SpeakToUs.astro";
+import Steps from "../components/Steps.astro";
+import VersusTable from "../components/VersusTable.astro";
+import { feeSummary, problems, reviews, weigh } from "../data/content";
 import { site } from "../site.config";
 
-const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
-const areas = (await getCollection("areas")).sort((a, b) => a.data.order - b.data.order);
-const posts = (await getCollection("blog", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
-
-const steps = [
-  {
-    title: "Call us",
-    body: "Tell us what happened. We'll advise on immediate steps to protect your property and your claim.",
-  },
-  { title: "We assess the loss", body: "We inspect the damage, gather evidence and prepare a fully documented claim." },
-  { title: "We negotiate", body: "We deal with your insurer and their loss adjuster so you don't have to." },
-  {
-    title: "You get settled",
-    body: "We push for a fair settlement and help get your home or business back to normal.",
-  },
-];
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+const services = (await getCollection("services", ({ data }) => !data.problem)).sort(byOrder);
+const clients = (await getCollection("clients")).sort(byOrder);
+const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(byOrder);
 ---
 
 <BaseLayout>
-  <!-- Hero -->
-  <section class="bg-brand-900 text-white">
-    <div class="mx-auto max-w-6xl px-4 py-20 sm:py-28">
-      <h1 class="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">
-        Insurance claim after a fire, flood or break-in?
-      </h1>
-      <p class="mt-6 max-w-2xl text-lg text-brand-100">{site.tagline}</p>
-      <div class="mt-8 flex flex-wrap gap-4">
-        <CallButton />
-        <a
-          href="/services"
-          class="inline-flex items-center rounded-lg border border-white/30 px-5 py-3 font-semibold hover:bg-white/10"
-        >
-          What we handle
+  <section class="hero">
+    <div class="say">
+      <h1>Insurance claims, prepared and negotiated on your behalf</h1>
+      <p>
+        Claim Management Services is a loss assessor. When your property is damaged, your insurer sends someone to look
+        after its interests. We look after yours.
+      </p>
+      <p class="call">
+        <a class="btn" href={site.phoneHref} data-umami-event="call" data-umami-event-place="hero">
+          Call {site.phone}
         </a>
-      </div>
+        <a href={site.mobileHref} data-umami-event="call" data-umami-event-place="hero-mobile">
+          or {site.mobile}
+        </a>
+      </p>
+    </div>
+    <Photo name="farmhouse" width={2200} height={950} eager class="photo" />
+    <div class="form">
+      <EnquiryForm />
     </div>
   </section>
 
-  <!-- Services -->
-  <section class="mx-auto max-w-6xl px-4 py-16">
-    <h2 class="text-3xl font-bold text-brand-900">Claims we handle</h2>
-    <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {services.map((s) => (
-        <li>
-          <a
-            href={`/services/${s.id}`}
-            class="block h-full rounded-xl border border-slate-200 p-6 transition hover:border-brand-600 hover:shadow-md"
-          >
-            <h3 class="text-lg font-semibold text-brand-900">{s.data.title}</h3>
-            <p class="mt-2 text-sm text-slate-600">{s.data.description}</p>
-          </a>
-        </li>
+  <Section title="What we handle">
+    <LinkList
+      brief
+      items={services.map((s) => ({ href: `/services/${s.id}`, title: s.data.label, text: s.data.summary }))}
+    />
+  </Section>
+
+  <ClaimStages />
+
+  <Section title="Assessor or adjuster?">
+    <VersusTable />
+  </Section>
+
+  <section class="split">
+    <Photo name="ceiling" width={1400} height={1280} sizes="(min-width: 900px) 50vw, 100vw" class="side" />
+    <div>
+      <h2>When a claim goes wrong</h2>
+      <dl>
+        {problems.map((p) => (
+          <div>
+            <dt>
+              <a href={p.href}>{p.name}</a>
+            </dt>
+            <dd>{p.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <Section title="How a claim runs">
+    <Steps />
+  </Section>
+
+  <Section title="Who we act for" tone="blue">
+    <dl class="clients">
+      {clients.map((c) => (
+        <div>
+          <dt>
+            <a href={`/who-we-help/${c.id}`}>{c.data.label}</a>
+          </dt>
+          <dd>{c.data.summary}</dd>
+        </div>
       ))}
-    </ul>
-  </section>
+    </dl>
+  </Section>
 
-  <!-- How it works -->
-  <section class="bg-brand-50">
-    <div class="mx-auto max-w-6xl px-4 py-16">
-      <h2 class="text-3xl font-bold text-brand-900">How it works</h2>
-      <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((step, i) => (
-          <li class="rounded-xl bg-white p-6 shadow-sm">
-            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
-              {i + 1}
-            </span>
-            <h3 class="mt-4 font-semibold text-brand-900">{step.title}</h3>
-            <p class="mt-2 text-sm text-slate-600">{step.body}</p>
-          </li>
-        ))}
-      </ol>
+  <Section title="Our fee">
+    <!-- Both paragraphs stay the same size: risks can't be smaller than benefits (S.I. 81/2025, reg. 80). -->
+    <div class="fee">
+      <p>{feeSummary}</p>
+      <p>{weigh}</p>
+      <p class="more">
+        <a class="text-link" href="/fees">
+          See our fees and an example
+        </a>
+      </p>
     </div>
-  </section>
+  </Section>
 
-  <!-- Areas -->
-  {areas.length > 0 && (
-    <section class="mx-auto max-w-6xl px-4 py-16">
-      <h2 class="text-3xl font-bold text-brand-900">Areas we cover</h2>
-      <ul class="mt-6 flex flex-wrap gap-3">
-        {areas.map((a) => (
-          <li>
-            <a
-              href={`/areas/${a.id}`}
-              class="inline-block rounded-full border border-slate-300 px-4 py-2 text-sm hover:border-brand-600 hover:text-brand-600"
-            >
-              {a.data.title}
-            </a>
-          </li>
+  {reviews.length > 0 && (
+    <Section title="From our clients" ruled>
+      <div class="reviews">
+        {reviews.map((r) => (
+          <figure>
+            <blockquote>{r.quote}</blockquote>
+            <figcaption>{[r.name, r.place, r.date].filter(Boolean).join(", ")}</figcaption>
+          </figure>
         ))}
-      </ul>
-    </section>
+      </div>
+    </Section>
   )}
 
-  <!-- Latest advice -->
-  {posts.length > 0 && (
-    <section class="border-t border-slate-200">
-      <div class="mx-auto max-w-6xl px-4 py-16">
-        <h2 class="text-3xl font-bold text-brand-900">Claims advice</h2>
-        <ul class="mt-8 grid gap-6 md:grid-cols-3">
-          {posts.map((p) => (
-            <li>
-              <a href={`/blog/${p.id}`} class="group block">
-                <h3 class="font-semibold text-brand-900 group-hover:text-brand-600">{p.data.title}</h3>
-                <p class="mt-2 text-sm text-slate-600">{p.data.description}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )}
+  <Section title="Common questions" ruled>
+    <Faq />
+  </Section>
 
-  <!-- CTA -->
-  <section class="bg-brand-700 text-white">
-    <div class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-14 md:flex-row md:items-center md:justify-between">
-      <div>
-        <p class="text-2xl font-bold">Talk to a loss assessor today</p>
-        <p class="mt-2 text-brand-100">{site.hours}</p>
-      </div>
-      <CallButton variant="light" />
-    </div>
-  </section>
+  <Section title="Guides" ruled>
+    <LinkList
+      items={guides.slice(0, 6).map((g) => ({ href: `/guides/${g.id}`, title: g.data.title, text: g.data.short }))}
+    />
+  </Section>
+
+  <SpeakToUs />
 </BaseLayout>
+
+<style>
+  .say {
+    padding: 1.5rem 1.25rem 2.5rem;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    line-height: 1.04;
+  }
+  .say p {
+    max-width: 36rem;
+    margin-top: 1.5rem;
+    font-size: 1.1875rem;
+    line-height: 1.55;
+  }
+  .say .call {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .call a:last-child:hover,
+  dt a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .photo {
+    width: 100%;
+    height: 15rem;
+    object-fit: cover;
+  }
+  .split {
+    display: grid;
+    background: var(--color-brand-900);
+    color: #fff;
+  }
+  .split :is(h2, dt) {
+    color: #fff;
+  }
+  .side {
+    width: 100%;
+    height: 100%;
+    max-height: 20rem;
+    object-fit: cover;
+  }
+  .split > div {
+    padding: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 5vw, 5rem);
+  }
+  .split dl {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 32rem;
+    margin-top: 2rem;
+  }
+  .clients {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 2rem 3rem;
+  }
+  dt a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 0.25em;
+  }
+  dt a:hover {
+    text-decoration-color: currentColor;
+  }
+  dd {
+    margin-top: 0.25rem;
+  }
+  .fee,
+  blockquote {
+    max-width: 46rem;
+    color: var(--color-brand-900);
+    font: 400 clamp(1.3125rem, 2vw, 1.625rem) / 1.35 var(--font-serif4);
+    letter-spacing: -0.015em;
+  }
+  .fee,
+  .reviews {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .reviews {
+    gap: 2.5rem;
+  }
+  .fee .more {
+    font: 600 1.0625rem/1.6 var(--font-public);
+    letter-spacing: 0;
+  }
+  figcaption {
+    margin-top: 0.75rem;
+    font-weight: 600;
+  }
+  @media (min-width: 900px) {
+    /* The contact box sits beside the headline and runs down over the photo. */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(1.25rem, 1fr) minmax(0, 51.5rem) 26rem minmax(1.25rem, 1fr);
+      grid-template-rows: auto auto;
+    }
+    .say {
+      grid-area: 1 / 2;
+      padding: clamp(1.5rem, 3vw, 3rem) 4rem 3rem 0;
+    }
+    .photo {
+      grid-area: 2 / 1 / 3 / -1;
+      height: clamp(20rem, 32vw, 30rem);
+      object-position: 50% 80%;
+    }
+    .form {
+      grid-area: 1 / 3 / 3 / 4;
+      align-self: start;
+      z-index: 1;
+      margin-block: clamp(1.5rem, 3vw, 3rem) 2.5rem;
+    }
+    .split {
+      grid-template-columns: 1fr 1fr;
+    }
+    .side {
+      max-height: none;
+    }
+  }
+</style>

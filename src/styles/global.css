@@ -2,18 +2,110 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-public);
+  --font-serif: var(--font-serif4);
 
-  /* Placeholder brand palette: swap these once there's a logo/brand colours. */
-  --color-brand-50: #eef4fb;
-  --color-brand-100: #d5e3f4;
-  --color-brand-600: #1f4f86;
-  --color-brand-700: #183f6c;
-  --color-brand-900: #0e2440;
-  --color-accent-500: #e8862a;
-  --color-accent-600: #cf7019;
+  /* Blues come from the Claim Management Services logo. */
+  --color-brand-50: #e8f2fa;
+  --color-brand-100: #cbe1f2;
+  --color-brand-300: #7dbce4;
+  --color-brand-600: #14609f;
+  --color-brand-700: #0d4a80;
+  --color-brand-900: #0a2c4f;
+  --color-ink: #10243a;
+  --color-rule: #c6d2dd;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2 {
+    color: var(--color-brand-900);
+    font-family: var(--font-serif4);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2.375rem, 4.6vw, 3.75rem);
+    line-height: 1.06;
+  }
+  h2 {
+    font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+    line-height: 1.12;
+  }
+  h3,
+  dt {
+    color: var(--color-brand-900);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-300);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 1.5rem;
+    background: var(--color-brand-900);
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background: var(--color-brand-600);
+  }
+  .text-link {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .text-link:hover {
+    color: var(--color-brand-600);
+  }
+}
+
+/* Long text: claim pages, guides, fees and so on. */
+.prose {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-brand-900);
+  --tw-prose-links: var(--color-brand-600);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-bullets: var(--color-brand-600);
+  --tw-prose-counters: var(--color-brand-600);
+  --tw-prose-th-borders: var(--color-brand-900);
+  --tw-prose-td-borders: var(--color-rule);
+  --tw-prose-hr: var(--color-rule);
+}
+.prose :is(h2) {
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose table {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.prose th {
+  vertical-align: bottom;
 }

@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import ProseLayout from "../../layouts/ProseLayout.astro";
+import WeighItUp from "../../components/WeighItUp.astro";
 
 export async function getStaticPaths() {
   const areas = await getCollection("areas");
@@ -10,9 +11,16 @@ type Props = CollectionEntry<"areas">;
 
 const area = Astro.props;
 const { Content } = await render(area);
-const heading = `Loss assessors in ${area.data.title}`;
+const heading = `Loss assessor in ${area.data.title}`;
 ---
 
-<ProseLayout title={heading} description={area.data.description} heading={heading} eyebrow="Areas we cover">
+<ProseLayout
+  title={heading}
+  description={area.data.description}
+  heading={heading}
+  summary={area.data.summary}
+  crumb={{ href: "/areas", label: "Areas covered" }}
+>
   <Content />
+  <WeighItUp slot="after" />
 </ProseLayout>

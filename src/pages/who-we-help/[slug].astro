@@ -1,0 +1,27 @@
+---
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import ProseLayout from "../../layouts/ProseLayout.astro";
+import WeighItUp from "../../components/WeighItUp.astro";
+
+export async function getStaticPaths() {
+  const clients = await getCollection("clients");
+  return clients.map((client) => ({ params: { slug: client.id }, props: client }));
+}
+type Props = CollectionEntry<"clients">;
+
+const client = Astro.props;
+const { Content } = await render(client);
+const { title, description, summary, photo } = client.data;
+---
+
+<ProseLayout
+  title={title}
+  description={description}
+  heading={title}
+  summary={summary}
+  photo={photo}
+  crumb={{ href: "/who-we-help", label: "Who we help" }}
+>
+  <Content />
+  <WeighItUp slot="after" />
+</ProseLayout>
