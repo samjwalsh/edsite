@@ -4,16 +4,35 @@ Marketing site for a loss assessor business. Static [Astro](https://astro.build)
 
 ## Editing content
 
-| What                                                                   | Where                                               |
-| ---------------------------------------------------------------------- | --------------------------------------------------- |
-| Business name, phone, email, address, hours, credentials, analytics ID | `src/site.config.ts`                                |
-| Service pages (`/services/*`)                                          | `src/content/services/*.md`                         |
-| Area pages (`/areas/*`)                                                | `src/content/areas/*.md`                            |
-| Blog posts (`/blog/*`)                                                 | `src/content/blog/*.md` (set `draft: true` to hide) |
-| About page                                                             | `src/pages/about.md`                                |
-| Brand colours                                                          | `src/styles/global.css` (`@theme`)                  |
+| What                                                        | Where                                                 |
+| ----------------------------------------------------------- | ----------------------------------------------------- |
+| Business details, fee schedule, analytics ID, `live` switch | `src/site.config.ts`                                  |
+| Claim pages (`/services/*`)                                 | `src/content/services/*.md`                           |
+| Who we help (`/who-we-help/*`)                              | `src/content/clients/*.md`                            |
+| Area pages (`/areas/*`)                                     | `src/content/areas/*.md`                              |
+| Guides (`/guides/*`)                                        | `src/content/guides/*.md` (set `draft: true` to hide) |
+| Home, about, fees, contact and other pages                  | `src/pages/*.astro`                                   |
+| Steps, claim stages, questions, client reviews              | `src/data/content.ts`                                 |
+| Photos                                                      | `src/data/photos.ts`                                  |
+| Brand colours                                               | `src/styles/global.css` (`@theme`)                    |
 
 The file name becomes the URL slug, e.g. `src/content/services/fire.md` → `/services/fire`. Frontmatter is validated by `src/content.config.ts`, so a typo fails the build instead of breaking the page. Quote frontmatter strings that contain a `:`.
+
+### Before going live
+
+`live: false` in `src/site.config.ts` marks every page `noindex`. Set it to `true` once the content is signed off. The build fails if `fees` is empty.
+
+### Content rules
+
+The business is regulated by the Central Bank, so the site counts as advertising under [S.I. 81/2025](https://www.irishstatutebook.ie/eli/2025/si/81/made/en/print):
+
+- The regulatory statement's wording is fixed; don't add to it (reg. 71).
+- Publish a schedule of fees (reg. 68).
+- Testimonials need the author's name, date and consent (reg. 85).
+- Claims must be provable, and "free" must mean entirely free (reg. 77).
+- Wherever benefits are listed, list the downsides in type at least as large (reg. 80).
+- Spell out acronyms (reg. 88).
+- Review the content regularly and update it where needed (reg. 75).
 
 ## Development
 

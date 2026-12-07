@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import { photos, type PhotoName } from "../data/photos";
+
+interface Props {
+  name: PhotoName;
+  width: number;
+  height: number;
+  sizes?: string;
+  eager?: boolean;
+  alt?: string;
+  class?: string;
+  [attr: `data-${string}`]: unknown; // lets the parent's scoped styles apply
+}
+const { name, width, height, sizes = "100vw", eager = false, alt = photos[name].alt, ...rest } = Astro.props;
+const src = `https://images.unsplash.com/photo-${photos[name].id}?fm=jpg&fit=crop&q=85&w=${width}&h=${height}`;
+---
+
+<Image
+  src={src}
+  alt={alt}
+  width={width}
+  height={height}
+  widths={[480, 800, 1200, 1600, 2200].filter((w) => w < width).concat(width)}
+  sizes={sizes}
+  quality={72}
+  loading={eager ? "eager" : "lazy"}
+  fetchpriority={eager ? "high" : "auto"}
+  {...rest}
+/>

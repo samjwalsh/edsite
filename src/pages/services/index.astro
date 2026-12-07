@@ -1,25 +1,34 @@
 ---
 import { getCollection } from "astro:content";
+import ClaimStages from "../../components/ClaimStages.astro";
+import LinkList from "../../components/LinkList.astro";
+import PageTop from "../../components/PageTop.astro";
+import Section from "../../components/Section.astro";
+import SpeakToUs from "../../components/SpeakToUs.astro";
+import WeighItUp from "../../components/WeighItUp.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { problems } from "../../data/content";
 
-const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+const services = (await getCollection("services", ({ data }) => !data.problem)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 ---
 
-<BaseLayout title="Services" description="The types of insurance claim we handle for homeowners and businesses.">
-  <section class="mx-auto max-w-6xl px-4 py-16">
-    <h1 class="text-4xl font-bold text-brand-900">Claims we handle</h1>
-    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {services.map((s) => (
-        <li>
-          <a
-            href={`/services/${s.id}`}
-            class="block h-full rounded-xl border border-slate-200 p-6 transition hover:border-brand-600 hover:shadow-md"
-          >
-            <h2 class="text-lg font-semibold text-brand-900">{s.data.title}</h2>
-            <p class="mt-2 text-sm text-slate-600">{s.data.description}</p>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
+<BaseLayout
+  title="Property insurance claims we handle"
+  description="Fire, water, storm, flood, burglary, impact, subsidence, oil leak, business and cyber insurance claims, prepared and negotiated for policyholders across Ireland."
+>
+  <PageTop
+    heading="Claims we handle"
+    summary="Each page covers what to do first, what usually goes wrong and how we can help."
+  />
+  <Section title="Types of claim" ruled>
+    <LinkList items={services.map((s) => ({ href: `/services/${s.id}`, title: s.data.label, text: s.data.summary }))} />
+  </Section>
+  <ClaimStages />
+  <Section title="Problems with a claim">
+    <LinkList items={problems.map((p) => ({ href: p.href, title: p.name, text: p.text }))} />
+  </Section>
+  <WeighItUp />
+  <SpeakToUs />
 </BaseLayout>

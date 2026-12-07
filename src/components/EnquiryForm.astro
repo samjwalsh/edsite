@@ -1,0 +1,86 @@
+---
+// Opens a pre-filled email on the visitor's device. Nothing is sent to our server.
+import { getCollection } from "astro:content";
+import { site } from "../site.config";
+
+const claims = (await getCollection("services", ({ data }) => !data.problem)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<form id="enquiry" action={`mailto:${site.email}`} data-to={site.email}>
+  <h2>Send us the details</h2>
+  <label>
+    What happened?
+    <select name="Type of claim">
+      {claims.map((c) => (
+        <option>{c.data.label}</option>
+      ))}
+      <option>Something else</option>
+    </select>
+  </label>
+  <label>
+    Where is the property?
+    <input name="Location" placeholder="Town or county" required />
+  </label>
+  <label>
+    Where does the claim stand?
+    <select name="Stage">
+      <option>Not reported to the insurer yet</option>
+      <option>Reported, waiting to hear</option>
+      <option>I've had an offer</option>
+      <option>It's been refused</option>
+    </select>
+  </label>
+  <label>
+    Your phone number
+    <input name="Phone" type="tel" autocomplete="tel" required />
+  </label>
+  <button class="btn">Write my email</button>
+  <p>This opens an email to us with your answers filled in. There's no obligation.</p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#enquiry");
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    (window as { umami?: { track: (event: string) => void } }).umami?.track("enquiry");
+    const body = [...new FormData(form)].map(([k, v]) => `${k}: ${v}`).join("\n");
+    location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent("Insurance claim enquiry")}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: 1rem;
+    padding: 2rem 1.25rem;
+    background: var(--color-brand-50);
+  }
+  h2 {
+    font-size: 1.75rem;
+  }
+  label {
+    display: grid;
+    gap: 0.3rem;
+    font-weight: 600;
+  }
+  input,
+  select {
+    width: 100%;
+    height: 3rem;
+    padding: 0 0.75rem;
+    border: 1px solid #71869a;
+    border-radius: 0;
+    background: #fff;
+    font-weight: 400;
+  }
+  input::placeholder {
+    color: #5d7185;
+  }
+  @media (min-width: 900px) {
+    form {
+      padding: 2rem;
+    }
+  }
+</style>

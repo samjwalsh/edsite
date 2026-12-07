@@ -1,0 +1,70 @@
+---
+import { getCollection } from "astro:content";
+import PageTop from "../../components/PageTop.astro";
+import Photo from "../../components/Photo.astro";
+import SpeakToUs from "../../components/SpeakToUs.astro";
+import WeighItUp from "../../components/WeighItUp.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const clients = (await getCollection("clients")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Who we help"
+  description="We prepare and negotiate insurance claims for homeowners, landlords, businesses and farms in Ireland, and take referrals from brokers and contractors."
+>
+  <PageTop heading="Who we help" summary="We act for the person or business making the claim, never for the insurer." />
+  <ul class="wrap">
+    {clients.map((c) => (
+      <li>
+        <a href={`/who-we-help/${c.id}`}>
+          {c.data.photo && (
+            <Photo
+              name={c.data.photo}
+              width={1200}
+              height={750}
+              sizes="(min-width: 700px) 50vw, 100vw"
+              alt=""
+              class="pic"
+            />
+          )}
+          <h2>{c.data.label}</h2>
+        </a>
+        <p>{c.data.summary}</p>
+      </li>
+    ))}
+  </ul>
+  <WeighItUp />
+  <SpeakToUs />
+</BaseLayout>
+
+<style>
+  ul {
+    display: grid;
+    gap: 2.75rem 2.5rem;
+    padding-bottom: clamp(3rem, 6vw, 5.5rem);
+  }
+  .pic {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  h2 {
+    margin-block: 1.1rem 0.4rem;
+    font-size: 1.75rem;
+  }
+  a:hover h2 {
+    color: var(--color-brand-600);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+  p {
+    max-width: 34rem;
+  }
+  @media (min-width: 700px) {
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

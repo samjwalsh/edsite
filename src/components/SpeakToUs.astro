@@ -1,0 +1,46 @@
+---
+import { site } from "../site.config";
+import Section from "./Section.astro";
+---
+
+<Section title="Speak to us" tone="pale">
+  <p class="nums">
+    <a href={site.phoneHref} data-umami-event="call" data-umami-event-place="page-end">
+      {site.phone}
+    </a>
+    <a href={site.mobileHref} data-umami-event="call" data-umami-event-place="page-end-mobile">
+      {site.mobile}
+    </a>
+  </p>
+  <p class="more">
+    Tell us what happened and where things stand with your insurer. There's no obligation, and we take emergency calls.
+    You can also{" "}
+    <a class="text-link" href="/contact#enquiry">
+      send us the details
+    </a>{" "}
+    or{" "}
+    <a class="text-link" href={`mailto:${site.email}`} data-umami-event="email">
+      email us
+    </a>
+    .
+  </p>
+</Section>
+
+<style>
+  .nums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 3rem;
+    margin-bottom: 1.25rem;
+    color: var(--color-brand-900);
+    font: 400 clamp(2rem, 4vw, 3.25rem) / 1.2 var(--font-serif4);
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .nums a:hover {
+    color: var(--color-brand-600);
+  }
+  .more {
+    max-width: 38rem;
+  }
+</style>
