@@ -3,7 +3,7 @@
 export const site = {
   // Set to true only when the site is on its real domain and the content has been signed off.
   // While false, every page is noindex so the staging copy can't compete with the real domain.
-  live: false,
+  live: true,
 
   url: "https://claimmanagementservices.ie",
   name: "Claim Management Services",
@@ -51,7 +51,7 @@ export const site = {
 
   // Umami analytics. Leave websiteId empty to disable tracking.
   analytics: {
-    umamiScript: "https://edsite-stats.samjw.xyz/script.js",
+    umamiScript: "https://stats.claimmanagementservices.ie/script.js",
     websiteId: "30b80135-c5ff-4c39-918c-d0226a349fb0",
   },
 };
