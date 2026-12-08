@@ -14,7 +14,7 @@ photo: roof
 2. **Catch the water** and move what you can out of its way. Keep clear of wet electrics.
 3. **Get a temporary cover on** if it is needed, and keep the invoice.
 4. **Take photos** from the ground, inside the rooms and, if it is safe, in the attic.
-5. **Keep** any slates, tiles or flashing that came down, and tell your insurer.
+5. **Keep** any slates, tiles or flashing that came down. Call us before you report it, if you can. If you can't reach us, tell your insurer.
 
 ## Which is it?
 

@@ -13,7 +13,7 @@ order: 7
 2. Call the Gardaí.
 3. Get the driver's name, insurer and registration. Take photos with the vehicle still in place if you can.
 4. Ask neighbours and nearby shops for camera footage before it is recorded over.
-5. Tell your own insurer, even if you plan to claim from the driver.
+5. Call us before you report it, if you can. Your own insurer needs to know promptly, even if you plan to claim from the driver.
 
 ## Your insurer or the driver's?
 

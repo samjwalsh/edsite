@@ -13,7 +13,7 @@ photo: drip
 1. Turn off the water at the stopcock. Stay away from wet electrics.
 2. Photograph the water level, the source of the leak and every wet surface.
 3. Keep the failed pipe or fitting. It is your proof of what happened.
-4. Tell your insurer, then start limiting the damage: lift rugs, move furniture, get air moving.
+4. Call us before you report it, if you can. If you can't reach us, tell your insurer, as policies expect prompt notice. Then start limiting the damage: lift rugs, move furniture, get air moving.
 5. Don't agree to new floors or plaster until moisture readings show the structure is dry.
 
 ## Burst pipe or flood?

@@ -3,12 +3,28 @@
 export const steps = [
   {
     name: "You call us",
-    text: "Tell us what happened and where things stand with your insurer. There's no obligation.",
+    text: "Tell us what happened, ideally before you report it to your insurer. There's no obligation.",
   },
-  { name: "We visit", text: "We inspect the damage and read your policy to see what it covers." },
-  { name: "We prepare the claim", text: "We list and price the loss, gather the evidence and submit it." },
-  { name: "We negotiate", text: "We meet the insurer's loss adjuster and deal with their questions." },
-  { name: "You decide", text: "You choose whether to accept the offer. Our fee is due once the claim is settled." },
+  {
+    name: "We visit",
+    text: "We inspect the damage, read your policy and tell you whether we think the loss is covered.",
+  },
+  {
+    name: "We report the claim",
+    text: "We notify your insurer. Policies expect this promptly, so don't wait to call us.",
+  },
+  {
+    name: "We arrange inspections",
+    text: "We set up any inspections the claim needs.",
+  },
+  {
+    name: "We prepare the claim",
+    text: "We list and price the loss, gather the evidence and prepare the claim papers.",
+  },
+  {
+    name: "We negotiate",
+    text: "We negotiate the settlement with the insurer's loss adjuster. You choose whether to accept, and our fee is due once the claim is settled.",
+  },
 ];
 
 export const stages = [
@@ -16,10 +32,11 @@ export const stages = [
     name: "It's just happened",
     do: [
       "Make sure everyone is safe, and stop the damage getting worse if you can.",
-      "Tell your insurer, and take photos before anything is moved.",
+      "Call us before you report it, if you can. If you can't reach us, tell your insurer.",
+      "Take photos before anything is moved.",
       "Keep damaged items and every receipt.",
     ],
-    us: "We can tell you who to call for emergency repairs, and visit to start recording the damage.",
+    us: "We can visit, tell you whether we think it's covered, report it for you and suggest who to call for emergency repairs.",
   },
   {
     name: "A loss adjuster is coming",
@@ -111,6 +128,14 @@ export const faqs = [
   {
     q: "What do you charge?",
     a: "10% of the settlement plus VAT, due once the claim is settled. If the claim is refused, you owe us nothing.",
+  },
+  {
+    q: "Who gets paid when the claim settles?",
+    a: "The insurer pays you, and you then pay us our fee.",
+  },
+  {
+    q: "How long does a claim take?",
+    a: "It depends on the damage. A simple claim may settle in weeks, but it can take longer. A serious fire or subsidence claim can take many months, sometimes much longer.",
   },
   {
     q: "Will claiming put up my premium?",

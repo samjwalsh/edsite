@@ -11,7 +11,7 @@ order: 1
 ## What to do now
 
 1. Don't go back in until the fire service says it is safe.
-2. Tell your insurer. Ask for the claim number, and what they will pay for tonight if you can't stay in the house.
+2. Call us before you report it, if you can. If you can't stay in the house tonight, or can't reach us, ring your insurer, as policies expect prompt notice.
 3. Photograph and video every room before anything is moved.
 4. Don't let anyone clear the house yet. Burnt contents are evidence of what you owned.
 5. Keep receipts for everything: hotel, meals, clothes, boarding up.

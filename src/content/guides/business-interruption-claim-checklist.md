@@ -10,7 +10,7 @@ photo: street
 
 ## In the first few days
 
-1. Tell your insurer or broker, even if you don't yet know what the loss will be.
+1. Call us early. If you can't reach us, tell your insurer or broker, even if you don't yet know what the loss will be.
 2. Start a diary of when you were closed or only partly trading, and why.
 3. Take sensible steps to keep trading, and check with your insurer before large costs.
 4. Rescue or back up your accounts, till records and bookings.
