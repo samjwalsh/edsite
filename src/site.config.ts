@@ -8,9 +8,9 @@ export const site = {
   url: "https://claimmanagementservices.ie",
   name: "Claim Management Services",
   legalName: "Edmond Walsh",
-  tagline: "Loss assessor in Wicklow, covering all of Ireland",
+  tagline: "Loss assessor based in north Leinster, covering all of Ireland",
   description:
-    "Loss assessor based in Kilpedder, Co. Wicklow. We prepare property insurance claims and negotiate them with your insurer, for homes and businesses across Ireland.",
+    "Loss assessor based in north Leinster. We prepare property insurance claims and negotiate them with your insurer, for homes and businesses across Ireland.",
 
   phone: "01 524 2980",
   phoneHref: "tel:+35315242980",
@@ -27,7 +27,7 @@ export const site = {
     postalCode: "",
     country: "IE",
   },
-  hours: "", // e.g. "Mon–Fri 9am–5.30pm". Hidden while empty.
+  hours: "Monday to Friday, 9am to 5pm", // Hidden while empty.
 
   // Wording is fixed by Regulation 71(4) of S.I. 81/2025 and must not have anything added to it.
   regulatoryStatement: "Edmond Walsh, trading as Claim Management Services is regulated by the Central Bank of Ireland",

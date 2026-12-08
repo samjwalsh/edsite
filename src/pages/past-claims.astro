@@ -1,0 +1,63 @@
+---
+// Real claims only, with nothing that identifies the client.
+import ProseLayout from "../layouts/ProseLayout.astro";
+import { weigh } from "../data/content";
+---
+
+<ProseLayout
+  title="Past claims"
+  description="Insurance claims we've handled for policyholders: what went wrong, what we did and how each one ended."
+  heading="Past claims"
+  summary="Every claim depends on its own facts and policy wording, and not every claim succeeds."
+  photo="terrace"
+>
+  <h2>A burglary claim facing refusal over a door lock</h2>
+  <p>
+    A couple in Dublin came home to find their back door kicked in and their valuables gone. The insurer's loss adjuster
+    recommended refusing the claim. The policy required a five-lever deadlock on every outside door, and this one had a
+    two-lever lock.
+  </p>
+  <p>
+    We had photographed the smashed door and frame when we visited. We argued that the lock made no difference: the
+    force used would probably have broken the frame whatever lock was fitted. The insurer disagreed at first. After a
+    few weeks it agreed to pay the claim.
+  </p>
+  <p>
+    <strong>Worth knowing:</strong> not meeting a policy condition can still cost you a claim, so check which locks and
+    alarms your policy asks for. This is an older claim, and the law on policy conditions has since changed for
+    consumers.
+  </p>
+
+  <h2>Somewhere else to live during subsidence repairs</h2>
+  <p>
+    A house was being underpinned because of subsidence. Floors were up, ceilings down and windows out. The loss
+    adjuster said it could still be lived in, because the kitchen and one bedroom weren't directly affected.
+  </p>
+  <p>
+    We asked for an urgent meeting at the house with a senior claims officer, and asked our client to find a suitable
+    place to rent beforehand. Within half an hour the insurer's representative agreed the house couldn't be lived in.
+    The insurer agreed to pay for the house our client had chosen until the work was finished.
+  </p>
+  <p>
+    <strong>Worth knowing:</strong> policies limit what they pay for somewhere else to live, and for how long. Get your
+    insurer's agreement before you sign a lease.
+  </p>
+
+  <h2>A valuables claim questioned over the paperwork</h2>
+  <p>
+    A client in Dublin kept careful records and sent receipts to their broker whenever they bought something valuable.
+    After a burglary costing more than €80,000, the insurer still questioned the claim. Years of changes had left the
+    policy out of step with what the client meant to insure.
+  </p>
+  <p>
+    We went through several years of the client's and the broker's files and matched every item to the policy. The loss
+    adjuster accepted the case and settled the claim.
+  </p>
+  <p>
+    <strong>Worth knowing:</strong> read the list of specified valuables at every renewal. An item left off may be
+    covered only up to a low limit, or not at all.
+  </p>
+
+  <h2>Before you appoint us</h2>
+  <p>{weigh}</p>
+</ProseLayout>

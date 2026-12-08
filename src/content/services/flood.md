@@ -13,7 +13,7 @@ order: 4
 1. Stay out until it is safe. Floodwater can be contaminated, and can hide open manholes.
 2. Don't touch electrics. Have an electrician check them before the power goes back on.
 3. Mark the high-water line on the walls and photograph it, inside and out.
-4. Tell your insurer before you strip anything out or hire dryers.
+4. Call us before you report it, if you can, and before you strip anything out or hire dryers. If you can't reach us, tell your insurer, as policies expect prompt notice.
 5. Keep damaged items, or at least photos, serial numbers and a sample of flooring, until the insurer agrees they can go.
 
 ## Are you covered?

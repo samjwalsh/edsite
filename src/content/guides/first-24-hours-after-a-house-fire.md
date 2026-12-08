@@ -1,7 +1,7 @@
 ---
 title: "The first 24 hours after a house fire"
 description: "A checklist for the first day after a house fire in Ireland: safety, insurer, evidence, somewhere to stay and what not to throw out."
-summary: "Stay out until it's declared safe, call your insurer, photograph everything and don't let anyone clear the house."
+summary: "Stay out until it's declared safe, call us or your insurer, photograph everything and don't let anyone clear the house."
 short: "Who to call, and what not to touch."
 pubDate: 2026-12-07
 order: 3
@@ -16,7 +16,7 @@ photo: fire
 
 ## Same day
 
-- **Call your insurer's claims line.** Get a claim number and the name of the person you spoke to.
+- **Call us.** We can report the claim for you. If you can't reach us, or need somewhere to stay tonight, ring your insurer's claims line. Get a claim number and the name of the person you spoke to.
 - **Ask about somewhere to stay.** Most home policies include alternative accommodation, up to a limit. Ask what they will approve tonight.
 - **Secure the house.** Windows, doors and the roof may need boarding or covering. Keep the invoice.
 - **Take photos and video.** Every room, every wall, inside every cupboard, if it is safe.

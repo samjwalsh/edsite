@@ -14,7 +14,7 @@ order: 5
 2. Leave things as they are until the Gardaí have been.
 3. Photograph the point of entry: the lock, the frame, the glass.
 4. Make the house secure and keep the invoice.
-5. Cancel cards, block phones and tell your insurer.
+5. Cancel cards and block phones. Call us before you report it, if you can. If you can't reach us, tell your insurer, as policies expect prompt notice.
 
 ## Proving what you owned
 

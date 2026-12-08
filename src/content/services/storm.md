@@ -14,7 +14,7 @@ photo: tree
 2. Get a temporary cover on, and keep the invoice. You are expected to stop the damage getting worse.
 3. Keep slates, ridge tiles or flashing that came down.
 4. Note the date and time. Met Éireann records can back up the wind or rain on the day.
-5. Tell your insurer.
+5. Call us before you report it, if you can. If you can't reach us, tell your insurer, as policies expect prompt notice.
 
 ## Storm or wear and tear?
 
