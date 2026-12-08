@@ -16,7 +16,7 @@ order: 1
 4. Don't let anyone clear the house yet. Burnt contents are evidence of what you owned.
 5. Keep receipts for everything: hotel, meals, clothes, boarding up.
 
-There is more in [the first 24 hours after a house fire](/guides/first-24-hours-after-a-house-fire).
+There is more in [the first 24 hours after a house fire](/guides/first-24-hours-after-a-house-fire), or on [chimney fires](/guides/chimney-fire-insurance-claim).
 
 ## Where fire claims go wrong
 

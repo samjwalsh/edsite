@@ -25,6 +25,8 @@ Two details cause most of the trouble:
 - **The indemnity period.** This is the maximum time the cover lasts, often 12 months. Planning, rebuilding and winning customers back can take longer.
 - **The definition of gross profit.** The insurance meaning isn't the one your accountant uses. If the sum insured was based on the wrong one, you may be underinsured.
 
+See [the records you'll need](/guides/business-interruption-claim-checklist).
+
 ## What we do
 
 - Prepare the claim for the building, stock and equipment

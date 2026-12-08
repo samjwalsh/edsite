@@ -1,9 +1,14 @@
 ---
 import { faqs } from "../data/content";
+
+interface Props {
+  limit?: number;
+}
+const { limit = faqs.length } = Astro.props;
 ---
 
 <div>
-  {faqs.map((f, i) => (
+  {faqs.slice(0, limit).map((f, i) => (
     <details open={i === 0}>
       <summary>{f.q}</summary>
       <p>{f.a}</p>
