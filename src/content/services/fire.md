@@ -11,7 +11,7 @@ order: 1
 ## What to do now
 
 1. Don't go back in until the fire service says it is safe.
-2. Call us before you report it, if you can. If you can't stay in the house tonight, or can't reach us, ring your insurer, as policies expect prompt notice.
+2. Call us before you report it, if you can. If you can't stay in the house tonight, or can't reach us, ring your insurer.
 3. Photograph and video every room before anything is moved.
 4. Don't let anyone clear the house yet. Burnt contents are evidence of what you owned.
 5. Keep receipts for everything: hotel, meals, clothes, boarding up.
@@ -23,8 +23,6 @@ There is more in [the first 24 hours after a house fire](/guides/first-24-hours-
 **Smoke is treated as a cleaning job.** Smoke travels through wall cavities, attics and wiring routes. Rooms with no flames may still need plaster, insulation or electrics replaced.
 
 **Contents are listed from memory.** People forget a large part of what they owned. Going room by room, drawer by drawer, with old photos to hand, gives a much truer list.
-
-**The house is underinsured.** If the sum insured is below the rebuilding cost, the insurer may [reduce the whole claim](/guides/underinsurance-average-clause).
 
 ## What we do
 

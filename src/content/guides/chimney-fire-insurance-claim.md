@@ -17,7 +17,7 @@ photo: chimney
 ## Afterwards
 
 - Don't light the fire again until someone qualified has inspected and swept the flue.
-- Take photos of every affected room, and call us before you report it, if you can. If you can't reach us, tell your insurer, as policies expect prompt notice.
+- Take photos of every affected room, and call us before you report it, if you can. If you can't reach us, tell your insurer.
 - Ask for the flue to be checked with a camera. Cracks in the lining can't be seen from the fireplace.
 
 ## Damage to look for

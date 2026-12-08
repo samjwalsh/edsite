@@ -2,10 +2,10 @@
 title: "Storm damage claims"
 label: "Storm damage"
 seoTitle: "Storm damage insurance claims"
-description: "Help with storm damage insurance claims in Ireland: roofs, chimneys, fallen trees and water getting in."
-summary: "Slates, chimneys, fallen trees and the rain that gets in after."
+description: "Help with storm damage insurance claims in Ireland: roofs, gutters, chimneys and water getting in."
+summary: "Slates, tiles, gutters, chimneys and the rain that gets in after."
 order: 3
-photo: tree
+photo: roof
 ---
 
 ## What to do now
@@ -14,7 +14,7 @@ photo: tree
 2. Get a temporary cover on, and keep the invoice. You are expected to stop the damage getting worse.
 3. Keep slates, ridge tiles or flashing that came down.
 4. Note the date and time. Met Éireann records can back up the wind or rain on the day.
-5. Call us before you report it, if you can. If you can't reach us, tell your insurer, as policies expect prompt notice.
+5. Call us before you report it, if you can. If you can't reach us, tell your insurer.
 
 ## Storm or wear and tear?
 
@@ -26,7 +26,6 @@ There is more in [leaking roofs: storm or wear and tear](/guides/leaking-roof-st
 
 - **Fences and gates.** Many policies exclude storm damage to them.
 - **Flat roofs.** There may be an age limit or a higher excess.
-- **Fallen trees.** Damage to the house is often covered. Removing a tree that hit nothing often isn't.
 
 ## What we do
 

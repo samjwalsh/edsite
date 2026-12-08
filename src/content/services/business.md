@@ -10,7 +10,7 @@ order: 9
 
 ## What to do now
 
-1. Make the premises safe, then call us. If you can't reach us, tell your insurer or broker, as policies expect prompt notice.
+1. Make the premises safe, then call us. If you can't reach us, tell your insurer or broker.
 2. Keep damaged stock until it has been inspected and counted.
 3. Back up or rescue your accounts, till records and bookings.
 4. Start a log of extra costs: temporary premises, hire, overtime, notices to customers.

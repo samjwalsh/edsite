@@ -22,7 +22,9 @@ Cooperate with them and be accurate. You can have someone with you at the visit.
 
 ## Do you need a loss assessor?
 
-Not always. For a broken window or a small leak, you can do it yourself. It is worth considering one if:
+Not always. For a small broken window or minor leak you can do it yourself, but we are always happy to advise if this is the best course of action. Most home policies have a no claims bonus, and it may not make any financial sense for a claim to be notified to your insurer.
+
+It is worth considering one if:
 
 - the damage is serious or the house can't be lived in
 - the cause is disputed

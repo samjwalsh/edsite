@@ -11,7 +11,7 @@ const { items, brief = false } = Astro.props;
   {items.map((item) => (
     <li>
       <a href={item.href}>{item.title}</a>
-      <p>{item.text}</p>
+      {item.text && <p>{item.text}</p>}
     </li>
   ))}
 </ul>

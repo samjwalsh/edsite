@@ -17,7 +17,7 @@ Most cracks aren't. Plaster shrinks and new houses settle. Signs worth checking 
 - show both inside and outside
 - come with sticking doors or sloping floors
 
-Photograph them with a ruler and the date, and call us early, ideally before you report it. Policies expect prompt notice, so don't leave it.
+Photograph them with a ruler and the date, and call us early, ideally before you report it. Don't leave it.
 
 ## How these claims work
 

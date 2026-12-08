@@ -3,7 +3,7 @@ title: "Vehicle and impact damage claims"
 label: "Impact"
 seoTitle: "Vehicle impact damage claims for property"
 description: "Help claiming for damage to a house, wall or shop hit by a vehicle, through your own policy or the driver's insurer."
-summary: "A vehicle, tree or machinery hitting the building."
+summary: "A vehicle or machinery hitting the building."
 order: 7
 ---
 

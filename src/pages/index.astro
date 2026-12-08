@@ -22,10 +22,11 @@ const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(b
 <BaseLayout>
   <section class="hero">
     <div class="say">
-      <h1>Insurance claims, prepared and negotiated on your behalf</h1>
+      <h1>Insurance claims, prepared and negotiated for you</h1>
       <p>
-        Claim Management Services is a loss assessor. When your property is damaged, your insurer sends someone to look
-        after its interests. We look after yours.
+        When your property is damaged, your insurer sends someone to protect its interests. Claim Management Services
+        are loss assessors, and we protect your interests. We prepare your claim, negotiate with your insurer, and work
+        to secure the settlement you're entitled to.
       </p>
       <p class="call">
         <a class="btn" href={site.phoneHref} data-umami-event="call" data-umami-event-place="hero">
@@ -109,7 +110,7 @@ const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(b
       <p>{weigh}</p>
       <p class="more">
         <a class="text-link" href="/fees">
-          See our fees and an example
+          See our fees
         </a>
       </p>
     </div>
