@@ -36,6 +36,7 @@ const areas = defineCollection({
     title: z.string(), // e.g. "Dublin"
     description: z.string(),
     summary: z.string(),
+    photo: z.enum(photoNames).optional(),
     order: z.number().default(100),
   }),
 });
@@ -47,6 +48,7 @@ const guides = defineCollection({
     description: z.string(),
     summary: z.string(), // the direct answer, shown at the top of the guide
     short: z.string(), // a few words for the home page list
+    photo: z.enum(photoNames).optional(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     order: z.number().default(100),

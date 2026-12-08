@@ -5,6 +5,7 @@ seoTitle: "Cyber insurance claims for small businesses"
 description: "Help with cyber insurance claims for businesses in Ireland after a hack, ransomware, payment fraud or data loss."
 summary: "Losses after a hack, fraud or data breach."
 order: 10
+photo: laptop
 ---
 
 ## What to do now

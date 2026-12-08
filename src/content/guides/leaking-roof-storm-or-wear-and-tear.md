@@ -5,6 +5,7 @@ summary: "Insurance is for sudden damage, such as slates torn off in a storm. A 
 short: "What is usually covered, and what to collect."
 pubDate: 2026-12-08
 order: 8
+photo: roof
 ---
 
 ## Right now

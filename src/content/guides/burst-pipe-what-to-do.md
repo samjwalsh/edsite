@@ -5,6 +5,7 @@ summary: "Turn off the stopcock, keep away from wet electrics, take photos and k
 short: "First steps, and why drying out matters."
 pubDate: 2026-12-07
 order: 4
+photo: drip
 ---
 
 ## Right now

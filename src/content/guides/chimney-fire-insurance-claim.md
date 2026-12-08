@@ -5,6 +5,7 @@ summary: "Get everyone out and call 999 or 112. Don't use the fireplace or stove
 short: "Safety first, then the hidden damage."
 pubDate: 2026-12-08
 order: 9
+photo: chimney
 ---
 
 ## While it is burning

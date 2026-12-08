@@ -4,8 +4,8 @@ label: "Storm damage"
 seoTitle: "Storm damage insurance claims"
 description: "Help with storm damage insurance claims in Ireland: roofs, chimneys, fallen trees and water getting in."
 summary: "Slates, chimneys, fallen trees and the rain that gets in after."
-photo: slates
 order: 3
+photo: tree
 ---
 
 ## What to do now

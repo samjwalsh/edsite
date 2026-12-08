@@ -5,6 +5,7 @@ summary: "Stay out until it's declared safe, call your insurer, photograph every
 short: "Who to call, and what not to touch."
 pubDate: 2026-12-07
 order: 3
+photo: fire
 ---
 
 ## First hour

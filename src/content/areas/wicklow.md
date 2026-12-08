@@ -3,6 +3,7 @@ title: "Wicklow"
 summary: "Our office is in Kilpedder, just off the N11."
 description: "Loss assessor based in Kilpedder, Co. Wicklow. Help with fire, water, storm, oil leak and burglary insurance claims across the county."
 order: 1
+photo: valley
 ---
 
 Kilpedder is a short drive from Bray, Greystones, Newtownmountkennedy and Wicklow Town. We also look after claims in Arklow, Rathnew, Ashford, Roundwood, Enniskerry, Blessington and Baltinglass.

@@ -5,6 +5,7 @@ seoTitle: "Professional indemnity insurance claims"
 description: "Help with professional indemnity insurance claims in Ireland, where a mistake in professional advice or design has led to a loss."
 summary: "Claims over professional advice or services."
 order: 12
+photo: plans
 ---
 
 Professional indemnity insurance covers people such as engineers, architects, surveyors and consultants when a client says their advice or work caused a loss.

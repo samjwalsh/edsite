@@ -5,6 +5,7 @@ summary: "Get the reason in writing, find the policy clause, answer it with evid
 short: "How to challenge it, step by step."
 pubDate: 2026-12-07
 order: 7
+photo: papers
 ---
 
 ## 1. Get the reason in writing
