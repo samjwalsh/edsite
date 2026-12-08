@@ -18,9 +18,9 @@ Marketing site for a loss assessor business. Static [Astro](https://astro.build)
 
 The file name becomes the URL slug, e.g. `src/content/services/fire.md` → `/services/fire`. Frontmatter is validated by `src/content.config.ts`, so a typo fails the build instead of breaking the page. Quote frontmatter strings that contain a `:`.
 
-### Before going live
+### The `live` switch
 
-`live: false` in `src/site.config.ts` marks every page `noindex`. Set it to `true` once the content is signed off. The build fails if `fees` is empty.
+The site is live, so `live` is `true` in `src/site.config.ts`. Setting it to `false` marks every page `noindex`, for a copy that shouldn't appear in search. The build fails if it is `true` and `fees` is empty.
 
 ### Review mode
 
@@ -93,11 +93,11 @@ The form posts to `/api/enquiry`, which nginx passes to `deploy/enquiry.py`. Tha
 
 If it fails, `sudo docker logs edsite-enquiry` names the error. The mailbox was bought through Blacknight, so it is on Titan's EU server, `smtp0101.titan.email` (the default). The other Titan server rejects the password.
 
-### Going live on claimmanagementservices.ie
+### Domain
 
-1. At the DNS host, change only the website A records (`@` and `www`). Leave MX and TXT records alone: they run the email.
-2. In NPM, add a proxy host for `claimmanagementservices.ie` (as above) and a redirection host from `www.` to it.
-3. Set `live: true` in `src/site.config.ts` and merge.
+`claimmanagementservices.ie` serves the site, `www.` redirects to it, and `stats.` is Umami. Each has an A record pointing at the server and its own entry and certificate in NPM. The domain's MX and TXT records run the email: leave them alone.
+
+The previous WordPress addresses (`/2015/?page_id=…`) are redirected in `nginx.conf`.
 
 ### Backups
 
