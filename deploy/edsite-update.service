@@ -1,0 +1,12 @@
+[Unit]
+Description=Pull and run the latest site image
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/stacks/edsite
+ExecStart=/usr/bin/docker compose pull --quiet
+ExecStart=/usr/bin/docker compose up -d --wait
+ExecStart=/usr/bin/docker image prune -f

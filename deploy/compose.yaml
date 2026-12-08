@@ -1,0 +1,32 @@
+# The public site only, on a server that already runs Nginx Proxy Manager.
+# No published ports: the proxy reaches it by name over its own Docker network, as http://edsite:8080
+services:
+  site:
+    image: ghcr.io/samjwalsh/edsite:latest
+    container_name: edsite
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      start_interval: 2s
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    name: npm_default
+    external: true
