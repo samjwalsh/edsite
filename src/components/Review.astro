@@ -1,0 +1,232 @@
+---
+// Temporary review mode for the preview site: open any page with ?review, tap text, leave a note.
+// Notes stay in that browser until they're copied or shared. Not rendered once site.live is true.
+---
+
+<div id="review" hidden>
+  <strong>Tap any text to add a note</strong>
+  <button type="button" data-do="page">
+    Note on this page
+  </button>
+  <button type="button" data-do="all">
+    All notes (<span data-count>0</span>)
+  </button>
+</div>
+
+<dialog id="review-note" aria-labelledby="review-note-title">
+  <form method="dialog">
+    <h2 id="review-note-title">Your note</h2>
+    <blockquote></blockquote>
+    <textarea rows="5" aria-label="Your note"></textarea>
+    <div class="review-buttons">
+      <button value="save">Save</button>
+      <button value="delete">Delete</button>
+      <button value="cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="review-all" aria-labelledby="review-all-title">
+  <form method="dialog">
+    <h2 id="review-all-title">All notes</h2>
+    <p data-message>Send these to Sam when you're done.</p>
+    <textarea rows="12" readonly aria-label="All notes"></textarea>
+    <div class="review-buttons">
+      <button type="button" data-do="share" hidden>
+        Send
+      </button>
+      <button type="button" data-do="copy">
+        Copy
+      </button>
+      <button value="close">Close</button>
+      <button value="exit">Leave review mode</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  type Note = { page: string; quote: string; nth: number; text: string };
+
+  const bar = document.getElementById("review");
+  const ON = "cms-review";
+  const NOTES = "cms-review-notes";
+  const TARGETS = "main :is(h1, h2, h3, h4, p, li, td, th, dt, dd, blockquote, figcaption, img), footer p";
+
+  function start(bar: HTMLElement) {
+    const param = new URLSearchParams(location.search).get("review");
+    if (param === "off") localStorage.removeItem(ON);
+    else if (param !== null) localStorage.setItem(ON, "1");
+    if (!localStorage.getItem(ON)) return;
+
+    const editor = document.getElementById("review-note") as HTMLDialogElement;
+    const list = document.getElementById("review-all") as HTMLDialogElement;
+    const field = editor.querySelector("textarea")!;
+    const output = list.querySelector("textarea")!;
+    const page = location.pathname.replace(/(.)\/$/, "$1");
+
+    const read = (): Note[] => JSON.parse(localStorage.getItem(NOTES) ?? "[]");
+    const quoteOf = (el: Element) =>
+      (el instanceof HTMLImageElement ? `Photo: ${el.alt}` : (el.textContent ?? ""))
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 200);
+    // Which of several identical pieces of text on the page this one is.
+    const nthOf = (el: Element) =>
+      [...document.querySelectorAll(TARGETS)].filter((other) => quoteOf(other) === quoteOf(el)).indexOf(el);
+    const same = (a: Note, b: Omit<Note, "text">) => a.page === b.page && a.quote === b.quote && a.nth === b.nth;
+
+    function paint() {
+      const notes = read();
+      bar.querySelector("[data-count]")!.textContent = String(notes.length);
+      for (const el of document.querySelectorAll(TARGETS)) {
+        const key = { page, quote: quoteOf(el), nth: nthOf(el) };
+        el.toggleAttribute(
+          "data-noted",
+          notes.some((n) => same(n, key)),
+        );
+      }
+    }
+
+    // An empty quote means the note is about the whole page.
+    function edit(quote: string, nth: number) {
+      const key = { page, quote, nth };
+      editor.querySelector("blockquote")!.textContent = quote || "The whole page";
+      field.value = read().find((n) => same(n, key))?.text ?? "";
+      // On submit, not on close: the close event can arrive a moment late.
+      editor.querySelector("form")!.onsubmit = (event) => {
+        const action = (event.submitter as HTMLButtonElement | null)?.value;
+        if (action !== "save" && action !== "delete") return;
+        const notes = read().filter((n) => !same(n, key));
+        if (action === "save" && field.value.trim()) notes.push({ ...key, text: field.value.trim() });
+        localStorage.setItem(NOTES, JSON.stringify(notes));
+        paint();
+      };
+      editor.showModal();
+    }
+
+    function summary() {
+      const notes = read().sort((a, b) => a.page.localeCompare(b.page));
+      if (!notes.length) return "No notes yet.";
+      return notes
+        .map((n) => `${location.origin}${n.page}\nOn: ${n.quote ? `"${n.quote}"` : "the whole page"}\nNote: ${n.text}`)
+        .join("\n\n");
+    }
+
+    document.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      // Links, tabs and form fields keep working as normal.
+      if (target.closest("a, button, input, select, textarea, summary, label, dialog, #review")) return;
+      const el = target.closest(TARGETS);
+      if (el) edit(quoteOf(el), nthOf(el));
+    });
+
+    bar.querySelector('[data-do="page"]')!.addEventListener("click", () => edit("", 0));
+    bar.querySelector('[data-do="all"]')!.addEventListener("click", () => {
+      output.value = summary();
+      message.textContent = "Send these to Sam when you're done.";
+      list.showModal();
+    });
+
+    const message = list.querySelector("[data-message]")!;
+    list.querySelector('[data-do="copy"]')!.addEventListener("click", async () => {
+      // The clipboard API needs https, so fall back to selecting the text.
+      try {
+        await navigator.clipboard.writeText(output.value);
+      } catch {
+        output.select();
+        document.execCommand("copy");
+      }
+      message.textContent = "Copied. Paste it into a message to Sam.";
+    });
+    const share = list.querySelector<HTMLButtonElement>('[data-do="share"]')!;
+    share.hidden = !navigator.share;
+    share.addEventListener("click", () => void navigator.share({ text: output.value }).catch(() => {}));
+    list.querySelector('button[value="exit"]')!.addEventListener("click", (event) => {
+      event.preventDefault();
+      localStorage.removeItem(ON);
+      location.href = location.pathname;
+    });
+
+    bar.hidden = false;
+    document.documentElement.classList.add("reviewing");
+    paint();
+  }
+
+  if (bar) {
+    try {
+      start(bar);
+    } catch {
+      // Storage is blocked (some private windows), so notes couldn't be kept.
+      if (location.search.includes("review"))
+        alert("Notes can't be saved in this window. Try a normal browser window.");
+    }
+  }
+</script>
+
+<style is:global>
+  #review {
+    position: sticky;
+    z-index: 40;
+    top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    padding: 0.6rem 1rem;
+    background: #ffe58a;
+    color: #1a1a1a;
+  }
+  #review[hidden] {
+    display: none;
+  }
+  #review button,
+  .review-buttons button {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid #1a1a1a;
+    background: #fff;
+    color: #1a1a1a;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .reviewing [data-noted] {
+    background-color: #fff1b8;
+    color: #1a1a1a;
+    outline: 3px solid #e0a800;
+  }
+  .reviewing main aside {
+    top: 5rem;
+  }
+  #review-note,
+  #review-all {
+    width: min(36rem, calc(100% - 2rem));
+    margin: auto;
+    padding: 1.25rem;
+    border: 0;
+    color: #1a1a1a;
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.35);
+  }
+  #review-note form,
+  #review-all form {
+    display: grid;
+    gap: 0.75rem;
+  }
+  #review-note blockquote {
+    max-height: 7rem;
+    overflow: auto;
+    padding-left: 0.75rem;
+    border-left: 3px solid #e0a800;
+  }
+  #review-note textarea,
+  #review-all textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #71869a;
+    font-size: 1rem;
+  }
+  .review-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

@@ -22,6 +22,10 @@ The file name becomes the URL slug, e.g. `src/content/services/fire.md` → `/se
 
 `live: false` in `src/site.config.ts` marks every page `noindex`. Set it to `true` once the content is signed off. The build fails if `fees` is empty.
 
+### Leaving notes on the preview
+
+While `live` is `false`, open any page with `?review` on the end (for example `https://edsite.samjw.xyz/?review`). Tap any text to leave a note, then use **All notes** to copy or send them. Notes stay in that browser, and `?review=off` leaves review mode. Delete `src/components/Review.astro` once sign-off is done.
+
 ### Content rules
 
 The business is regulated by the Central Bank, so the site counts as advertising under [S.I. 81/2025](https://www.irishstatutebook.ie/eli/2025/si/81/made/en/print):
