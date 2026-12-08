@@ -24,7 +24,7 @@ The file name becomes the URL slug, e.g. `src/content/services/fire.md` → `/se
 
 ### Leaving notes on the preview
 
-While `live` is `false`, open any page with `?review` on the end. Tap anything to leave a note, and use **Browse the site** to follow links. `?review=off` leaves review mode. Delete `src/components/Review.astro` and `scripts/review-server.py` once sign-off is done.
+While `live` is `false`, open any page with `?review` on the end. Tap anything to leave a note, and use **Browse the site** to follow links. A list shows the pages not yet opened on that device. `?review=off` leaves review mode. Delete `src/components/Review.astro` and `scripts/review-server.py` once sign-off is done.
 
 To collect notes on your own computer, build the site and serve it with the review server, then open `http://<your computer's IP>:4400/?review` from a device on the same network. Notes are written to `docs/review-notes.md`.
 
