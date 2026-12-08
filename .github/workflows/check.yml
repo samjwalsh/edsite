@@ -19,6 +19,31 @@ jobs:
       - run: docker compose -f deploy/compose.yaml up -d --wait --wait-timeout 240
       - run: docker run --rm --network npm_default curlimages/curl:8.11.1 -fsS -o /dev/null http://edsite:8080/services/fire
       - run: docker run --rm --network npm_default curlimages/curl:8.11.1 -fsS -o /dev/null http://edsite-umami:3000/script.js
+      - name: Old site links land on the right pages
+        run: |
+          set -euo pipefail
+          while read -r query path; do
+            got=$(docker run --rm --network npm_default curlimages/curl:8.11.1 -fsSL -o /dev/null -w '%{url_effective}' "http://edsite:8080/2015/?$query")
+            echo "$query -> $got"
+            test "$got" = "http://edsite:8080$path"
+          done <<'EOF'
+          page_id=28 /about
+          page_id=31 /contact
+          page_id=39 /services/fire
+          page_id=41 /services
+          page_id=43 /services/water
+          page_id=46 /services/burglary
+          page_id=49 /services/subsidence
+          page_id=52 /services/impact
+          page_id=126 /services/cyber
+          p=75 /guides/burst-pipe-what-to-do
+          p=87 /services/fire
+          p=91 /guides/first-24-hours-after-a-house-fire
+          projects=food-claims /services/flood
+          projects=burglary /services/burglary
+          projects=breach-of-policy-warranty /services/refused
+          projects=entitlement-to-alternative-accommodation /services/subsidence
+          EOF
       - name: Export, then install from the export
         run: |
           set -euo pipefail
