@@ -5,10 +5,15 @@ The website of Claim Management Services, a loss assessor in Ireland. Live at ht
 
 ## Private notes
 
-`docs/` is gitignored and exists only on the owner's main computer. If it's there:
+The server, DNS, email and account details are in a private repository, [samjwalsh/edsite-notes](https://github.com/samjwalsh/edsite-notes). It lives in `docs/`, which this repository ignores. If `docs/` is missing, clone it:
 
-- `docs/setup.md`: the server, DNS, email and accounts.
+```sh
+gh repo clone samjwalsh/edsite-notes docs
+```
+
+- `docs/setup.md`: how the live site is put together.
 - `docs/todo.md`: what's done and what's next. Keep it up to date: tick only what you've verified, and mark added tasks **(new)**.
+- After changing anything in `docs/`, commit and push it from inside `docs/`.
 
 This repository is public. Keep server addresses, account names and anything about the business or its clients that isn't already on the site in `docs/`.
 
