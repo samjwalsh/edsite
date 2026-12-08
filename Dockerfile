@@ -1,5 +1,6 @@
 # --- Build the static site ---
-FROM node:24-alpine AS build
+# The output is static, so build natively and only the nginx layer is per-architecture.
+FROM --platform=$BUILDPLATFORM node:24-alpine AS build
 WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml ./

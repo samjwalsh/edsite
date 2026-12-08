@@ -45,37 +45,33 @@ pnpm preview   # serve dist/
 
 ## Deployment
 
-Every push to `main` builds a Docker image in GitHub Actions and publishes it as `ghcr.io/samjwalsh/edsite:latest`. The server runs `docker-compose.yml`, which pulls that image, so the server never needs the source code.
+Every push to `main` builds a Docker image in GitHub Actions and publishes it as `ghcr.io/samjwalsh/edsite:latest` (amd64 and arm64). The server runs `deploy/compose.yaml`, which pulls that image, so the server never needs the source code.
 
-Hosted on Unraid at home, reached from the internet via Nginx Proxy Manager on the VPS over a WireGuard tunnel (no ports opened on the home router).
+The site runs on a VPS that already has Nginx Proxy Manager (NPM). Umami stays on Unraid at home, using the root `docker-compose.yml`.
 
 ```
-visitor ─https─▶ VPS (NPM, TLS) ─WireGuard─▶ Unraid :8090 (site) / :8091 (Umami)
+visitor ─https─▶ VPS: NPM (TLS) ─Docker network─▶ edsite:8080
 ```
 
 ### Updating the site
 
-1. Edit content, `git push`.
-2. GitHub Actions builds and publishes a new image (~1 min).
-3. The Unraid user script pulls it within 15 minutes. To update immediately, run the script manually from **Settings → User Scripts**.
+1. Edit content on a branch, open a pull request, merge it.
+2. GitHub Actions builds and publishes a new image (~2 min).
+3. The server's `edsite-update.timer` pulls it within 15 minutes. To update immediately: `sudo systemctl start edsite-update`.
 
-Rollback: every image is also tagged `sha-<commit>`. Pin `image: ghcr.io/samjwalsh/edsite:sha-abc1234` in the compose file, or `git revert` and push.
+Rollback: every image is also tagged `sha-<commit>`. `git revert` and push, or pin that tag in `/opt/stacks/edsite/compose.yaml`.
 
-### Unraid setup (one-time)
+### Server setup (one-time)
 
-1. **Compose:** install the _Docker Compose Manager_ plugin. Add a stack named `edsite`, paste in `docker-compose.yml`, and create its `.env` from `.env.example` (set `UMAMI_DB_DIR=/mnt/user/appdata/edsite/umami-db`). Compose Up.
-2. **Auto-update:** install the _User Scripts_ plugin, add a script on a custom schedule `*/15 * * * *`:
-   ```sh
-   #!/bin/bash
-   cd /boot/config/plugins/compose.manager/projects/edsite
-   docker compose pull site --quiet && docker compose up -d site && docker image prune -f
-   ```
-   Only `site` auto-updates. Update Umami/Postgres deliberately (`docker compose pull && docker compose up -d`) after checking release notes and taking a backup.
-3. **Tunnel:** connect Unraid to the VPS with WireGuard. The VPS listens (`wireguard-tools`, UDP port open in the firewall); Unraid dials out (_Settings → VPN Manager_, peer type _Server to server access_, endpoint = VPS IP, persistent keepalive 25s so the tunnel survives home NAT). Nothing is opened on the home router.
-4. **Reverse proxy (VPS NPM),** with Let's Encrypt SSL:
-   - `example.com` → `http://<unraid-wg-ip>:8090`
-   - `stats.example.com` → `http://<unraid-wg-ip>:8091`
-5. **Umami:** log in at `stats.example.com` (default `admin` / `umami`, **change it immediately**), add the website, put its ID in `site.analytics.websiteId` in `src/site.config.ts` and push.
+1. Copy `deploy/` to the server and run `sudo bash install.sh`. Run it again after changing anything in `deploy/`.
+2. **DNS:** point an A record for the domain at the server.
+3. **NPM:** add a proxy host for the domain, forwarding `http` to `edsite` port `8080`, with a Let's Encrypt certificate and Force SSL.
+
+### Going live on claimmanagementservices.ie
+
+1. At the DNS host, change only the website A records (`@` and `www`). Leave MX and TXT records alone: they run the email.
+2. In NPM, add a proxy host for `claimmanagementservices.ie` (as above) and a redirection host from `www.` to it.
+3. Set `live: true` in `src/site.config.ts` and merge.
 
 ### Backups
 
