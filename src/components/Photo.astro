@@ -21,7 +21,7 @@ const src = `https://images.unsplash.com/photo-${photos[name].id}?fm=jpg&fit=cro
   alt={alt}
   width={width}
   height={height}
-  widths={[480, 800, 1200, 1600, 2200].filter((w) => w < width).concat(width)}
+  widths={[480, 800, 1200, 1600, 2200, 2880].filter((w) => w < width).concat(width)}
   sizes={sizes}
   quality={72}
   loading={eager ? "eager" : "lazy"}
