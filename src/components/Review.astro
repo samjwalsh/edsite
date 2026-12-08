@@ -1,16 +1,19 @@
 ---
-// Temporary review mode for the preview site: open any page with ?review, tap text, leave a note.
-// Notes stay in that browser until they're copied or shared. Not rendered once site.live is true.
+// Temporary review mode for the preview site: open any page with ?review, tap anything, leave a note.
+// Notes stay in that browser, and are also saved to a computer running scripts/review-server.py.
+// Not rendered once site.live is true.
 ---
 
 <div id="review" hidden>
-  <strong>Tap any text to add a note</strong>
+  <strong data-mode></strong>
+  <button type="button" data-do="mode"></button>
   <button type="button" data-do="page">
     Note on this page
   </button>
   <button type="button" data-do="all">
     All notes (<span data-count>0</span>)
   </button>
+  <span data-status role="status"></span>
 </div>
 
 <dialog id="review-note" aria-labelledby="review-note-title">
@@ -50,7 +53,11 @@
   const bar = document.getElementById("review");
   const ON = "cms-review";
   const NOTES = "cms-review-notes";
-  const TARGETS = "main :is(h1, h2, h3, h4, p, li, td, th, dt, dd, blockquote, figcaption, img), footer p";
+  const DEVICE = "cms-review-device";
+  const BROWSE = "cms-review-browse";
+  // What a tap is attached to. Anything else (blank space, a box) is used as it is.
+  const PARTS = "img, a, button, summary, label, h1, h2, h3, h4, p, li, td, th, dt, dd, blockquote, figcaption";
+  const AREAS = ":is(header, main, footer), :is(header, main, footer) *";
 
   function start(bar: HTMLElement) {
     const param = new URLSearchParams(location.search).get("review");
@@ -65,26 +72,56 @@
     const page = location.pathname.replace(/(.)\/$/, "$1");
 
     const read = (): Note[] => JSON.parse(localStorage.getItem(NOTES) ?? "[]");
-    const quoteOf = (el: Element) =>
-      (el instanceof HTMLImageElement ? `Photo: ${el.alt}` : (el.textContent ?? ""))
-        .replace(/\s+/g, " ")
-        .trim()
-        .slice(0, 200);
-    // Which of several identical pieces of text on the page this one is.
+    const clean = (value?: string | null) => (value ?? "").replace(/\s+/g, " ").trim().slice(0, 200);
+    const quoteOf = (el: Element): string => {
+      if (el instanceof HTMLImageElement) return `Photo: ${el.alt || "(decorative)"}`;
+      if (el.matches("label")) {
+        const kind = el.querySelector("input, select, textarea") ? "Form field" : "Tab";
+        const name = [...el.childNodes].map((node) => clean(node.textContent)).find(Boolean);
+        return `${kind}: ${name}`;
+      }
+      if (el.matches("button, summary")) return `Button: ${clean(el.textContent)}`;
+      if (el.matches("a")) return `Link: ${clean(el.textContent) || el.getAttribute("aria-label")}`;
+      const ownText = [...el.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim());
+      if (ownText || el.matches(PARTS)) return clean(el.textContent);
+      const heading =
+        el.querySelector("h1, h2, h3") ?? el.closest("section, footer, main")?.querySelector("h1, h2, h3");
+      return `Space near: ${clean(heading?.textContent) || el.tagName.toLowerCase()}`;
+    };
+    // Which of several identical pieces on the page this one is.
     const nthOf = (el: Element) =>
-      [...document.querySelectorAll(TARGETS)].filter((other) => quoteOf(other) === quoteOf(el)).indexOf(el);
+      [...document.querySelectorAll(AREAS)].filter((other) => quoteOf(other) === quoteOf(el)).indexOf(el);
     const same = (a: Note, b: Omit<Note, "text">) => a.page === b.page && a.quote === b.quote && a.nth === b.nth;
 
     function paint() {
       const notes = read();
       bar.querySelector("[data-count]")!.textContent = String(notes.length);
-      for (const el of document.querySelectorAll(TARGETS)) {
-        const key = { page, quote: quoteOf(el), nth: nthOf(el) };
+      const seen = new Map<string, number>();
+      for (const el of document.querySelectorAll(AREAS)) {
+        const quote = quoteOf(el);
+        const nth = seen.get(quote) ?? 0;
+        seen.set(quote, nth + 1);
         el.toggleAttribute(
           "data-noted",
-          notes.some((n) => same(n, key)),
+          notes.some((n) => same(n, { page, quote, nth })),
         );
       }
+    }
+
+    // Only works when the site is being served by scripts/review-server.py.
+    async function send() {
+      let device = localStorage.getItem(DEVICE);
+      if (!device) {
+        device = Math.random().toString(36).slice(2, 10);
+        localStorage.setItem(DEVICE, device);
+      }
+      const saved = await fetch("/notes", { method: "POST", body: JSON.stringify({ device, notes: read() }) })
+        .then((response) => response.json())
+        .then((body) => body.saved === true)
+        .catch(() => false);
+      bar.querySelector("[data-status]")!.textContent = saved
+        ? "Saved to Sam's computer"
+        : "Saved on this device only. Use All notes to send them.";
     }
 
     // An empty quote means the note is about the whole page.
@@ -100,6 +137,7 @@
         if (action === "save" && field.value.trim()) notes.push({ ...key, text: field.value.trim() });
         localStorage.setItem(NOTES, JSON.stringify(notes));
         paint();
+        void send();
       };
       editor.showModal();
     }
@@ -112,13 +150,27 @@
         .join("\n\n");
     }
 
-    document.addEventListener("click", (event) => {
-      const target = event.target as Element;
-      // Links, tabs and form fields keep working as normal.
-      if (target.closest("a, button, input, select, textarea, summary, label, dialog, #review")) return;
-      const el = target.closest(TARGETS);
-      if (el) edit(quoteOf(el), nthOf(el));
-    });
+    // While adding notes, a tap on anything opens a note instead of doing what it normally does.
+    function setBrowsing(browsing: boolean) {
+      localStorage.setItem(BROWSE, browsing ? "1" : "");
+      document.documentElement.classList.toggle("noting", !browsing);
+      bar.querySelector("[data-mode]")!.textContent = browsing ? "Browsing" : "Tap anything to add a note";
+      bar.querySelector('[data-do="mode"]')!.textContent = browsing ? "Add notes" : "Browse the site";
+    }
+    document.addEventListener(
+      "click",
+      (event) => {
+        const target = event.target as Element;
+        if (localStorage.getItem(BROWSE) || target.closest("dialog, #review")) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const el = target.closest(PARTS) ?? target;
+        if (el.matches(AREAS)) edit(quoteOf(el), nthOf(el));
+        else edit("", 0);
+      },
+      true,
+    );
+    bar.querySelector('[data-do="mode"]')!.addEventListener("click", () => setBrowsing(!localStorage.getItem(BROWSE)));
 
     bar.querySelector('[data-do="page"]')!.addEventListener("click", () => edit("", 0));
     bar.querySelector('[data-do="all"]')!.addEventListener("click", () => {
@@ -149,7 +201,9 @@
 
     bar.hidden = false;
     document.documentElement.classList.add("reviewing");
+    setBrowsing(Boolean(localStorage.getItem(BROWSE)));
     paint();
+    if (read().length) void send();
   }
 
   if (bar) {
@@ -189,10 +243,40 @@
     font-weight: 600;
     cursor: pointer;
   }
+  /* Keep the bar small on phones. */
+  @media (max-width: 40rem) {
+    #review {
+      gap: 0.35rem;
+      padding: 0.4rem 0.5rem;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    #review strong,
+    #review [data-status] {
+      width: 100%;
+    }
+    #review [data-status]:empty {
+      display: none;
+    }
+    #review button {
+      padding: 0.35rem 0.5rem;
+    }
+  }
+  /* Form fields let the tap through to their label, so no keyboard or dropdown opens. */
+  .noting :is(header, main, footer) :is(input, select, textarea) {
+    pointer-events: none;
+  }
+  .noting :is(header, main, footer) * {
+    cursor: crosshair;
+  }
   .reviewing [data-noted] {
+    outline: 3px solid #e0a800;
+    outline-offset: -1px;
+  }
+  /* Boxes only get the outline, so a note on blank space doesn't turn a whole section yellow. */
+  .reviewing [data-noted]:not(header, main, footer, section, div, form, ul, ol) {
     background-color: #fff1b8;
     color: #1a1a1a;
-    outline: 3px solid #e0a800;
   }
   .reviewing main aside {
     top: 5rem;
