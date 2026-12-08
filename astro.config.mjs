@@ -3,6 +3,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
+import { fileURLToPath } from "node:url";
 import { site } from "./src/site.config.ts";
 
 export default defineConfig({
@@ -10,7 +11,20 @@ export default defineConfig({
   trailingSlash: "never",
   build: { format: "directory" },
   integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith("/privacy") })],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Review mode is only built by `pnpm review`. Otherwise its component is swapped for an empty one.
+    resolve: {
+      alias: process.env.REVIEW
+        ? []
+        : [
+            {
+              find: /^.*\/Review\.astro$/,
+              replacement: fileURLToPath(new URL("./src/components/NoReview.astro", import.meta.url)),
+            },
+          ],
+    },
+  },
   // Stock photos are downloaded at build time, resized and served from our own domain.
   image: { domains: ["images.unsplash.com"] },
   // So are the fonts (no Google CDN).

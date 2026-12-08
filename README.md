@@ -22,18 +22,20 @@ The file name becomes the URL slug, e.g. `src/content/services/fire.md` → `/se
 
 `live: false` in `src/site.config.ts` marks every page `noindex`. Set it to `true` once the content is signed off. The build fails if `fees` is empty.
 
-### Leaving notes on the preview
+### Review mode
 
-While `live` is `false`, open any page with `?review` on the end. Tap anything to leave a note, and use **Browse the site** to follow links. A list shows the pages not yet opened on that device. `?review=off` leaves review mode. Delete `src/components/Review.astro` and `scripts/review-server.py` once sign-off is done.
-
-To collect notes on your own computer, build the site and serve it with the review server, then open `http://<your computer's IP>:4400/?review` from a device on the same network. Notes are written to `docs/review-notes.md`.
+For getting sign-off: someone reads the site and leaves notes on it. It's off in normal builds and on the server.
 
 ```sh
-pnpm build
-python3 scripts/review-server.py
+pnpm review
 ```
 
-On `edsite.samjw.xyz` the notes stay in the browser until you copy or send them from **All notes**.
+That builds the site with review mode and serves it on port 4400. On a device on the same network, open `http://<your computer's IP>:4400/?review`.
+
+- Tap anything to leave a note. **Browse the site** follows links.
+- A list shows the pages not yet opened on that device.
+- Notes are written to `docs/review-notes.md`.
+- `?review=reset` starts a fresh round on that device, and `?review=off` leaves review mode.
 
 ### Content rules
 
