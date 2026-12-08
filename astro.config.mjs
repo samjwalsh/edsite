@@ -9,7 +9,8 @@ import { site } from "./src/site.config.ts";
 export default defineConfig({
   site: site.url,
   trailingSlash: "never",
-  build: { format: "directory" },
+  // The stylesheet goes inside each page: it is small, and a separate file would delay the first paint.
+  build: { format: "directory", inlineStylesheets: "always" },
   integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith("/privacy") })],
   vite: {
     plugins: [tailwindcss()],
