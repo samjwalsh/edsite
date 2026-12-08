@@ -1,5 +1,8 @@
-# The public site only, on a server that already runs Nginx Proxy Manager.
-# No published ports: the proxy reaches it by name over its own Docker network, as http://edsite:8080
+# The site and its analytics, on a server that already runs Nginx Proxy Manager.
+# No published ports: the proxy reaches these by name over its own Docker network:
+#   site   -> http://edsite:8080
+#   Umami  -> http://edsite-umami:3000
+# Secrets live in .env next to this file (written by install.sh).
 services:
   site:
     image: ghcr.io/samjwalsh/edsite:latest
@@ -13,7 +16,7 @@ services:
     security_opt:
       - no-new-privileges:true
     mem_limit: 128m
-    logging:
+    logging: &logging
       options:
         max-size: 10m
         max-file: "3"
@@ -26,7 +29,65 @@ services:
     networks:
       - proxy
 
+  # Umami and Postgres are pinned: update on purpose, after reading the release notes and taking a backup.
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.1
+    container_name: edsite-umami
+    restart: unless-stopped
+    init: true
+    environment:
+      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD:?set in .env}@umami-db:5432/umami
+      APP_SECRET: ${UMAMI_APP_SECRET:?set in .env}
+      TWO_FACTOR_ENCRYPTION_KEY: ${UMAMI_2FA_KEY:?set in .env}
+    depends_on:
+      umami-db:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 640m
+    logging: *logging
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:3000/api/heartbeat"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+      start_interval: 3s
+    networks:
+      - proxy
+      - umami
+
+  umami-db:
+    image: postgres:17.12-alpine
+    container_name: edsite-umami-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD:?set in .env}
+    volumes:
+      - umami-db:/var/lib/postgresql/data
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    logging: *logging
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U umami -d umami"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 2s
+    networks:
+      - umami
+
+volumes:
+  umami-db:
+
 networks:
   proxy:
     name: npm_default
     external: true
+  # Database traffic only; no route to the internet or the proxy.
+  umami:
+    internal: true

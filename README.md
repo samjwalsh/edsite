@@ -47,10 +47,10 @@ pnpm preview   # serve dist/
 
 Every push to `main` builds a Docker image in GitHub Actions and publishes it as `ghcr.io/samjwalsh/edsite:latest` (amd64 and arm64). The server runs `deploy/compose.yaml`, which pulls that image, so the server never needs the source code.
 
-The site runs on a VPS that already has Nginx Proxy Manager (NPM). Umami stays on Unraid at home, using the root `docker-compose.yml`.
+The site and Umami run on a VPS that already has Nginx Proxy Manager (NPM), from `deploy/compose.yaml`. The root `docker-compose.yml` is the older home-server stack.
 
 ```
-visitor ─https─▶ VPS: NPM (TLS) ─Docker network─▶ edsite:8080
+visitor ─https─▶ VPS: NPM (TLS) ─Docker network─▶ edsite:8080 / edsite-umami:3000
 ```
 
 ### Updating the site
@@ -63,9 +63,10 @@ Rollback: every image is also tagged `sha-<commit>`. `git revert` and push, or p
 
 ### Server setup (one-time)
 
-1. Copy `deploy/` to the server and run `sudo bash install.sh`. Run it again after changing anything in `deploy/`.
-2. **DNS:** point an A record for the domain at the server.
-3. **NPM:** add a proxy host for the domain, forwarding `http` to `edsite` port `8080`, with a Let's Encrypt certificate and Force SSL.
+1. Copy `deploy/` to the server as `~/edsite-deploy`. To bring Umami's data from another host, run `bash deploy/export-umami.sh root@OLD_HOST USER@SERVER` on your computer.
+2. On the server, run `sudo bash install.sh` (`--fresh` starts Umami empty; then change its `admin` / `umami` login at once). Run it again after changing anything in `deploy/`. Only `site` updates by itself.
+3. **DNS:** point an A record for each domain at the server.
+4. **NPM:** add a proxy host for each, with a Let's Encrypt certificate and Force SSL: the site to `http://edsite:8080`, Umami to `http://edsite-umami:3000`.
 
 ### Going live on claimmanagementservices.ie
 
