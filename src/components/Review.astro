@@ -1,7 +1,7 @@
 ---
-// Temporary review mode for the preview site: open any page with ?review, tap anything, leave a note.
+// Review mode for sign-off: open any page with ?review, tap anything, leave a note.
 // Notes stay in that browser, and are also saved to a computer running scripts/review-server.py.
-// Not rendered once site.live is true.
+// Only built by `pnpm review`.
 import { getCollection } from "astro:content";
 
 const inOrder = <T extends { data: { order: number } }>(entries: T[]) =>
@@ -140,6 +140,12 @@ const groups = [
 
   function start(bar: HTMLElement) {
     const param = new URLSearchParams(location.search).get("review");
+    // A fresh round: forget this device's notes and pages seen. Notes already saved on the computer are kept.
+    if (param === "reset") {
+      for (const key of [NOTES, SEEN, DEVICE]) localStorage.removeItem(key);
+      // So that reloading the page doesn't wipe the new round.
+      history.replaceState(null, "", `${location.pathname}?review`);
+    }
     if (param === "off") localStorage.removeItem(ON);
     else if (param !== null) localStorage.setItem(ON, "1");
     if (!localStorage.getItem(ON)) return;
