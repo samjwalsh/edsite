@@ -3,7 +3,7 @@ title: "Burglary and theft claims"
 label: "Burglary"
 seoTitle: "Burglary and theft insurance claims"
 description: "Help with burglary and theft insurance claims in Ireland: listing what was stolen, proving ownership and agreeing its value."
-summary: "What was taken, and the doors, windows and locks they broke."
+summary: "Burglaries are traumatic, and we help to make the process as painless as possible."
 photo: window
 order: 5
 ---
@@ -13,8 +13,8 @@ order: 5
 1. Call the Gardaí and get a PULSE incident number. Your insurer will ask for it.
 2. Leave things as they are until the Gardaí have been.
 3. Photograph the point of entry: the lock, the frame, the glass.
-4. Make the house secure and keep the invoice.
-5. Cancel cards and block phones. Call us before you report it, if you can. If you can't reach us, tell your insurer, as policies expect prompt notice.
+4. Make the house secure.
+5. Call us.
 
 ## Proving what you owned
 

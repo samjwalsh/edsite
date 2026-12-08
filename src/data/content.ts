@@ -11,7 +11,7 @@ export const steps = [
   },
   {
     name: "We report the claim",
-    text: "We notify your insurer of your claim. Policies expect this promptly, so don't wait to call us.",
+    text: "We notify your insurer of your claim.",
   },
   {
     name: "We arrange inspections",
@@ -19,11 +19,11 @@ export const steps = [
   },
   {
     name: "We prepare the claim",
-    text: "We prepare claim papers on your behalf, listing and pricing the loss.",
+    text: "We prepare and submit your claim.",
   },
   {
     name: "We negotiate",
-    text: "We negotiate settlement of your claim with the insurer's loss adjuster. You choose whether to accept, and our fee is due once the claim is settled.",
+    text: "We negotiate with your insurer, working to get you the best settlement your policy allows. Our fee is due once your claim is settled.",
   },
 ];
 
@@ -45,7 +45,7 @@ export const stages = [
       "Have your policy, photos and a list of what's damaged ready.",
       "Answer honestly, and don't guess at figures.",
     ],
-    us: "We can meet the adjuster with you, or for you, and put the claim together beforehand.",
+    us: "Call us. We can look to attend or reschedule.",
   },
   {
     name: "I've had an offer",
@@ -54,7 +54,7 @@ export const stages = [
       "Check it against real quotes, not just the total.",
       "Ask how much is being held back until repairs are done.",
     ],
-    us: "We can go through the offer, show what's missing and negotiate the difference.",
+    us: "Send a copy of the offer to us and we can advise on the best course of action.",
   },
   {
     name: "I've been refused",
@@ -63,7 +63,7 @@ export const stages = [
       "Answer that reason with evidence, then complain formally.",
       "If that fails, the Financial Services and Pensions Ombudsman is free.",
     ],
-    us: "We can check the refusal against your policy and tell you whether it's worth challenging.",
+    us: "We will arrange to meet with you and decide on the next steps.",
   },
 ];
 

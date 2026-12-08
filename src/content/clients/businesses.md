@@ -23,7 +23,7 @@ Farm claims often involve several buildings and several kinds of loss.
 
 ## Before the adjuster arrives
 
-1. Make the place safe, then call us. If you can't reach us, tell your insurer or broker, as policies expect prompt notice.
+1. Make the place safe, then call us. If you can't reach us, tell your insurer or broker.
 2. Keep damaged stock until it has been inspected and counted.
 3. Get your accounts, stock records and asset list together.
 4. Log every extra cost from day one.

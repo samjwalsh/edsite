@@ -13,7 +13,7 @@ order: 8
 2. If you can smell oil indoors, open the windows. If anyone feels unwell, leave and get medical advice.
 3. Contain what you can with sand or cat litter. Don't hose it away, which spreads it.
 4. If oil may have reached a drain, stream or well, tell your local authority straight away. Don't drink from the well.
-5. Call us before you report it, if you can. If you can't reach us, tell your insurer, as policies expect prompt notice. Don't dig anything out until it has been recorded.
+5. Call us before you report it, if you can. If you can't reach us, tell your insurer. Don't dig anything out until it has been recorded.
 
 ## Why oil claims get big
 

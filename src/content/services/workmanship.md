@@ -3,7 +3,7 @@ title: "Damage caused by defective workmanship"
 label: "Defective workmanship"
 seoTitle: "Defective workmanship insurance claims"
 description: "Has bad building work damaged your property? What insurance may cover in Ireland, whose policy to claim on and what evidence you need."
-summary: "Damage caused by building work done badly."
+summary: ""
 order: 11
 photo: scaffolding
 ---
@@ -13,7 +13,7 @@ photo: scaffolding
 1. Stop the damage getting worse, and keep the receipts.
 2. Photograph the faulty work before anyone covers it up or repairs it.
 3. Tell the builder or tradesperson in writing, and ask for their insurer's details.
-4. Call us before you report it, if you can. If you can't reach us, tell your insurer, as policies expect prompt notice.
+4. Call us before you report it, if you can. If you can't reach us, tell your insurer.
 5. Find the contract, quotes, invoices, certificates and messages.
 
 ## Faulty work, or damage it caused?

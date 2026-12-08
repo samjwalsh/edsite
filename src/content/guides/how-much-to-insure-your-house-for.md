@@ -22,7 +22,7 @@ The sale price includes the site and depends on the area. The figure your insure
 
 ## Getting a figure
 
-The Society of Chartered Surveyors Ireland has a [rebuilding cost calculator](https://scsi.ie/consumer/build/house-rebuild-calculator/) for typical estate houses. For an older, one-off or very large house, ask a chartered surveyor for a valuation.
+The Society of Chartered Surveyors Ireland has a very useful [rebuilding guide and calculator](https://scsi.ie/consumer/build/house-rebuild-calculator/), used by most insurers and loss adjusters. For an older, one-off or very large house, ask a chartered surveyor for a valuation.
 
 ## Contents
 

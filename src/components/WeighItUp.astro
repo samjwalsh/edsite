@@ -16,11 +16,10 @@ import Section from "./Section.astro";
     </div>
     <div>
       <h3>Weigh up first</h3>
-      <ul>
-        <li>You pay the fee yourself, so it reduces what you're left with.</li>
-        <li>Nobody can guarantee a higher settlement. Your policy sets the limit.</li>
-        <li>You can make the claim yourself. For a small, simple one that is often the better choice.</li>
-      </ul>
+      <p>
+        For a small claim, consider whether it's worth claiming at all, as you could lose your no claims bonus. Give us
+        a ring to check.
+      </p>
     </div>
   </div>
 </Section>
@@ -30,6 +29,9 @@ import Section from "./Section.astro";
     display: grid;
     gap: 2rem 3rem;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  p {
+    margin-top: 0.75rem;
   }
   ul {
     display: grid;

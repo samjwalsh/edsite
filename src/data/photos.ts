@@ -5,7 +5,6 @@ export const photos = {
   fire: { id: "1787293141290-bce37442d4af", alt: "House with its roof burnt away" },
   drip: { id: "1542858485-3a8d2adf6d4e", alt: "Water dripping from a leak" },
   flood: { id: "1657069345471-c54f2432b79c", alt: "Car stranded in floodwater beside houses" },
-  tree: { id: "1645466996104-22f4b160331b", alt: "Large tree blown over in a garden" },
   window: { id: "1533053157386-fec89c75d8a7", alt: "Brick wall with a smashed window" },
   crack: { id: "1606362811767-c96ff375b3d9", alt: "Large crack running down a stone wall" },
   street: { id: "1784022163355-02dc0dd2f60a", alt: "Row of colourful shops on an Irish street" },

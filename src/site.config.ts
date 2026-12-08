@@ -39,7 +39,7 @@ export const site = {
     { service: "First call and visit", fee: "No charge" },
     {
       service: "Preparing and negotiating an insurance claim",
-      fee: "10% of the settlement, plus VAT",
+      fee: "10% of the settlement, plus VAT at 23%",
       notes: "Due once the claim is settled. If the claim is refused, you owe nothing.",
     },
   ] as { service: string; fee: string; notes?: string }[],
