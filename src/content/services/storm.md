@@ -20,6 +20,8 @@ order: 3
 
 This is the argument in most storm claims. The insurer may say the roof was already failing and the wind only showed it up. Good evidence of the roof's condition before the storm helps: older photos, repair invoices, and a roofer's written opinion on what failed and why.
 
+There is more in [leaking roofs: storm or wear and tear](/guides/leaking-roof-storm-or-wear-and-tear).
+
 ## Check your policy for
 
 - **Fences and gates.** Many policies exclude storm damage to them.

@@ -116,7 +116,7 @@ const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(b
   )}
 
   <Section title="Common questions" ruled>
-    <Faq />
+    <Faq limit={5} />
   </Section>
 
   <Section title="Guides" ruled>

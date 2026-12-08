@@ -23,6 +23,8 @@ You would be €10,000 short, even though the damage was far below the sum insur
 
 ## Check your figure
 
+See [how much to insure your house for](/guides/how-much-to-insure-your-house-for) for what to include.
+
 - Use the [Society of Chartered Surveyors Ireland calculator](https://scsi.ie/consumer/build/house-rebuild-calculator/). It is designed for typical estate houses.
 - For a period, one-off or very large house, ask a chartered surveyor for a reinstatement valuation.
 - Include garages, extensions, demolition and professional fees.

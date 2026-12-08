@@ -112,6 +112,22 @@ export const faqs = [
     q: "What do you charge?",
     a: "10% of the settlement plus VAT, due once the claim is settled. If the claim is refused, you owe us nothing.",
   },
+  {
+    q: "Will claiming put up my premium?",
+    a: "It can. Each insurer sets its own prices, and a claim may raise your premium at renewal or reduce a no claims discount. If the damage is not much more than your excess, talk to your broker before you claim.",
+  },
+  {
+    q: "Can I throw out damaged things?",
+    a: "Not yet, if you can help it. Damaged items are evidence, and the insurer may want to see them. If something has to go for safety or hygiene, photograph it first, write down what it was and tell your insurer.",
+  },
+  {
+    q: "Can I use my own builder?",
+    a: "Often, yes. Some policies let the insurer choose between paying you and arranging the repair itself, and some pay differently if you don't use the insurer's contractors. Check your policy and ask before work starts.",
+  },
+  {
+    q: "Will insurance pay for somewhere to stay?",
+    a: "Many home policies do if your house can't be lived in, usually up to a limit. Ask your insurer before you book anything, and keep every receipt.",
+  },
 ];
 
 // Real client reviews only. Each needs the client's consent, their name and the date (reg. 85).

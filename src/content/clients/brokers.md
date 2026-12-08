@@ -15,7 +15,7 @@ Some claims need more time on site than a broker can give: a serious fire, a dis
 
 ## Contractors
 
-If you're on a job and the insurer's figure won't cover the work, the owner can ask us to look at it. An itemised quote with measurements and photos helps us most. The owner always chooses who does the repairs.
+If you're on a job and the insurer's figure won't cover the work, the owner can ask us to look at it. An itemised quote with measurements and photos helps us most. We don't tell the owner who to use for the repairs.
 
 ## Solicitors, accountants and property managers
 
