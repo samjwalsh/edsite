@@ -6,6 +6,7 @@ description: "Has your insurer refused your property claim or made a low offer? 
 summary: "A second look at a refusal, or at an offer that won't cover the work."
 problem: true
 order: 20
+photo: papers
 ---
 
 ## Before you accept an offer

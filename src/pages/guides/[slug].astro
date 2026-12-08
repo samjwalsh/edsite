@@ -10,7 +10,7 @@ type Props = CollectionEntry<"guides">;
 
 const guide = Astro.props;
 const { Content } = await render(guide);
-const { title, description, summary, pubDate, updatedDate } = guide.data;
+const { title, description, summary, photo, pubDate, updatedDate } = guide.data;
 const fmt = new Intl.DateTimeFormat("en-IE", { dateStyle: "long" });
 const business = { "@id": new URL("/#business", Astro.site).href };
 
@@ -34,6 +34,7 @@ const jsonLd = [
   description={description}
   heading={title}
   summary={summary}
+  photo={photo}
   crumb={{ href: "/guides", label: "Guides" }}
   type="article"
   jsonLd={jsonLd}

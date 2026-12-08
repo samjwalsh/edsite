@@ -5,6 +5,7 @@ seoTitle: "Defective workmanship insurance claims"
 description: "Has bad building work damaged your property? What insurance may cover in Ireland, whose policy to claim on and what evidence you need."
 summary: "Damage caused by building work done badly."
 order: 11
+photo: scaffolding
 ---
 
 ## What to do now

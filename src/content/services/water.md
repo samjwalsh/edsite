@@ -4,8 +4,8 @@ label: "Escape of water"
 seoTitle: "Burst pipe and water leak insurance claims"
 description: "Help with burst pipe and water leak insurance claims in Ireland, from drying out to agreeing the full cost of repairs."
 summary: "Burst pipes, leaking tanks and ceilings that come down."
-photo: ceiling
 order: 2
+photo: drip
 ---
 
 ## What to do now

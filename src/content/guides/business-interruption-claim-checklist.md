@@ -5,6 +5,7 @@ summary: "A lost income claim rests on records: what you were earning, what you 
 short: "The records to gather and the terms to check."
 pubDate: 2026-12-08
 order: 11
+photo: street
 ---
 
 ## In the first few days

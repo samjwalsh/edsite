@@ -5,6 +5,7 @@ summary: "If your house is insured for 75% of what it costs to rebuild, the insu
 short: "How it works, and how to check your figure."
 pubDate: 2026-12-07
 order: 6
+photo: townhouse
 ---
 
 Your house should be insured for what it would cost to **rebuild**, not what it would sell for. If the figure is too low, the insurer may use the "average clause" to cut your claim in proportion.

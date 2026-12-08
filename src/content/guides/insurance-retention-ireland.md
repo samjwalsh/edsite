@@ -5,6 +5,7 @@ summary: "No more than 5% of a settlement under €40,000, or 10% of one of €4
 short: "The legal limit, with examples."
 pubDate: 2026-12-07
 order: 5
+photo: scaffolding
 ---
 
 Insurers sometimes pay part of a property claim up front and the rest when the work is finished and you send in the invoices. The part held back is called a **retention**.

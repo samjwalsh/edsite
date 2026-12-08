@@ -3,7 +3,7 @@
 interface Props {
   title: string;
   id?: string;
-  tone?: "white" | "blue" | "pale";
+  tone?: "white" | "blue" | "pale" | "navy";
   ruled?: boolean; // line above, for two white sections in a row
 }
 const { title, id, tone = "white", ruled = false } = Astro.props;
@@ -26,6 +26,13 @@ const { title, id, tone = "white", ruled = false } = Astro.props;
   }
   .pale {
     background: var(--color-brand-50);
+  }
+  .navy {
+    background: var(--color-brand-900);
+    color: #fff;
+  }
+  .navy h2 {
+    color: #fff;
   }
   .cols {
     display: grid;

@@ -55,31 +55,39 @@ const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(b
     <VersusTable />
   </Section>
 
-  <section class="split">
-    <Photo name="ceiling" width={1400} height={1280} sizes="(min-width: 900px) 50vw, 100vw" class="side" />
-    <div>
-      <h2>When a claim goes wrong</h2>
-      <dl>
-        {problems.map((p) => (
-          <div>
-            <dt>
-              <a href={p.href}>{p.name}</a>
-            </dt>
-            <dd>{p.text}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </section>
+  <Section title="When a claim goes wrong" tone="navy">
+    <dl class="pairs problems">
+      {problems.map((p) => (
+        <div>
+          <dt>
+            <a href={p.href}>{p.name}</a>
+          </dt>
+          <dd>{p.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
 
   <Section title="How a claim runs">
     <Steps />
   </Section>
 
   <Section title="Who we act for" tone="blue">
-    <dl class="clients">
+    <dl class="pairs">
       {clients.map((c) => (
         <div>
+          {c.data.photo && (
+            <a href={`/who-we-help/${c.id}`} tabindex="-1" aria-hidden="true">
+              <Photo
+                name={c.data.photo}
+                width={800}
+                height={480}
+                sizes="(min-width: 600px) 28rem, 100vw"
+                alt=""
+                class="thumb"
+              />
+            </a>
+          )}
           <dt>
             <a href={`/who-we-help/${c.id}`}>{c.data.label}</a>
           </dt>
@@ -160,33 +168,19 @@ const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(b
     height: 15rem;
     object-fit: cover;
   }
-  .split {
+  .pairs {
     display: grid;
-    background: var(--color-brand-900);
+    gap: 2.25rem 3rem;
+  }
+  .problems dt {
     color: #fff;
   }
-  .split :is(h2, dt) {
-    color: #fff;
-  }
-  .side {
+  .thumb {
     width: 100%;
-    height: 100%;
-    max-height: 20rem;
+    height: auto;
+    aspect-ratio: 5 / 3;
+    margin-bottom: 0.9rem;
     object-fit: cover;
-  }
-  .split > div {
-    padding: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 5vw, 5rem);
-  }
-  .split dl {
-    display: grid;
-    gap: 1.5rem;
-    max-width: 32rem;
-    margin-top: 2rem;
-  }
-  .clients {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: 2rem 3rem;
   }
   dt a {
     text-decoration: underline;
@@ -222,6 +216,11 @@ const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(b
     margin-top: 0.75rem;
     font-weight: 600;
   }
+  @media (min-width: 600px) {
+    .pairs {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
   @media (min-width: 900px) {
     /* The contact box sits beside the headline and runs down over the photo. */
     .hero {
@@ -243,12 +242,6 @@ const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(b
       align-self: start;
       z-index: 1;
       margin-block: clamp(1.5rem, 3vw, 3rem) 2.5rem;
-    }
-    .split {
-      grid-template-columns: 1fr 1fr;
-    }
-    .side {
-      max-height: none;
     }
   }
 </style>

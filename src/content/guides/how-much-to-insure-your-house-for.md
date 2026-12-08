@@ -5,6 +5,7 @@ summary: "Insure the building for what it would cost to rebuild it, not what it 
 short: "Working out your rebuilding and contents figures."
 pubDate: 2026-12-08
 order: 10
+photo: cottage
 ---
 
 ## Rebuilding cost, not sale price
