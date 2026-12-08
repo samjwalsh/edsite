@@ -1,9 +1,9 @@
 ---
-title: "Burst pipe and water leak claims"
-label: "Escape of water"
-seoTitle: "Burst pipe and water leak insurance claims"
-description: "Help with burst pipe and water leak insurance claims in Ireland, from drying out to agreeing the full cost of repairs."
-summary: "Burst pipes, leaking tanks and ceilings that come down."
+title: "Water damage claims"
+label: "Water damage"
+seoTitle: "Water damage and burst pipe insurance claims"
+description: "Help with water damage insurance claims in Ireland, including burst pipes and leaks, from drying out to the full cost of repairs."
+summary: "Leaks, burst pipes, leaking tanks and ceilings that come down."
 order: 2
 photo: drip
 ---
