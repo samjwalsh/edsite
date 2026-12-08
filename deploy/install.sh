@@ -16,6 +16,7 @@ fi
 systemctl stop edsite-update.timer 2>/dev/null || true
 install -d /opt/stacks/edsite
 install -m 644 compose.yaml /opt/stacks/edsite/compose.yaml
+install -m 644 enquiry.py /opt/stacks/edsite/enquiry.py
 
 ENV=/opt/stacks/edsite/.env
 if [ ! -f "$ENV" ]; then
@@ -40,7 +41,8 @@ fi
 
 install -m 644 "$SRC/edsite-update.service" "$SRC/edsite-update.timer" /etc/systemd/system/
 systemctl daemon-reload
-if ! { docker compose pull --quiet && docker compose up -d --wait; }; then
+# The form's script is a mounted file, so recreate its container to pick up changes.
+if ! { docker compose pull --quiet && docker compose up -d --wait && docker compose up -d --wait --force-recreate --no-deps enquiry; }; then
   docker compose ps; docker compose logs --tail 20
   exit 1
 fi

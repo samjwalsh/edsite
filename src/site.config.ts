@@ -16,6 +16,8 @@ export const site = {
   phoneHref: "tel:+35315242980",
   mobile: "087 912 2270",
   mobileHref: "tel:+353879122270",
+  textHref: "sms:+353879122270",
+  whatsappHref: "https://wa.me/353879122270",
   email: "info@claimmanagementservices.ie",
 
   address: {
