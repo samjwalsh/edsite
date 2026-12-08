@@ -63,6 +63,7 @@ if (site.live && site.fees.length === 0) {
 }
 
 export const nav = [
+  { href: "/", label: "Home" },
   { href: "/services", label: "Claims" },
   { href: "/who-we-help", label: "Who we help" },
   { href: "/how-it-works", label: "How it works" },
