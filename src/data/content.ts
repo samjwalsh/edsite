@@ -7,23 +7,23 @@ export const steps = [
   },
   {
     name: "We visit",
-    text: "We inspect the damage, read your policy and tell you whether we think the loss is covered.",
+    text: "We inspect the damage and confirm cover under your policy.",
   },
   {
     name: "We report the claim",
-    text: "We notify your insurer. Policies expect this promptly, so don't wait to call us.",
+    text: "We notify your insurer of your claim. Policies expect this promptly, so don't wait to call us.",
   },
   {
     name: "We arrange inspections",
-    text: "We set up any inspections the claim needs.",
+    text: "We arrange all necessary inspections.",
   },
   {
     name: "We prepare the claim",
-    text: "We list and price the loss, gather the evidence and prepare the claim papers.",
+    text: "We prepare claim papers on your behalf, listing and pricing the loss.",
   },
   {
     name: "We negotiate",
-    text: "We negotiate the settlement with the insurer's loss adjuster. You choose whether to accept, and our fee is due once the claim is settled.",
+    text: "We negotiate settlement of your claim with the insurer's loss adjuster. You choose whether to accept, and our fee is due once the claim is settled.",
   },
 ];
 
