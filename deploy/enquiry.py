@@ -7,7 +7,7 @@ from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 
-HOST = os.environ.get("SMTP_HOST", "smtp.titan.email")
+HOST = os.environ.get("SMTP_HOST", "smtp0101.titan.email")
 # 587 with STARTTLS: Hetzner blocks outgoing 25 and 465.
 PORT = int(os.environ.get("SMTP_PORT", "587"))
 STARTTLS = os.environ.get("SMTP_STARTTLS", "1") == "1"

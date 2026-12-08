@@ -91,7 +91,7 @@ The form posts to `/api/enquiry`, which nginx passes to `deploy/enquiry.py`. Tha
 2. On the server, run `sudo nano /opt/stacks/edsite/.env` and add `SMTP_PASSWORD='the mailbox password'` (keep the single quotes). `SMTP_USER` and `ENQUIRY_TO` default to info@.
 3. Run `cd /opt/stacks/edsite && sudo docker compose up -d`, then send a test enquiry from the site.
 
-If it fails, `sudo docker logs edsite-enquiry` names the error. Titan also has an EU server, `smtp0101.titan.email` (set `SMTP_HOST`).
+If it fails, `sudo docker logs edsite-enquiry` names the error. The mailbox was bought through Blacknight, so it is on Titan's EU server, `smtp0101.titan.email` (the default). The other Titan server rejects the password.
 
 ### Going live on claimmanagementservices.ie
 

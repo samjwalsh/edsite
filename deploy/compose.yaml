@@ -41,7 +41,7 @@ services:
     environment:
       SMTP_USER: ${SMTP_USER:-info@claimmanagementservices.ie}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-      SMTP_HOST: ${SMTP_HOST:-smtp.titan.email}
+      SMTP_HOST: ${SMTP_HOST:-smtp0101.titan.email}
       ENQUIRY_TO: ${ENQUIRY_TO:-info@claimmanagementservices.ie}
     volumes:
       - ./enquiry.py:/app/enquiry.py:ro
