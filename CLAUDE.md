@@ -1,0 +1,28 @@
+# Notes for agents
+
+The website of Claim Management Services, a loss assessor in Ireland. Live at https://claimmanagementservices.ie.
+[README.md](README.md) explains the layout, content, deployment and contact form. Read it first.
+
+## Private notes
+
+`docs/` is gitignored and exists only on the owner's main computer. If it's there:
+
+- `docs/setup.md`: the server, DNS, email and accounts.
+- `docs/todo.md`: what's done and what's next. Keep it up to date: tick only what you've verified, and mark added tasks **(new)**.
+
+This repository is public. Keep server addresses, account names and anything about the business or its clients that isn't already on the site in `docs/`.
+
+## Working here
+
+- Branch, open a pull request, and merge only when asked. Merging to `main` publishes to the live site.
+- Run `pnpm build` and `pnpm exec prettier --check` on what you changed. The pull request check also builds and starts the Docker images.
+- Only the site image updates itself on the server. A change in `deploy/` does nothing until `install.sh` is run there again.
+- Anything needing a password (sudo, mailbox, DNS host) is typed by the owner, not by an agent.
+- The text is regulated advertising: follow "Content rules" in the README. The business owner approves wording, so don't rewrite claims about the service unasked.
+
+## Things that have caught us out
+
+- The mailbox is on Titan's EU server (`smtp0101.titan.email`). The standard Titan server rejects a correct password.
+- The server host blocks outgoing ports 25 and 465, so mail goes through 587.
+- In the server's `.env`, the mailbox password needs single quotes.
+- `astro build --outDir` fails if the folder is on another filesystem, such as `/tmp`.
