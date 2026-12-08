@@ -19,6 +19,12 @@ jobs:
       - run: docker compose -f deploy/compose.yaml up -d --wait --wait-timeout 240
       - run: docker run --rm --network npm_default curlimages/curl:8.11.1 -fsS -o /dev/null http://edsite:8080/services/fire
       - run: docker run --rm --network npm_default curlimages/curl:8.11.1 -fsS -o /dev/null http://edsite-umami:3000/script.js
+      # No mailbox password here, so 503 shows the request got through nginx to the form's container.
+      - name: Contact form is wired up
+        run: |
+          set -euo pipefail
+          got=$(docker run --rm --network npm_default curlimages/curl:8.11.1 -sS -o /dev/null -w '%{http_code}' --data 'name=a&phone=1&location=x' http://edsite:8080/api/enquiry)
+          test "$got" = 503
       - name: Old site links land on the right pages
         run: |
           set -euo pipefail

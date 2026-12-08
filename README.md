@@ -68,6 +68,16 @@ Rollback: every image is also tagged `sha-<commit>`. `git revert` and push, or p
 3. **DNS:** point an A record for each domain at the server.
 4. **NPM:** add a proxy host for each, with a Let's Encrypt certificate and Force SSL: the site to `http://edsite:8080`, Umami to `http://edsite-umami:3000`.
 
+### Contact form
+
+The form posts to `/api/enquiry`, which nginx passes to `deploy/enquiry.py`. That emails the answers through the business mailbox and keeps no copy. To switch it on:
+
+1. Copy `deploy/` to the server again and run `sudo bash install.sh`.
+2. On the server, run `sudo nano /opt/stacks/edsite/.env` and add `SMTP_PASSWORD='the mailbox password'` (keep the single quotes). `SMTP_USER` and `ENQUIRY_TO` default to info@.
+3. Run `cd /opt/stacks/edsite && sudo docker compose up -d`, then send a test enquiry from the site.
+
+If it fails, `sudo docker logs edsite-enquiry` names the error. Titan also has an EU server, `smtp0101.titan.email` (set `SMTP_HOST`).
+
 ### Going live on claimmanagementservices.ie
 
 1. At the DNS host, change only the website A records (`@` and `www`). Leave MX and TXT records alone: they run the email.

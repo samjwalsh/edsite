@@ -29,6 +29,37 @@ services:
     networks:
       - proxy
 
+  # Emails the contact form. The site's nginx passes /api/enquiry to it.
+  # Until SMTP_PASSWORD is in .env the form tells visitors to call or email instead.
+  enquiry:
+    image: python:3.14-alpine
+    container_name: edsite-enquiry
+    restart: unless-stopped
+    command: ["python", "-u", "/app/enquiry.py"]
+    user: "65534:65534"
+    read_only: true
+    environment:
+      SMTP_USER: ${SMTP_USER:-info@claimmanagementservices.ie}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_HOST: ${SMTP_HOST:-smtp.titan.email}
+      ENQUIRY_TO: ${ENQUIRY_TO:-info@claimmanagementservices.ie}
+    volumes:
+      - ./enquiry.py:/app/enquiry.py:ro
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    logging: *logging
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      start_interval: 2s
+    networks:
+      - proxy
+
   # Umami and Postgres are pinned: update on purpose, after reading the release notes and taking a backup.
   umami:
     image: ghcr.io/umami-software/umami:3.5.1
