@@ -72,6 +72,9 @@ const areas = (await getCollection("areas")).sort(byOrder);
             <a href="/fees">Fees</a>
           </li>
           <li>
+            <a href="/terms-of-business.pdf">Terms of business (PDF)</a>
+          </li>
+          <li>
             <a href="/complaints">Regulation and complaints</a>
           </li>
           <li>
@@ -81,6 +84,9 @@ const areas = (await getCollection("areas")).sort(byOrder);
       </div>
     </div>
     <p class="reg">{site.regulatoryStatement}</p>
+    <p class="copy">
+      &copy; {new Date().getFullYear()} {site.legalName}, trading as {site.name}
+    </p>
   </div>
 </footer>
 
@@ -115,8 +121,13 @@ const areas = (await getCollection("areas")).sort(byOrder);
     column-gap: 1.5rem;
   }
   .reg {
-    padding-block: 1.5rem;
+    padding-block: 1.5rem 0.5rem;
     border-top: 1px solid rgb(255 255 255 / 0.25);
+  }
+  .copy {
+    padding-bottom: 1.5rem;
+    font-size: 0.875rem;
+    opacity: 0.75;
   }
   @media (min-width: 640px) {
     .cols {

@@ -43,6 +43,10 @@ That builds the site with review mode and serves it on port 4400. On a device on
 - Notes are written to `docs/review-notes.md`.
 - `?review=reset` starts a fresh round on that device, and `?review=off` leaves review mode.
 
+### Terms of business
+
+The terms are a PDF, not a page: [public/terms-of-business.pdf](public/terms-of-business.pdf), linked from the footer and the fees page. The text is in [terms/terms-of-business.md](terms/terms-of-business.md). After editing it, run `scripts/build-terms.sh` (needs `pandoc` and LibreOffice) and commit both files. The Central Bank's rules (S.I. 81/2025, regs 51 and 52) also require each client to be given a stand-alone copy before the first service, so Edmond sends or hands over this same PDF.
+
 ### Content rules
 
 The business is regulated by the Central Bank, so the site counts as advertising under [S.I. 81/2025](https://www.irishstatutebook.ie/eli/2025/si/81/made/en/print):
