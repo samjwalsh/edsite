@@ -28,6 +28,7 @@ This repository is public. Keep server addresses, account names and anything abo
 ## Things that have caught us out
 
 - The mailbox is on Titan's EU server (`smtp0101.titan.email`). The standard Titan server rejects a correct password.
+- The domain's SPF record must include Titan's EU name, `spf0101.titan.email`. The standard `spf.titan.email` makes Titan refuse the contact form's mail (`SMTPSenderRefused`, 550 5.7.2).
 - The server host blocks outgoing ports 25 and 465, so mail goes through 587.
 - In the server's `.env`, the mailbox password needs single quotes.
 - `astro build --outDir` fails if the folder is on another filesystem, such as `/tmp`.
