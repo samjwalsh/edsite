@@ -4,18 +4,19 @@ Marketing site for a loss assessor business. Static [Astro](https://astro.build)
 
 ## Editing content
 
-| What                                                        | Where                                                 |
-| ----------------------------------------------------------- | ----------------------------------------------------- |
-| Business details, fee schedule, analytics ID, `live` switch | `src/site.config.ts`                                  |
-| Claim pages (`/services/*`)                                 | `src/content/services/*.md`                           |
-| Who we help (`/who-we-help/*`)                              | `src/content/clients/*.md`                            |
-| Area pages (`/areas/*`)                                     | `src/content/areas/*.md`                              |
-| Guides (`/guides/*`)                                        | `src/content/guides/*.md` (set `draft: true` to hide) |
-| Home, about, fees, contact and other pages                  | `src/pages/*.astro`                                   |
-| Steps, claim stages, questions, client reviews              | `src/data/content.ts`                                 |
-| Photos (names and descriptions)                             | `src/data/photos.ts`                                  |
-| Photo files                                                 | `src/assets/photos/<name>.jpg`                        |
-| Brand colours                                               | `src/styles/global.css` (`@theme`)                    |
+| What                                                         | Where                                                 |
+| ------------------------------------------------------------ | ----------------------------------------------------- |
+| Business details, fee schedule, analytics ID, `live` switch  | `src/site.config.ts`                                  |
+| Claim pages (`/services/*`)                                  | `src/content/services/*.md`                           |
+| Who we help (`/who-we-help/*`)                               | `src/content/clients/*.md`                            |
+| Area pages (`/areas/*`)                                      | `src/content/areas/*.md`                              |
+| Guides (`/guides/*`)                                         | `src/content/guides/*.md` (set `draft: true` to hide) |
+| Home, about, fees, contact and other pages                   | `src/pages/*.astro`                                   |
+| Link-preview picture (`/og.jpg`, drawn when the site builds) | `src/pages/og.jpg.ts`                                 |
+| Steps, claim stages, questions, client reviews               | `src/data/content.ts`                                 |
+| Photos (names and descriptions)                              | `src/data/photos.ts`                                  |
+| Photo files                                                  | `src/assets/photos/<name>.jpg`                        |
+| Brand colours                                                | `src/styles/global.css` (`@theme`)                    |
 
 The file name becomes the URL slug, e.g. `src/content/services/fire.md` → `/services/fire`. Frontmatter is validated by `src/content.config.ts`, so a typo fails the build instead of breaking the page. Quote frontmatter strings that contain a `:`.
 
