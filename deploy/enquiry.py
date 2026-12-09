@@ -1,6 +1,7 @@
 """Emails the website's enquiry form to the business. Standard library only; nothing is saved to disk."""
 
 import os
+import re
 import smtplib
 import sys
 from email.message import EmailMessage
@@ -26,6 +27,27 @@ FIELDS = {
 }
 REQUIRED = ("name", "phone", "location")
 MAX_BODY = 16_000
+
+# The page's script always sends these, so a program posting straight to the address usually misses them.
+MIN_MILLISECONDS_ON_PAGE = 2000
+PHONE = re.compile(r"(\+|0)\d{6,14}")  # Irish numbers start with 0, international ones with + or 00
+LINK = re.compile(r"https?:|://|www\.", re.I)
+
+
+def spam_reason(form, values):
+    """Why this looks automated, or None. Names the rule only: the log must not hold what people typed."""
+    try:
+        if int(form.get("took", [""])[0]) < MIN_MILLISECONDS_ON_PAGE:
+            return "too quick"
+    except ValueError:
+        return "not sent from the page"
+    if not values["stage"]:
+        return "not sent from the page"
+    if not PHONE.fullmatch(re.sub(r"[\s().-]", "", values["phone"])):
+        return "phone number"
+    if any(LINK.search(values[key]) for key in ("name", "location", "message")):
+        return "web link"
+    return None
 
 
 def send(values):
@@ -72,6 +94,10 @@ class Handler(BaseHTTPRequestHandler):
         values = {key: form.get(key, [""])[0].strip()[:3000] for key in FIELDS}
         if not all(values[key] for key in REQUIRED):
             return self.reply(400, "Please give your name, phone number and where the property is.")
+        reason = spam_reason(form, values)
+        if reason:
+            print(f"rejected: {reason}", file=sys.stderr, flush=True)
+            return self.reply(400, "That couldn't be sent. Please call or email us.")
         if not USER or (STARTTLS and not PASSWORD):
             return self.reply(503, "The form isn't set up yet. Please call or email us.")
         try:

@@ -1,5 +1,6 @@
 ---
-// Posts to deploy/enquiry.py, which emails the answers to us. Field names must match FIELDS there.
+// Posts to deploy/enquiry.py, which emails the answers to us. Field names must match FIELDS there,
+// and the checks in spam_reason() there must still accept what this page sends.
 import { getCollection } from "astro:content";
 import { site } from "../site.config";
 
@@ -16,7 +17,15 @@ const claims = (await getCollection("services", ({ data }) => !data.problem)).so
   </label>
   <label>
     Your phone number
-    <input name="phone" type="tel" autocomplete="tel" maxlength="40" required />
+    <input
+      name="phone"
+      type="tel"
+      autocomplete="tel"
+      maxlength="40"
+      pattern="\(?(\+|0)[0-9 \(\)\.\-]{6,}"
+      title="Start with 0 or +, for example 087 123 4567"
+      required
+    />
   </label>
   <label>
     What happened?
@@ -82,6 +91,7 @@ const claims = (await getCollection("services", ({ data }) => !data.problem)).so
   const form = document.querySelector<HTMLFormElement>("#enquiry");
   const button = form?.querySelector("button");
   const status = form?.querySelector<HTMLElement>(".status");
+  const opened = Date.now();
 
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -92,6 +102,8 @@ const claims = (await getCollection("services", ({ data }) => !data.problem)).so
 
     const data = new URLSearchParams();
     for (const [key, value] of new FormData(form)) data.append(key, String(value));
+    // How long the page was open. The server turns away anything sent faster than a person could type.
+    data.append("took", String(Date.now() - opened));
     const sent = await fetch(form.action, { method: "POST", body: data }).then(
       (response) => response.ok,
       () => false,
