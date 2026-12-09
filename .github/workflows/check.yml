@@ -23,7 +23,7 @@ jobs:
       - name: Contact form is wired up
         run: |
           set -euo pipefail
-          got=$(docker run --rm --network npm_default curlimages/curl:8.11.1 -sS -o /dev/null -w '%{http_code}' --data 'name=a&phone=1&location=x' http://edsite:8080/api/enquiry)
+          got=$(docker run --rm --network npm_default curlimages/curl:8.11.1 -sS -o /dev/null -w '%{http_code}' --data 'name=a&phone=0871234567&location=x&stage=s&took=5000' http://edsite:8080/api/enquiry)
           test "$got" = 503
       - name: Old site links land on the right pages
         run: |
