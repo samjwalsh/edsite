@@ -8,7 +8,7 @@ export const site = {
   url: "https://claimmanagementservices.ie",
   name: "Claim Management Services",
   legalName: "Edmond Walsh",
-  tagline: "Loss assessor based in north Leinster, covering all of Ireland",
+  homeTitle: "Claim Management Services | Loss Assessor in Ireland",
   description:
     "Loss assessor based in north Leinster. We prepare property insurance claims and negotiate them with your insurer, for homes and businesses across Ireland.",
 
