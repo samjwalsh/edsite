@@ -22,19 +22,31 @@ const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(b
 <BaseLayout>
   <section class="hero">
     <div class="say">
-      <h1>Insurance claims, prepared and negotiated for you</h1>
+      <h1>Take the stress out of insurance claims.</h1>
       <p>
-        When your property is damaged, your insurer sends someone to protect its interests. Claim Management Services
-        are loss assessors, and we protect your interests. We prepare your claim, negotiate with your insurer, and work
-        to secure the settlement you're entitled to.
+        When your property is damaged, your insurer tries to protect their interests. Claim Management Services are loss
+        assessors, and we work to get you the settlement you are entitled to. We prepare your claim and negotiate with
+        your insurer on your behalf.
       </p>
       <p class="call">
         <a class="btn" href={site.phoneHref} data-umami-event="call" data-umami-event-place="hero">
           Call {site.phone}
         </a>
-        <a href={site.mobileHref} data-umami-event="call" data-umami-event-place="hero-mobile">
-          or {site.mobile}
+        <span class="btn-group">
+          <a class="btn" href={site.mobileHref} data-umami-event="call" data-umami-event-place="hero-mobile">
+            Call {site.mobile}
+          </a>
+          <a class="btn alt" href={site.textHref} data-umami-event="text" data-umami-event-place="hero">
+            Text
+          </a>
+        </span>
+      </p>
+      <p class="also">
+        Or{" "}
+        <a class="text-link" href={site.whatsappHref} data-umami-event="whatsapp" data-umami-event-place="hero">
+          message us on WhatsApp
         </a>
+        .
       </p>
     </div>
     <Photo name="farmhouse" width={3840} height={1658} eager class="photo" />
@@ -167,10 +179,13 @@ const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(b
     font-weight: 700;
     white-space: nowrap;
   }
-  .call a:last-child:hover,
   dt a:hover {
     text-decoration: underline;
     text-underline-offset: 0.25em;
+  }
+  .say .also {
+    margin-top: 1rem;
+    font-size: 1rem;
   }
   .photo {
     width: 100%;

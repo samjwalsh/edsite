@@ -3,7 +3,7 @@ title: "Damage caused by defective workmanship"
 label: "Defective workmanship"
 seoTitle: "Defective workmanship insurance claims"
 description: "Has bad building work damaged your property? What insurance may cover in Ireland, whose policy to claim on and what evidence you need."
-summary: ""
+summary: "Bad building work, and the damage it caused to the rest of your property."
 order: 11
 photo: scaffolding
 ---

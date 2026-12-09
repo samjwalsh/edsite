@@ -16,6 +16,7 @@ fi
 systemctl stop edsite-update.timer 2>/dev/null || true
 install -d /opt/stacks/edsite
 install -m 644 compose.yaml /opt/stacks/edsite/compose.yaml
+install -m 755 update.sh /opt/stacks/edsite/update.sh
 rm -f /opt/stacks/edsite/enquiry.py  # now inside the image
 
 ENV=/opt/stacks/edsite/.env

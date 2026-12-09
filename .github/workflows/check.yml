@@ -20,16 +20,23 @@ jobs:
       - run: docker compose -f deploy/compose.yaml up -d --wait --wait-timeout 240
       - run: docker run --rm --network npm_default curlimages/curl:8.11.1 -fsS -o /dev/null http://edsite:8080/services/fire
       - run: docker run --rm --network npm_default curlimages/curl:8.11.1 -fsS -o /dev/null http://edsite-umami:3000/script.js
+      # The tracker is served from the site's own domain. Only its script and send address get through.
+      - name: Analytics works through the site
+        run: |
+          set -euo pipefail
+          docker run --rm --network npm_default curlimages/curl:8.11.1 -fsS -o /dev/null http://edsite:8080/u/script.js
+          got=$(docker run --rm --network npm_default curlimages/curl:8.11.1 -sS -o /dev/null -w '%{http_code}' http://edsite:8080/u/api/heartbeat)
+          test "$got" = 404
       # No mailbox password here, so 503 shows the request got through nginx to the form's container.
       - name: Contact form is wired up
         run: |
           set -euo pipefail
-          got=$(docker run --rm --network npm_default curlimages/curl:8.11.1 -sS -o /dev/null -w '%{http_code}' --data 'name=a&phone=0871234567&location=x&stage=s&took=5000' http://edsite:8080/api/enquiry)
+          got=$(docker run --rm --network npm_default curlimages/curl:8.11.1 -sS -o /dev/null -w '%{http_code}' --data 'name=a&phone=0871234567&message=x&took=5000' http://edsite:8080/api/enquiry)
           test "$got" = 503
       - name: Contact form turns away automated posts
         run: |
           set -euo pipefail
-          got=$(docker run --rm --network npm_default curlimages/curl:8.11.1 -sS -o /dev/null -w '%{http_code}' --data 'name=a&phone=86756552427&location=x&message=https://example.com' http://edsite:8080/api/enquiry)
+          got=$(docker run --rm --network npm_default curlimages/curl:8.11.1 -sS -o /dev/null -w '%{http_code}' --data 'name=a&phone=86756552427&message=https://example.com' http://edsite:8080/api/enquiry)
           test "$got" = 400
       - name: Old site links land on the right pages
         run: |

@@ -10,7 +10,7 @@ photo: papers
 
 ## 1. Get the reason in writing
 
-The insurer must give you its reasons for refusing. Ask for the exact clause, and for copies of any loss adjuster's or engineer's report it relied on.
+The insurer must give you their reasons for refusing. Ask for the exact clause, and for copies of any loss adjuster's or engineer's report they relied on.
 
 ## 2. Test it
 
@@ -38,4 +38,4 @@ If you are thinking of going to court instead, get legal advice first. Once a co
 
 ## When to get help
 
-A [loss assessor](/services/refused) can help when the argument is about cause, cost or policy wording. Some refusals are correct, and a good one will tell you so.
+A [loss assessor](/services/refused) can help when the argument is about cause, cost or policy wording. Some refusals are correct, and we can tell you if that's the case.

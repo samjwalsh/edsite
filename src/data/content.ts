@@ -3,7 +3,7 @@
 export const steps = [
   {
     name: "You call us",
-    text: "Tell us what happened, ideally before you report it to your insurer. There's no obligation.",
+    text: "Tell us what happened, ideally before you report it to your insurer.",
   },
   {
     name: "We visit",
@@ -23,7 +23,7 @@ export const steps = [
   },
   {
     name: "We negotiate",
-    text: "We negotiate with your insurer, working to get you the best settlement your policy allows. Our fee is due once your claim is settled.",
+    text: "We negotiate with your insurer, working to get you the best settlement your policy allows.",
   },
 ];
 
@@ -91,7 +91,7 @@ export const problems = [
   },
   {
     name: "Taking too long",
-    text: "We chase the insurer and hold it to the Central Bank's deadlines.",
+    text: "We chase the insurer and hold them to the Central Bank's deadlines.",
     href: "/guides/your-rights-home-insurance-claim-ireland",
   },
   {
@@ -106,7 +106,7 @@ export const feeSummary =
 
 // Must appear wherever the benefits do, in type at least as large (S.I. 81/2025, reg. 80).
 export const weigh =
-  "You pay our fee yourself, so it reduces what you're left with. Nobody can guarantee a higher settlement. You can also make the claim yourself, and for a small, simple one that is often the better choice.";
+  "You pay our fee yourself, so it reduces what you're left with. Nobody can guarantee a higher settlement. You can also make the claim yourself, and for a small, simple one that can be the better choice.";
 
 export const faqs = [
   {
@@ -115,7 +115,7 @@ export const faqs = [
   },
   {
     q: "Will my insurer deal with you?",
-    a: "Yes. Once you ask in writing, your insurer has to deal with the person you appoint. It also has to tell you that you can appoint a loss assessor at your own expense.",
+    a: "Yes. Once you ask in writing, your insurer has to deal with the person you appoint. Your insurer also has to tell you that you can appoint a loss assessor at your own expense.",
   },
   {
     q: "I've already started my claim. Is it too late?",
@@ -135,11 +135,11 @@ export const faqs = [
   },
   {
     q: "How long does a claim take?",
-    a: "It depends on the damage. A simple claim may settle in weeks, but it can take longer. A serious fire or subsidence claim can take many months, sometimes much longer.",
+    a: "It depends on the damage. A simple claim may settle in weeks, but it can take longer. A serious fire or subsidence claim can take many months, sometimes longer.",
   },
   {
     q: "Will claiming put up my premium?",
-    a: "It can. Each insurer sets its own prices, and a claim may raise your premium at renewal or reduce a no claims discount. If the damage is not much more than your excess, talk to your broker before you claim.",
+    a: "It can. Each insurer sets their own prices, and a claim may raise your premium at renewal or reduce a no claims discount. If the damage is not much more than your excess, talk to your broker before you claim.",
   },
   {
     q: "Can I throw out damaged things?",

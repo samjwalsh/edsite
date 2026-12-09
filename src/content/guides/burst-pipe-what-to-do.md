@@ -14,7 +14,7 @@ photo: drip
 2. **Turn off the electricity** at the fuse board if water is near it, but only if you can reach it safely.
 3. **Turn off the heating,** then open the cold taps to drain the pipes.
 4. **If a ceiling is bulging,** keep everyone out of the room.
-5. **Take photos,** then start mopping.
+5. **Take photos** before you clean up.
 
 ## What's usually covered
 
