@@ -41,7 +41,8 @@ fi
 
 install -m 644 "$SRC/edsite-update.service" "$SRC/edsite-update.timer" /etc/systemd/system/
 systemctl daemon-reload
-if ! { docker compose pull --quiet && docker compose up -d --wait; }; then
+# SKIP_PULL=1 uses the images already on this machine (the pull request check builds its own).
+if ! { { [ -n "${SKIP_PULL:-}" ] || docker compose pull --quiet; } && docker compose up -d --wait; }; then
   docker compose ps; docker compose logs --tail 20
   exit 1
 fi

@@ -63,7 +63,7 @@ jobs:
           printf 'UMAMI_APP_SECRET=ci\nUMAMI_2FA_KEY=%s\n' "$(openssl rand -hex 32)" > keys.env
           tar -cf deploy/umami-export.tar umami.sql.gz keys.env
           docker compose -f deploy/compose.yaml down -v
-          sudo bash deploy/install.sh | tee install.log
+          sudo SKIP_PULL=1 bash deploy/install.sh | tee install.log
           grep -q '^Imported: ' install.log
           grep -q '^INSTALL OK' install.log
       - if: failure()
