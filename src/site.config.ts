@@ -42,6 +42,11 @@ export const site = {
       fee: "10% of the settlement, plus VAT at 23%",
       notes: "Due once the claim is settled. If the claim is refused, you owe nothing.",
     },
+    {
+      service: "An engineer or other expert, if one is needed",
+      fee: "Paid by you",
+      notes: "Only appointed with your agreement.",
+    },
   ] as { service: string; fee: string; notes?: string }[],
 
   sameAs: [
