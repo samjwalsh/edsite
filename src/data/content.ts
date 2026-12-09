@@ -102,7 +102,7 @@ export const problems = [
 ];
 
 export const feeSummary =
-  "10% of the settlement plus VAT, due once the claim is settled. If it is refused, you owe us nothing.";
+  "10% of the settlement plus VAT, due once the claim is settled. If your claim is refused in full, you owe us nothing.";
 
 // Must appear wherever the benefits do, in type at least as large (S.I. 81/2025, reg. 80).
 export const weigh =
@@ -127,7 +127,7 @@ export const faqs = [
   },
   {
     q: "What do you charge?",
-    a: "10% of the settlement plus VAT, due once the claim is settled. If the claim is refused, you owe us nothing.",
+    a: "10% of the settlement plus VAT, due once the claim is settled. If your claim is refused in full, you owe us nothing.",
   },
   {
     q: "Who gets paid when the claim settles?",
