@@ -38,6 +38,14 @@ jobs:
           set -euo pipefail
           got=$(docker run --rm --network npm_default curlimages/curl:8.11.1 -sS -o /dev/null -w '%{http_code}' --data 'name=a&phone=86756552427&message=https://example.com' http://edsite:8080/api/enquiry)
           test "$got" = 400
+      # Visitors are told apart by CF-Connecting-IP, so one flooding doesn't lock out another.
+      - name: Contact form limits each visitor separately
+        run: |
+          set -euo pipefail
+          post() { docker run --rm --network npm_default curlimages/curl:8.11.1 -sS -o /dev/null -w '%{http_code}' -H "CF-Connecting-IP: $1" --data 'name=a&phone=86756552427&message=https://example.com' http://edsite:8080/api/enquiry; }
+          for i in 1 2 3 4 5 6; do last=$(post 203.0.113.7); done
+          test "$last" = 429
+          test "$(post 203.0.113.8)" = 400
       - name: Old site links land on the right pages
         run: |
           set -euo pipefail
