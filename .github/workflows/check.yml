@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: docker build -t ghcr.io/samjwalsh/edsite:latest .
+      - run: docker build -t ghcr.io/samjwalsh/edsite-enquiry:latest -f deploy/Dockerfile.enquiry deploy
       - run: docker network create npm_default
       - name: Throwaway secrets
         run: printf 'UMAMI_DB_PASSWORD=ci\nUMAMI_APP_SECRET=ci\nUMAMI_2FA_KEY=%s\n' "$(openssl rand -hex 32)" > deploy/.env
@@ -25,6 +26,11 @@ jobs:
           set -euo pipefail
           got=$(docker run --rm --network npm_default curlimages/curl:8.11.1 -sS -o /dev/null -w '%{http_code}' --data 'name=a&phone=0871234567&location=x&stage=s&took=5000' http://edsite:8080/api/enquiry)
           test "$got" = 503
+      - name: Contact form turns away automated posts
+        run: |
+          set -euo pipefail
+          got=$(docker run --rm --network npm_default curlimages/curl:8.11.1 -sS -o /dev/null -w '%{http_code}' --data 'name=a&phone=86756552427&location=x&message=https://example.com' http://edsite:8080/api/enquiry)
+          test "$got" = 400
       - name: Old site links land on the right pages
         run: |
           set -euo pipefail

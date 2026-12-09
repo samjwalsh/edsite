@@ -32,19 +32,15 @@ services:
   # Emails the contact form. The site's nginx passes /api/enquiry to it.
   # Until SMTP_PASSWORD is in .env the form tells visitors to call or email instead.
   enquiry:
-    image: python:3.14-alpine
+    image: ghcr.io/samjwalsh/edsite-enquiry:latest
     container_name: edsite-enquiry
     restart: unless-stopped
-    command: ["python", "-u", "/app/enquiry.py"]
-    user: "65534:65534"
     read_only: true
     environment:
       SMTP_USER: ${SMTP_USER:-info@claimmanagementservices.ie}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_HOST: ${SMTP_HOST:-smtp0101.titan.email}
       ENQUIRY_TO: ${ENQUIRY_TO:-info@claimmanagementservices.ie}
-    volumes:
-      - ./enquiry.py:/app/enquiry.py:ro
     cap_drop:
       - ALL
     security_opt:
