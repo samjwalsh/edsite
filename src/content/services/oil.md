@@ -30,4 +30,4 @@ Oil moves through soil and can get under the foundations. Dealing with it can me
 
 - Advise on the environmental testing and clean-up reports you need
 - Make sure the claim covers reinstating floors, gardens and drives as well as removing the oil
-- Negotiate with the insurer and its specialists
+- Negotiate with the insurer and their specialists

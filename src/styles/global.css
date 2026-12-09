@@ -73,6 +73,27 @@
   .btn:hover {
     background: var(--color-brand-600);
   }
+  .btn.alt {
+    background: transparent;
+    color: var(--color-brand-900);
+    box-shadow: inset 0 0 0 2px var(--color-brand-900);
+  }
+  .btn.alt:hover {
+    background: var(--color-brand-900);
+    color: #fff;
+  }
+  .btn-group {
+    display: flex;
+  }
+  .btn-group .btn {
+    flex: none;
+  }
+  .btn-group .btn:first-child {
+    flex: 1;
+  }
+  .btn-group .btn + .btn {
+    margin-left: -2px;
+  }
   .text-link {
     text-decoration: underline;
     text-underline-offset: 0.2em;

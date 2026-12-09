@@ -14,7 +14,7 @@ These rules come from the Central Bank's [Consumer Protection Regulations 2025](
 | When                                             | What must happen                                                                                | Rule     |
 | ------------------------------------------------ | ----------------------------------------------------------------------------------------------- | -------- |
 | Within 5 working days of being told of the claim | Tell you in writing that you may appoint a loss assessor, at your own expense                   | Reg. 358 |
-| When it appoints a loss adjuster                 | Give you their contact details, and tell you in writing that they act in the insurer's interest | Reg. 357 |
+| When they appoint a loss adjuster                | Give you their contact details, and tell you in writing that they act in the insurer's interest | Reg. 357 |
 | When you ask in writing                          | Deal with the person you have appointed                                                         | Reg. 359 |
 | Within 10 working days of a development          | Update you on anything that affects the outcome                                                 | Reg. 355 |
 | Within 5 working days of deciding                | Give you the outcome in writing, with reasons if it is a refusal                                | Reg. 364 |
@@ -35,7 +35,7 @@ There is a legal limit on how much an insurer can hold back until repairs are fi
 
 ## Your side of it
 
-- Report the damage within a reasonable time, or the time your policy sets. If you are late but it hasn't harmed the insurer's position, it can't refuse the claim for that alone.
+- Report the damage within a reasonable time, or the time your policy sets. If you are late but it hasn't harmed the insurer's position, they can't refuse the claim for that alone.
 - Answer reasonable questions honestly and carefully.
 - Never exaggerate. If you knowingly make a false or misleading claim, the insurer can refuse to pay.
 

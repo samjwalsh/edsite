@@ -7,6 +7,4 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 WorkingDirectory=/opt/stacks/edsite
-ExecStart=/usr/bin/docker compose pull --quiet site enquiry
-ExecStart=/usr/bin/docker compose up -d --wait
-ExecStart=/usr/bin/docker image prune -f
+ExecStart=/opt/stacks/edsite/update.sh

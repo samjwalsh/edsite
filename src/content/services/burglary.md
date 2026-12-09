@@ -28,7 +28,7 @@ Start the list straight away, and keep adding to it. It is normal to notice thin
 
 **Jewellery limits.** There is usually a limit for any single item unless you listed it on the policy.
 
-**Replacement instead of cash.** The insurer may offer vouchers or a replacement from its own supplier. Check that it is of the same quality, and what your policy says about cash.
+**Replacement instead of cash.** The insurer may offer vouchers or a replacement from their own supplier. Check that it is of the same quality, and what your policy says about cash.
 
 ## What we do
 

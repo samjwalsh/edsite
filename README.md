@@ -13,10 +13,15 @@ Marketing site for a loss assessor business. Static [Astro](https://astro.build)
 | Guides (`/guides/*`)                                        | `src/content/guides/*.md` (set `draft: true` to hide) |
 | Home, about, fees, contact and other pages                  | `src/pages/*.astro`                                   |
 | Steps, claim stages, questions, client reviews              | `src/data/content.ts`                                 |
-| Photos                                                      | `src/data/photos.ts`                                  |
+| Photos (names and descriptions)                             | `src/data/photos.ts`                                  |
+| Photo files                                                 | `src/assets/photos/<name>.jpg`                        |
 | Brand colours                                               | `src/styles/global.css` (`@theme`)                    |
 
 The file name becomes the URL slug, e.g. `src/content/services/fire.md` → `/services/fire`. Frontmatter is validated by `src/content.config.ts`, so a typo fails the build instead of breaking the page. Quote frontmatter strings that contain a `:`.
+
+### Photos
+
+The photos are Unsplash stock photos (free licence), saved in `src/assets/photos/` at 3000px wide so the build never depends on another website. The build turns each one into AVIF files, with WebP for the few browsers that can't show AVIF, in the widths each page needs. That takes about a minute and a half. To change a photo, replace its file (keep the name), or add a file and an entry in `src/data/photos.ts`, and write a description that says what the photo shows.
 
 ### The `live` switch
 
@@ -73,6 +78,7 @@ visitor ─https─▶ VPS: NPM (TLS) ─Docker network─▶ edsite:8080 / edsi
 1. Edit content on a branch, open a pull request, merge it.
 2. GitHub Actions builds and publishes a new image (~2 min).
 3. The server's `edsite-update.timer` pulls it within 15 minutes. To update immediately: `sudo systemctl start edsite-update`.
+4. Cloudflare keeps pages for 10 minutes. When the update finds a new site version, `update.sh` clears Cloudflare's copy, if `CF_ZONE_ID` and `CF_API_TOKEN` are in the server's `.env` (a token that can only purge this zone's cache). Without them old pages expire on their own.
 
 Rollback: every image is also tagged `sha-<commit>`. `git revert` and push, or pin that tag in `/opt/stacks/edsite/compose.yaml`.
 
@@ -91,13 +97,13 @@ The form posts to `/api/enquiry`, which nginx passes to the form service (`deplo
 2. On the server, run `sudo nano /opt/stacks/edsite/.env` and add `SMTP_PASSWORD='the mailbox password'` (keep the single quotes). `SMTP_USER` and `ENQUIRY_TO` default to info@.
 3. Run `cd /opt/stacks/edsite && sudo docker compose up -d`, then send a test enquiry from the site.
 
-The service turns away automated posts: a honeypot field, a phone number that doesn't start with 0 or +, web links in the text fields, and anything missing the claim-stage answer or sent in under two seconds (the page sends how long it was open). `sudo docker logs edsite-enquiry` shows each rejection's reason, never what was typed. If you change the form, keep `spam_reason()` in `deploy/enquiry.py` in step with it.
+The service turns away automated posts: a honeypot field, a phone number that doesn't start with 0 or +, web links in the text fields, and anything sent in under two seconds (the page sends how long it was open). `sudo docker logs edsite-enquiry` shows each rejection's reason, never what was typed. If you change the form, keep `spam_reason()` in `deploy/enquiry.py` in step with it.
 
 If it fails, `sudo docker logs edsite-enquiry` names the error. The mailbox was bought through Blacknight, so it is on Titan's EU server, `smtp0101.titan.email` (the default). The other Titan server rejects the password.
 
 ### Domain
 
-`claimmanagementservices.ie` serves the site, `www.` redirects to it, and `stats.` is Umami. Each has an A record pointing at the server and its own entry and certificate in NPM. The domain's MX and TXT records run the email: leave them alone.
+`claimmanagementservices.ie` serves the site, `www.` redirects to it, and `stats.` is Umami (the site loads Umami's tracker through its own address, `/u/script.js`, so `stats.` is only for signing in to the dashboard). Each has an A record pointing at the server and its own entry and certificate in NPM. The domain's MX and TXT records run the email: leave them alone.
 
 The previous WordPress addresses (`/2015/?page_id=…`) are redirected in `nginx.conf`.
 

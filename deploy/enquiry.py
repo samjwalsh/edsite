@@ -20,12 +20,9 @@ TO = os.environ.get("ENQUIRY_TO", USER)
 FIELDS = {
     "name": "Name",
     "phone": "Phone",
-    "claim": "What happened",
-    "location": "Property",
-    "stage": "Claim stands",
-    "message": "Anything else",
+    "message": "Details",
 }
-REQUIRED = ("name", "phone", "location")
+REQUIRED = ("name", "phone", "message")
 MAX_BODY = 16_000
 
 # The page's script always sends these, so a program posting straight to the address usually misses them.
@@ -41,11 +38,9 @@ def spam_reason(form, values):
             return "too quick"
     except ValueError:
         return "not sent from the page"
-    if not values["stage"]:
-        return "not sent from the page"
     if not PHONE.fullmatch(re.sub(r"[\s().-]", "", values["phone"])):
         return "phone number"
-    if any(LINK.search(values[key]) for key in ("name", "location", "message")):
+    if any(LINK.search(values[key]) for key in ("name", "message")):
         return "web link"
     return None
 
@@ -93,7 +88,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(200, "Thanks, that's sent.")
         values = {key: form.get(key, [""])[0].strip()[:3000] for key in FIELDS}
         if not all(values[key] for key in REQUIRED):
-            return self.reply(400, "Please give your name, phone number and where the property is.")
+            return self.reply(400, "Please give your name, phone number and what happened.")
         reason = spam_reason(form, values)
         if reason:
             print(f"rejected: {reason}", file=sys.stderr, flush=True)

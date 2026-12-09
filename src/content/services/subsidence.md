@@ -10,12 +10,12 @@ order: 6
 
 ## Is it subsidence?
 
-Most cracks aren't. Plaster shrinks and new houses settle. Signs worth checking are cracks that:
+Most cracks aren't. Plaster shrinks and new houses settle. Signs worth checking:
 
-- run diagonally from the corners of windows and doors
-- are wider at one end than the other
-- show both inside and outside
-- come with sticking doors or sloping floors
+- Cracks that run diagonally from the corners of windows and doors
+- Cracks that are wider at one end than the other
+- Cracks that show both inside and outside
+- Cracks that come with sticking doors or sloping floors
 
 Photograph them with a ruler and the date, and call us early, ideally before you report it. Don't leave it.
 

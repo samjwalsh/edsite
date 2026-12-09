@@ -12,6 +12,19 @@ type Props = SEOProps;
 <html lang="en-IE">
   <head>
     <SEO {...Astro.props} />
+    <!-- Chrome and Edge render a page in the background as soon as someone hovers its link, so it opens instantly. -->
+    <script
+      is:inline
+      type="speculationrules"
+      set:html={JSON.stringify({
+        prerender: [
+          {
+            where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/api/*" } }] },
+            eagerness: "moderate",
+          },
+        ],
+      })}
+    />
   </head>
   <body class="flex min-h-screen flex-col bg-white font-sans text-ink antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-2">

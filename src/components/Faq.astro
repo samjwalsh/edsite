@@ -14,6 +14,17 @@ const { limit = faqs.length } = Astro.props;
       <p>{f.a}</p>
     </details>
   ))}
+  {faqs.length > limit && (
+    <details class="more">
+      <summary>See more questions</summary>
+      {faqs.slice(limit).map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </details>
+  )}
 </div>
 
 <style>
@@ -26,6 +37,17 @@ const { limit = faqs.length } = Astro.props;
     font-size: 1.1875rem;
     font-weight: 700;
     cursor: pointer;
+  }
+  details.more {
+    border-top: 1px solid var(--color-rule);
+  }
+  details.more > summary {
+    color: var(--color-brand-600);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  details.more > details:first-of-type {
+    border-top: 1px solid var(--color-rule);
   }
   details:first-child summary {
     padding-top: 0.35rem;

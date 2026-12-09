@@ -20,7 +20,7 @@ You have at least **10 working days** to accept or reject a settlement offer. Us
 
 ## If the claim was refused
 
-The insurer has to give you its reasons in writing. Find the exact policy clause it is relying on and ask for a copy of any report it used.
+The insurer has to give you their reasons in writing. Find the exact policy clause they are relying on and ask for a copy of any report they used.
 
 Common reasons are wear and tear, gradual damage, a policy condition that wasn't met, or something not mentioned when you took out the policy. Some refusals are right. Others rest on an assumption that new evidence can change.
 

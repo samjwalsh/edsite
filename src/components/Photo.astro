@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { photos, type PhotoName } from "../data/photos";
 
 interface Props {
@@ -13,17 +13,29 @@ interface Props {
   [attr: `data-${string}`]: unknown; // lets the parent's scoped styles apply
 }
 const { name, width, height, sizes = "100vw", eager = false, alt = photos[name].alt, ...rest } = Astro.props;
-const src = `https://images.unsplash.com/photo-${photos[name].id}?fm=jpg&fit=crop&q=85&w=${width}&h=${height}`;
+
+// The originals are in src/assets/photos, so the build never depends on another website.
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/photos/*.jpg", { eager: true });
+const file = files[`../assets/photos/${name}.jpg`];
+if (!file) throw new Error(`No photo file for "${name}": add src/assets/photos/${name}.jpg`);
+
+// The files are 3000px wide, and 2880px is the widest copy anyone is sent, so the width callers ask for is scaled down.
+const widest = Math.min(width, 2880);
+const tall = Math.round((height * widest) / width);
+const widths = [...new Set([...[480, 800, 1200, 1600, 2200].filter((w) => w < widest), widest])];
 ---
 
-<Image
-  src={src}
+<Picture
+  src={file.default}
   alt={alt}
-  width={width}
-  height={height}
-  widths={[480, 800, 1200, 1600, 2200, 2880].filter((w) => w < width).concat(width)}
+  width={widest}
+  height={tall}
+  widths={widths}
   sizes={sizes}
-  quality={72}
+  formats={["avif"]}
+  fallbackFormat="webp"
+  quality={62}
+  pictureAttributes={{ style: "display: contents" }}
   loading={eager ? "eager" : "lazy"}
   fetchpriority={eager ? "high" : "auto"}
   {...rest}

@@ -27,8 +27,8 @@ These examples leave out your policy excess.
 
 The insurer can only hold money back if:
 
-1. it told you about the term clearly and in writing **before the policy started**, and
-2. it told you again in writing **when you made the claim**.
+1. They told you about the term clearly and in writing **before the policy started**, and
+2. They told you again in writing **when you made the claim**.
 
 ## If they hold back more
 
@@ -36,6 +36,6 @@ Ask which policy term they are relying on, and point to section 17. If that does
 
 ## Getting the rest
 
-Keep itemised invoices and proof of payment. Before you start, ask the insurer exactly which documents it will want.
+Keep itemised invoices and proof of payment. Before you start, ask the insurer exactly which documents they will want.
 
 The cap covers consumers, which includes some small businesses. Larger companies depend on their policy wording.

@@ -26,10 +26,10 @@ Not always. For a small broken window or minor leak you can do it yourself, but 
 
 It is worth considering one if:
 
-- the damage is serious or the house can't be lived in
-- the cause is disputed
-- there are several parts to the claim, such as building, contents and lost income
-- you can't give it the time
+- The damage is serious or the house can't be lived in
+- The cause is disputed
+- There are several parts to the claim, such as building, contents and lost income
+- You can't give it the time
 
 ## How to check one
 

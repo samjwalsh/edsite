@@ -6,7 +6,7 @@ order: 1
 photo: valley
 ---
 
-Kilpedder is a short drive from Bray, Greystones, Newtownmountkennedy and Wicklow Town. We also look after claims in Arklow, Rathnew, Ashford, Roundwood, Enniskerry, Blessington and Baltinglass.
+We look after claims in Greystones, Bray, Newtownmountkennedy, Arklow, Rathnew, Ashford, Roundwood, Enniskerry, Blessington, Baltinglass and more.
 
 ## What to watch for in Wicklow
 

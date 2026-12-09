@@ -9,6 +9,8 @@ import { site } from "./src/site.config.ts";
 export default defineConfig({
   site: site.url,
   trailingSlash: "never",
+  // Fetch a page's HTML when its link scrolls into view, so most clicks open instantly.
+  prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
   // The stylesheet goes inside each page: it is small, and a separate file would delay the first paint.
   build: { format: "directory", inlineStylesheets: "always" },
   integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith("/privacy") })],
@@ -26,15 +28,13 @@ export default defineConfig({
           ],
     },
   },
-  // Stock photos are downloaded at build time, resized and served from our own domain.
-  image: { domains: ["images.unsplash.com"] },
   // So are the fonts (no Google CDN).
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: "Source Serif 4",
+      name: "Lora",
       cssVariable: "--font-serif4",
-      weights: ["400 700"],
+      weights: ["400 600"],
       styles: ["normal"],
       fallbacks: ["serif"],
     },

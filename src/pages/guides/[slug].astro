@@ -40,8 +40,7 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <p slot="meta" class="mt-5">
-    {updatedDate ? "Updated" : "Published"}{" "}
-    <time datetime={(updatedDate ?? pubDate).toISOString()}>{fmt.format(updatedDate ?? pubDate)}</time>
+    Last reviewed <time datetime={(updatedDate ?? pubDate).toISOString()}>{fmt.format(updatedDate ?? pubDate)}</time>
   </p>
   <Content />
   <hr />

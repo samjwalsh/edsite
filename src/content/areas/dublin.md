@@ -3,7 +3,7 @@ title: "Dublin"
 summary: "Houses, apartments and business premises across the city and county."
 description: "Loss assessor covering Dublin city and county. Help with water leaks, fire, burglary and business insurance claims for homes, apartments and shops."
 order: 2
-photo: terrace
+photo: dublin
 ---
 
 We're based in Kilpedder, off the N11 south of Bray, and look after claims across Dublin city and county.

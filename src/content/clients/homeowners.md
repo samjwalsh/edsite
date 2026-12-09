@@ -1,9 +1,9 @@
 ---
 title: "Help with home insurance claims"
 label: "Homeowners"
-description: "Help with home insurance claims in Ireland. We prepare the claim, get it priced properly and deal with the insurer and its loss adjuster."
+description: "Help with home insurance claims in Ireland. We prepare the claim, get it priced properly and deal with the insurer and their loss adjuster."
 summary: "We take over the paperwork, the quotes and the calls with the insurer while you get your home back in order."
-photo: cottage
+photo: thatched
 order: 1
 ---
 
