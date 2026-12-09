@@ -17,6 +17,10 @@ import { site } from "../site.config";
     <a href={site.centralBankUrl}>Central Bank register</a>.
   </p>
   <p>
+    Our address is {site.address.street}, {site.address.region}. You can call {site.phone} or {site.mobile}, or email{" "}
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+  <p>
     We are required to comply with all applicable legislation, regulatory requirements and Central Bank of Ireland codes
     and regulations, including the Consumer Protection Code 2025, which came into effect on 24 March 2026, together with
     the applicable Standards for Business and Consumer Protection Regulations.
@@ -31,7 +35,9 @@ import { site } from "../site.config";
   </p>
 
   <h2>2. Fees</h2>
-  <p>There is no charge for our first call and visit.</p>
+  <p>
+    There is no charge for our first call and visit. Our schedule of fees is on our <a href="/fees">fees page</a>.
+  </p>
   <p>
     Our fee for loss assessing is a percentage of the settlement. We will explain it at the first visit and confirm it
     in writing before we start work for you.
