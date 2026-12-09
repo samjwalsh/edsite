@@ -27,7 +27,7 @@ export const site = {
     postalCode: "",
     country: "IE",
   },
-  hours: "Monday to Friday, 9am to 5pm", // Hidden while empty.
+  hours: "Monday to Friday, 8am to 9pm", // Hidden while empty.
 
   // Wording is fixed by Regulation 71(4) of S.I. 81/2025 and must not have anything added to it.
   regulatoryStatement: "Edmond Walsh, trading as Claim Management Services is regulated by the Central Bank of Ireland",
