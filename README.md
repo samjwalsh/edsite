@@ -60,7 +60,7 @@ pnpm preview   # serve dist/
 
 ## Deployment
 
-Every push to `main` builds a Docker image in GitHub Actions and publishes it as `ghcr.io/samjwalsh/edsite:latest` (amd64 and arm64). The server runs `deploy/compose.yaml`, which pulls that image, so the server never needs the source code.
+Every push to `main` builds a Docker image in GitHub Actions and publishes it as `ghcr.io/samjwalsh/edsite:latest` (amd64 and arm64). The contact form's service (`deploy/enquiry.py`) is built and published the same way, as `edsite-enquiry`. The server runs `deploy/compose.yaml`, which pulls both images, so the server never needs the source code. Both packages must be public on GitHub.
 
 The site and Umami run on a VPS that already has Nginx Proxy Manager (NPM), from `deploy/compose.yaml`. The root `docker-compose.yml` is the older home-server stack.
 
@@ -79,15 +79,15 @@ Rollback: every image is also tagged `sha-<commit>`. `git revert` and push, or p
 ### Server setup (one-time)
 
 1. Copy `deploy/` to the server as `~/edsite-deploy`. To bring Umami's data from another host, run `bash deploy/export-umami.sh root@OLD_HOST USER@SERVER` on your computer.
-2. On the server, run `sudo bash install.sh` (`--fresh` starts Umami empty; then change its `admin` / `umami` login at once). Run it again after changing anything in `deploy/`. Only `site` updates by itself.
+2. On the server, run `sudo bash install.sh` (`--fresh` starts Umami empty; then change its `admin` / `umami` login at once). Run it again after changing `compose.yaml` or the update timer. The `site` and `enquiry` images update by themselves.
 3. **DNS:** point an A record for each domain at the server.
 4. **NPM:** add a proxy host for each, with a Let's Encrypt certificate and Force SSL: the site to `http://edsite:8080`, Umami to `http://edsite-umami:3000`.
 
 ### Contact form
 
-The form posts to `/api/enquiry`, which nginx passes to `deploy/enquiry.py`. That emails the answers through the business mailbox and keeps no copy. To switch it on:
+The form posts to `/api/enquiry`, which nginx passes to the form service (`deploy/enquiry.py`). That emails the answers through the business mailbox and keeps no copy. To switch it on:
 
-1. Copy `deploy/` to the server again and run `sudo bash install.sh`.
+1. Copy `deploy/` to the server and run `sudo bash install.sh`.
 2. On the server, run `sudo nano /opt/stacks/edsite/.env` and add `SMTP_PASSWORD='the mailbox password'` (keep the single quotes). `SMTP_USER` and `ENQUIRY_TO` default to info@.
 3. Run `cd /opt/stacks/edsite && sudo docker compose up -d`, then send a test enquiry from the site.
 

@@ -1,5 +1,5 @@
-# Build the site image on every push to main and publish it to GHCR.
-# The server pulls ghcr.io/samjwalsh/edsite:latest to update.
+# Build the site and contact form images on every push to main and publish them to GHCR.
+# The server pulls ghcr.io/samjwalsh/edsite:latest and edsite-enquiry:latest to update.
 name: Publish image
 
 on:
@@ -38,3 +38,18 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      - id: meta-enquiry
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository }}-enquiry
+          tags: |
+            type=raw,value=latest
+            type=sha
+      - uses: docker/build-push-action@v7
+        with:
+          context: deploy
+          file: deploy/Dockerfile.enquiry
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta-enquiry.outputs.tags }}
+          labels: ${{ steps.meta-enquiry.outputs.labels }}

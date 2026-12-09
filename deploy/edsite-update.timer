@@ -1,5 +1,5 @@
 [Unit]
-Description=Check for a new site image every 15 minutes
+Description=Check for new site and contact form images every 15 minutes
 
 [Timer]
 OnCalendar=*:0/15

@@ -21,7 +21,7 @@ This repository is public. Keep server addresses, account names and anything abo
 
 - Branch, open a pull request, and merge only when asked. Merging to `main` publishes to the live site.
 - Run `pnpm build` and `pnpm exec prettier --check` on what you changed. The pull request check also builds and starts the Docker images.
-- Only the site image updates itself on the server. A change in `deploy/` does nothing until `install.sh` is run there again.
+- The site and contact form images update themselves on the server (every push to `main` builds both, and a timer pulls them). A change to the files in `deploy/` that run the server (compose, update timer) does nothing until `install.sh` is run there again.
 - Anything needing a password (sudo, mailbox, DNS host) is typed by the owner, not by an agent.
 - The text is regulated advertising: follow "Content rules" in the README. The business owner approves wording, so don't rewrite claims about the service unasked.
 
