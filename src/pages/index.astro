@@ -43,7 +43,14 @@ const guides = (await getCollection("guides", ({ data }) => !data.draft)).sort(b
       </p>
       <p class="also">
         Or{" "}
-        <a class="text-link" href={site.whatsappHref} data-umami-event="whatsapp" data-umami-event-place="hero">
+        <a
+          class="text-link"
+          href={site.whatsappHref}
+          target="_blank"
+          rel="noopener"
+          data-umami-event="whatsapp"
+          data-umami-event-place="hero"
+        >
           message us on WhatsApp
         </a>{" "}
         or{" "}
