@@ -10,3 +10,4 @@ node_modules/
 /docs/
 Timeless-Type-Family-*.zip
 umami-export.tar
+__pycache__/
