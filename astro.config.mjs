@@ -1,10 +1,28 @@
 // @ts-check
+import { satteri } from "@astrojs/markdown-satteri";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 import { fileURLToPath } from "node:url";
 import { site } from "./src/site.config.ts";
+
+// Links in the Markdown content that leave the site open in a new tab. Links written in .astro files set this themselves.
+const newTabLinks = {
+  name: "new-tab-links",
+  element: {
+    filter: ["a"],
+    /**
+     * @param {{ properties?: Record<string, unknown> }} node
+     * @param {{ setProperty: (node: any, key: string, value: string) => void }} ctx
+     */
+    visit(node, ctx) {
+      if (!/^https?:/.test(String(node.properties?.href))) return;
+      ctx.setProperty(node, "target", "_blank");
+      ctx.setProperty(node, "rel", "noopener");
+    },
+  },
+};
 
 export default defineConfig({
   site: site.url,
@@ -13,6 +31,7 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: "viewport" },
   // The stylesheet goes inside each page: it is small, and a separate file would delay the first paint.
   build: { format: "directory", inlineStylesheets: "always" },
+  markdown: { processor: satteri({ hastPlugins: [newTabLinks] }) },
   integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith("/privacy") })],
   vite: {
     plugins: [tailwindcss()],
