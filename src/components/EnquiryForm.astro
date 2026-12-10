@@ -4,40 +4,15 @@
 import { site } from "../site.config";
 ---
 
-<form id="enquiry" action="/api/enquiry" method="post" data-to={site.email}>
-  <div class="quick">
-    <p>Quickest: call or text</p>
-    <a class="btn" href={site.phoneHref} data-umami-event="call" data-umami-event-place="form">
-      Call {site.phone}
-    </a>
-    <div class="btn-group">
-      <a class="btn" href={site.mobileHref} data-umami-event="call" data-umami-event-place="form-mobile">
-        Call {site.mobile}
-      </a>
-      <a class="btn alt" href={site.textHref} data-umami-event="text" data-umami-event-place="form">
-        Text
-      </a>
-    </div>
-    <p class="online">
-      Or{" "}
-      <a
-        class="text-link"
-        href={site.whatsappHref}
-        target="_blank"
-        rel="noopener"
-        data-umami-event="whatsapp"
-        data-umami-event-place="form"
-      >
-        message us on WhatsApp
-      </a>{" "}
-      or{" "}
-      <a class="text-link" href={`mailto:${site.email}`} data-umami-event="email" data-umami-event-place="form">
-        email us
-      </a>
-      .
-    </p>
-  </div>
-  <h2>Or send us the details</h2>
+<form
+  id="enquiry"
+  action="/api/enquiry"
+  method="post"
+  data-to={site.email}
+  data-phone={site.phone}
+  data-phone-href={site.phoneHref}
+>
+  <h2>Send us the details</h2>
   <label>
     Your name
     <input name="name" autocomplete="name" maxlength="100" required />
@@ -82,6 +57,17 @@ import { site } from "../site.config";
   const track = (event: string) => (window as { umami?: { track: (event: string) => void } }).umami?.track(event);
   form?.addEventListener("input", () => track("enquiry-started"), { once: true });
 
+  // The number, to tap, for the messages shown after sending.
+  const phoneLink = () => {
+    const link = document.createElement("a");
+    link.className = "text-link";
+    link.href = form!.dataset.phoneHref!;
+    link.textContent = form!.dataset.phone!;
+    link.dataset.umamiEvent = "call";
+    link.dataset.umamiEventPlace = "form-status";
+    return link;
+  };
+
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!button || !status) return;
@@ -103,7 +89,7 @@ import { site } from "../site.config";
     if (sent) {
       track("enquiry");
       form.reset();
-      status.textContent = "Thanks, that's sent. If it can't wait, call us.";
+      status.replaceChildren("Thanks, that's sent. If it can't wait, call us on ", phoneLink(), ".");
     } else {
       track("enquiry-failed");
       // Keep what they typed, and offer the same answers as an email.
@@ -115,7 +101,7 @@ import { site } from "../site.config";
       link.className = "text-link";
       link.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent("Insurance claim enquiry")}&body=${encodeURIComponent(body)}`;
       link.textContent = "email your answers instead";
-      status.replaceChildren("That didn't send. Please call us, or ", link, ".");
+      status.replaceChildren("That didn't send. Please call us on ", phoneLink(), ", or ", link, ".");
     }
     button.disabled = false;
   });
@@ -157,19 +143,6 @@ import { site } from "../site.config";
     font-size: 0.95rem;
     line-height: 1.4;
   }
-  .quick {
-    display: grid;
-    gap: 0.6rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--color-rule);
-  }
-  .quick p {
-    font-weight: 700;
-  }
-  .quick .online {
-    font-weight: 400;
-  }
-
   input::placeholder {
     color: #5d7185;
   }
