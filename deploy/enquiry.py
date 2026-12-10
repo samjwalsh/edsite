@@ -4,9 +4,13 @@ import os
 import re
 import smtplib
 import sys
+import threading
+import time
+import urllib.error
+import urllib.request
 from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
 HOST = os.environ.get("SMTP_HOST", "smtp0101.titan.email")
 # 587 with STARTTLS: Hetzner blocks outgoing 25 and 465.
@@ -15,6 +19,9 @@ STARTTLS = os.environ.get("SMTP_STARTTLS", "1") == "1"
 USER = os.environ.get("SMTP_USER", "")
 PASSWORD = os.environ.get("SMTP_PASSWORD", "")
 TO = os.environ.get("ENQUIRY_TO", USER)
+# An Uptime Kuma "push" monitor's address. When set, this service reports to it (see report() below). Unset: nothing is sent.
+KUMA_PUSH_URL = os.environ.get("KUMA_PUSH_URL", "")
+CHECK_EVERY_SECONDS = 300
 
 # Form field name -> label in the email. Keep in step with src/components/EnquiryForm.astro.
 FIELDS = {
@@ -59,6 +66,40 @@ def send(values):
         smtp.send_message(mail)
 
 
+def check_mailbox():
+    """Connects and logs in to the mailbox, without sending anything. Catches a wrong password or a blocked port."""
+    with smtplib.SMTP(HOST, PORT, timeout=20) as smtp:
+        if STARTTLS:
+            smtp.starttls()
+        if PASSWORD:
+            smtp.login(USER, PASSWORD)
+
+
+def report(ok, message):
+    """Tells the Uptime Kuma push monitor that the form is working (or not). Never raises: monitoring must not break the form."""
+    if not KUMA_PUSH_URL:
+        return
+    parts = urlsplit(KUMA_PUSH_URL)
+    url = urlunsplit(parts._replace(query=urlencode({"status": "up" if ok else "down", "msg": message})))
+    try:
+        urllib.request.urlopen(url, timeout=10).close()
+    except (OSError, urllib.error.URLError) as error:
+        print(f"monitor report failed: {type(error).__name__}", file=sys.stderr, flush=True)
+
+
+def watch_mailbox():
+    """Every few minutes, check the mailbox login and report. If this stops, Kuma notices that too."""
+    while True:
+        try:
+            check_mailbox()
+            report(True, "OK")
+        except (OSError, smtplib.SMTPException) as error:
+            # The type only: error text can contain addresses.
+            print(f"mailbox check failed: {type(error).__name__}", file=sys.stderr, flush=True)
+            report(False, f"mailbox login failed: {type(error).__name__}")
+        time.sleep(CHECK_EVERY_SECONDS)
+
+
 class Handler(BaseHTTPRequestHandler):
     timeout = 30
 
@@ -100,6 +141,7 @@ class Handler(BaseHTTPRequestHandler):
         except (OSError, smtplib.SMTPException) as error:
             # The type only: error text can contain addresses.
             print(f"send failed: {type(error).__name__}", file=sys.stderr, flush=True)
+            report(False, f"send failed: {type(error).__name__}")
             return self.reply(502, "That didn't send. Please call or email us.")
         self.reply(200, "Thanks, that's sent.")
 
@@ -108,4 +150,6 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    if KUMA_PUSH_URL:
+        threading.Thread(target=watch_mailbox, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("LISTEN_PORT", "8000"))), Handler).serve_forever()

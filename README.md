@@ -107,6 +107,16 @@ The service turns away automated posts: a honeypot field, a phone number that do
 
 If it fails, `sudo docker logs edsite-enquiry` names the error. The mailbox was bought through Blacknight, so it is on Titan's EU server, `smtp0101.titan.email` (the default). The other Titan server rejects the password.
 
+### Watching the form
+
+The form service can report to an Uptime Kuma "push" monitor, so a broken mailbox reaches whoever Kuma alerts. Every five minutes it logs in to the mailbox (without sending anything) and reports up or down, and a failed send reports down at once. If the service stops reporting, Kuma notices that too.
+
+1. In Kuma, add a monitor of type Push with a heartbeat interval of 600 seconds and no retries. Copy its push URL.
+2. On the server, add `KUMA_PUSH_URL='the push URL'` to `/opt/stacks/edsite/.env`.
+3. Run `sudo bash install.sh` (the compose file passes the new setting through), or `cd /opt/stacks/edsite && sudo docker compose up -d` if `compose.yaml` there is already current.
+
+With `KUMA_PUSH_URL` unset, nothing is reported and the form works as before. The reports hold only the kind of error, never what anyone typed.
+
 ### Domain
 
 `claimmanagementservices.ie` serves the site, `www.` redirects to it, and `stats.` is Umami (the site loads Umami's tracker through its own address, `/u/script.js`, so `stats.` is only for signing in to the dashboard). Each has an A record pointing at the server and its own entry and certificate in NPM. The domain's MX and TXT records run the email: leave them alone.
