@@ -87,7 +87,8 @@ import { site } from "../site.config";
     if (!button || !status) return;
     button.disabled = true;
     status.hidden = false;
-    status.textContent = "Sending…";
+    status.textContent = "Sending";
+    status.classList.add("sending");
 
     const data = new URLSearchParams();
     for (const [key, value] of new FormData(form)) data.append(key, String(value));
@@ -97,6 +98,7 @@ import { site } from "../site.config";
       (response) => response.ok,
       () => false,
     );
+    status.classList.remove("sending");
 
     if (sent) {
       track("enquiry");
@@ -177,6 +179,23 @@ import { site } from "../site.config";
   }
   .status {
     font-weight: 700;
+  }
+  /* Dots that count up while the email sends, by uncovering them a third at a time. */
+  .sending::after {
+    content: "...";
+    display: inline-block;
+    clip-path: inset(0);
+    animation: dots 1.2s steps(4, jump-none) infinite;
+  }
+  @keyframes dots {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sending::after {
+      animation: none;
+    }
   }
   @media (min-width: 900px) {
     form {
