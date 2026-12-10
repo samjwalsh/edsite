@@ -117,13 +117,20 @@ To read what is waiting, for example to ring someone back before the mailbox is 
 sudo docker exec edsite-enquiry sh -c 'cat /queue/*.txt'
 ```
 
-The service can also report to an Uptime Kuma "push" monitor, so a broken mailbox reaches whoever Kuma alerts. Every five minutes it logs in to the mailbox (without sending anything) and reports up or down, and a failed send reports down at once, with the number of enquiries waiting. If the service stops reporting, Kuma notices that too.
+The service can also report to two Uptime Kuma "push" monitors, so a problem reaches whoever Kuma alerts. Both are optional.
 
-1. In Kuma, add a monitor of type Push with a heartbeat interval of 600 seconds and no retries. Copy its push URL.
-2. On the server, add `KUMA_PUSH_URL='the push URL'` to `/opt/stacks/edsite/.env`.
-3. Run `sudo bash install.sh` (the compose file passes the new setting through, and creates the `enquiries` volume), or `cd /opt/stacks/edsite && sudo docker compose up -d` if `compose.yaml` there is already current.
+| Setting                 | Monitor goes down when                                                                             |
+| ----------------------- | -------------------------------------------------------------------------------------------------- |
+| `KUMA_PUSH_URL`         | the mailbox refuses a login (checked every five minutes, without sending anything) or a send fails |
+| `KUMA_WAITING_PUSH_URL` | an enquiry is waiting to be sent, or could not be sent or kept                                     |
 
-With `KUMA_PUSH_URL` unset nothing is reported, but waiting enquiries are still kept and retried. The reports hold only the kind of error and a count, never what anyone typed.
+They are separate because Kuma only alerts when a monitor changes: with a broken mailbox the first one is already down when someone's message fails. If the service stops reporting, Kuma notices that too.
+
+1. In Kuma, add a monitor of type Push for each, with a heartbeat interval of 600 seconds and no retries. Copy their push URLs.
+2. On the server, add `KUMA_PUSH_URL='the first push URL'` and `KUMA_WAITING_PUSH_URL='the second push URL'` to `/opt/stacks/edsite/.env`.
+3. Run `sudo bash install.sh` (the compose file passes the new settings through, and creates the `enquiries` volume), or `cd /opt/stacks/edsite && sudo docker compose up -d` if `compose.yaml` there is already current.
+
+With both unset nothing is reported, but waiting enquiries are still kept and retried. The reports hold only the kind of error and a count, never what anyone typed. The second monitor also comes back up if a waiting enquiry is deleted after seven days unsent.
 
 ### Domain
 

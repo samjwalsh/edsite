@@ -24,6 +24,9 @@ PASSWORD = os.environ.get("SMTP_PASSWORD", "")
 TO = os.environ.get("ENQUIRY_TO", USER)
 # An Uptime Kuma "push" monitor's address. When set, this service reports to it (see report() below). Unset: nothing is sent.
 KUMA_PUSH_URL = os.environ.get("KUMA_PUSH_URL", "")
+# A second push monitor, down while an enquiry is stuck. Kuma only alerts on a change, so this can't share the first one,
+# which is usually down already by the time someone's message fails.
+KUMA_WAITING_PUSH_URL = os.environ.get("KUMA_WAITING_PUSH_URL", "")
 CHECK_EVERY_SECONDS = 300
 # Enquiries that couldn't be emailed wait here (a Docker volume) and are retried. See save_pending().
 QUEUE_DIR = os.environ.get("QUEUE_DIR", "/queue")
@@ -121,11 +124,11 @@ def check_mailbox():
             smtp.login(USER, PASSWORD)
 
 
-def report(ok, message):
-    """Tells the Uptime Kuma push monitor that the form is working (or not). Never raises: monitoring must not break the form."""
-    if not KUMA_PUSH_URL:
+def report(push_url, ok, message):
+    """Tells an Uptime Kuma push monitor that things are fine (or not). Never raises: monitoring must not break the form."""
+    if not push_url:
         return
-    parts = urlsplit(KUMA_PUSH_URL)
+    parts = urlsplit(push_url)
     url = urlunsplit(parts._replace(query=urlencode({"status": "up" if ok else "down", "msg": message})))
     try:
         urllib.request.urlopen(url, timeout=10).close()
@@ -133,23 +136,33 @@ def report(ok, message):
         print(f"monitor report failed: {type(error).__name__}", file=sys.stderr, flush=True)
 
 
-def waiting_note():
+def waiting_count():
     count = len(waiting_files())
-    return f", {count} enquir{'y' if count == 1 else 'ies'} waiting" if count else ""
+    return f"{count} enquir{'y' if count == 1 else 'ies'} waiting" if count else ""
+
+
+def waiting_note():
+    return f", {waiting_count()}" if waiting_count() else ""
+
+
+def report_waiting():
+    """Tells the second monitor whether any enquiry is stuck."""
+    report(KUMA_WAITING_PUSH_URL, not waiting_files(), waiting_count() or "none waiting")
 
 
 def watch_mailbox():
-    """Every few minutes: log in to the mailbox, send anything that was waiting, and report to Kuma if it's set up."""
+    """Every few minutes: log in to the mailbox, send anything that was waiting, and report to whichever monitors are set up."""
     while True:
-        if KUMA_PUSH_URL or waiting_files():
+        if KUMA_PUSH_URL or KUMA_WAITING_PUSH_URL or waiting_files():
             try:
                 check_mailbox()
                 deliver_pending()
-                report(True, "OK" + waiting_note())
+                report(KUMA_PUSH_URL, True, "OK" + waiting_note())
             except (OSError, smtplib.SMTPException) as error:
                 # The type only: error text can contain addresses.
                 print(f"mailbox check failed: {type(error).__name__}", file=sys.stderr, flush=True)
-                report(False, f"mailbox login failed: {type(error).__name__}" + waiting_note())
+                report(KUMA_PUSH_URL, False, f"mailbox login failed: {type(error).__name__}" + waiting_note())
+            report_waiting()
         time.sleep(CHECK_EVERY_SECONDS)
 
 
@@ -195,7 +208,11 @@ class Handler(BaseHTTPRequestHandler):
             # The type only: error text can contain addresses.
             print(f"send failed: {type(error).__name__}", file=sys.stderr, flush=True)
             kept = save_pending(values)
-            report(False, f"send failed: {type(error).__name__}" + waiting_note() + ("" if kept else ", NOT KEPT"))
+            report(KUMA_PUSH_URL, False, f"send failed: {type(error).__name__}" + waiting_note() + ("" if kept else ", NOT KEPT"))
+            if kept:
+                report_waiting()
+            else:
+                report(KUMA_WAITING_PUSH_URL, False, "an enquiry could not be sent or kept")
             return self.reply(502, "That didn't send. Please call or email us.")
         self.reply(200, "Thanks, that's sent.")
 

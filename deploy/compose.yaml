@@ -42,6 +42,7 @@ services:
       SMTP_HOST: ${SMTP_HOST:-smtp0101.titan.email}
       ENQUIRY_TO: ${ENQUIRY_TO:-info@claimmanagementservices.ie}
       KUMA_PUSH_URL: ${KUMA_PUSH_URL:-}
+      KUMA_WAITING_PUSH_URL: ${KUMA_WAITING_PUSH_URL:-}
     volumes:
       - enquiries:/queue
     cap_drop:
