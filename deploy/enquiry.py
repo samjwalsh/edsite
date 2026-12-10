@@ -1,12 +1,19 @@
 """Emails the website's enquiry form to the business. Standard library only; nothing is saved to disk."""
 
+import glob
 import os
 import re
+import secrets
 import smtplib
 import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
 from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
 HOST = os.environ.get("SMTP_HOST", "smtp0101.titan.email")
 # 587 with STARTTLS: Hetzner blocks outgoing 25 and 465.
@@ -15,6 +22,14 @@ STARTTLS = os.environ.get("SMTP_STARTTLS", "1") == "1"
 USER = os.environ.get("SMTP_USER", "")
 PASSWORD = os.environ.get("SMTP_PASSWORD", "")
 TO = os.environ.get("ENQUIRY_TO", USER)
+# An Uptime Kuma "push" monitor's address. When set, this service reports to it (see report() below). Unset: nothing is sent.
+KUMA_PUSH_URL = os.environ.get("KUMA_PUSH_URL", "")
+CHECK_EVERY_SECONDS = 300
+# Enquiries that couldn't be emailed wait here (a Docker volume) and are retried. See save_pending().
+QUEUE_DIR = os.environ.get("QUEUE_DIR", "/queue")
+KEEP_DAYS = 7
+MAX_WAITING = 200
+queue_lock = threading.Lock()
 
 # Form field name -> label in the email. Keep in step with src/components/EnquiryForm.astro.
 FIELDS = {
@@ -45,18 +60,97 @@ def spam_reason(form, values):
     return None
 
 
-def send(values):
+def body_of(values):
+    return "\n".join(f"{label}: {values[key]}" for key, label in FIELDS.items() if values[key]) + "\n"
+
+
+def send_text(text, subject="Website enquiry"):
     mail = EmailMessage()
-    mail["Subject"] = "Website enquiry"
+    mail["Subject"] = subject
     mail["From"] = USER
     mail["To"] = TO
-    mail.set_content("\n".join(f"{label}: {values[key]}" for key, label in FIELDS.items() if values[key]) + "\n")
+    mail.set_content(text)
     with smtplib.SMTP(HOST, PORT, timeout=20) as smtp:
         if STARTTLS:
             smtp.starttls()
         if PASSWORD:
             smtp.login(USER, PASSWORD)
         smtp.send_message(mail)
+
+
+def waiting_files():
+    return sorted(glob.glob(os.path.join(QUEUE_DIR, "*.txt")))
+
+
+def save_pending(values):
+    """Keeps an enquiry that couldn't be emailed, readable by this service only, so it isn't lost. Returns whether it was kept."""
+    received = datetime.now(timezone.utc)
+    text = f"Received: {received:%Y-%m-%d %H:%M} UTC\n" + body_of(values)
+    try:
+        with queue_lock:
+            if len(waiting_files()) >= MAX_WAITING:
+                return False
+            path = os.path.join(QUEUE_DIR, f"{received:%Y%m%d-%H%M%S}-{secrets.token_hex(3)}.txt")
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, "w", encoding="utf-8") as file:
+                file.write(text)
+        return True
+    except OSError as error:
+        print(f"couldn't keep the enquiry: {type(error).__name__}", file=sys.stderr, flush=True)
+        return False
+
+
+def deliver_pending():
+    """Emails the waiting enquiries, oldest first, and deletes each once sent. Drops any older than KEEP_DAYS."""
+    with queue_lock:
+        for path in waiting_files():
+            if time.time() - os.path.getmtime(path) > KEEP_DAYS * 86400:
+                os.remove(path)
+                continue
+            with open(path, encoding="utf-8") as file:
+                send_text(file.read(), "Website enquiry (delayed)")
+            os.remove(path)
+
+
+def check_mailbox():
+    """Connects and logs in to the mailbox, without sending anything. Catches a wrong password or a blocked port."""
+    with smtplib.SMTP(HOST, PORT, timeout=20) as smtp:
+        if STARTTLS:
+            smtp.starttls()
+        if PASSWORD:
+            smtp.login(USER, PASSWORD)
+
+
+def report(ok, message):
+    """Tells the Uptime Kuma push monitor that the form is working (or not). Never raises: monitoring must not break the form."""
+    if not KUMA_PUSH_URL:
+        return
+    parts = urlsplit(KUMA_PUSH_URL)
+    url = urlunsplit(parts._replace(query=urlencode({"status": "up" if ok else "down", "msg": message})))
+    try:
+        urllib.request.urlopen(url, timeout=10).close()
+    except (OSError, urllib.error.URLError) as error:
+        print(f"monitor report failed: {type(error).__name__}", file=sys.stderr, flush=True)
+
+
+def waiting_note():
+    count = len(waiting_files())
+    return f", {count} enquir{'y' if count == 1 else 'ies'} waiting" if count else ""
+
+
+def watch_mailbox():
+    """Every few minutes: log in to the mailbox, send anything that was waiting, and report to Kuma if it's set up."""
+    while True:
+        if KUMA_PUSH_URL or waiting_files():
+            try:
+                check_mailbox()
+                deliver_pending()
+                report(True, "OK" + waiting_note())
+            except (OSError, smtplib.SMTPException) as error:
+                # The type only: error text can contain addresses.
+                print(f"mailbox check failed: {type(error).__name__}", file=sys.stderr, flush=True)
+                report(False, f"mailbox login failed: {type(error).__name__}" + waiting_note())
+        time.sleep(CHECK_EVERY_SECONDS)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -96,10 +190,12 @@ class Handler(BaseHTTPRequestHandler):
         if not USER or (STARTTLS and not PASSWORD):
             return self.reply(503, "The form isn't set up yet. Please call or email us.")
         try:
-            send(values)
+            send_text(body_of(values))
         except (OSError, smtplib.SMTPException) as error:
             # The type only: error text can contain addresses.
             print(f"send failed: {type(error).__name__}", file=sys.stderr, flush=True)
+            kept = save_pending(values)
+            report(False, f"send failed: {type(error).__name__}" + waiting_note() + ("" if kept else ", NOT KEPT"))
             return self.reply(502, "That didn't send. Please call or email us.")
         self.reply(200, "Thanks, that's sent.")
 
@@ -108,4 +204,5 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    threading.Thread(target=watch_mailbox, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("LISTEN_PORT", "8000"))), Handler).serve_forever()
