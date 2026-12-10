@@ -19,7 +19,9 @@ type Props = SEOProps;
       set:html={JSON.stringify({
         prerender: [
           {
-            where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/api/*" } }] },
+            where: {
+              and: [{ href_matches: "/*" }, { not: { href_matches: "/api/*" } }, { not: { href_matches: "/*.pdf" } }],
+            },
             eagerness: "moderate",
           },
         ],

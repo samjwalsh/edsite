@@ -24,6 +24,32 @@ const newTabLinks = {
   },
 };
 
+// The characters in the files in src/assets/fonts. Anything else is shown in the fallback font.
+const characters = (
+  "U+0020-007E U+00A0-00FF U+0131 U+0152-0153 U+02C6 U+02DA U+02DC U+2013-2014 U+2018-201A U+201C-201E " +
+  "U+2022 U+2026 U+2032-2033 U+2039-203A U+20AC U+2122 U+2190-2193 U+2212"
+).split(" ");
+
+/**
+ * @param {string} name
+ * @param {string} cssVariable
+ * @param {string} file
+ * @param {string} weight
+ * @param {string} fallback
+ */
+function font(name, cssVariable, file, weight, fallback) {
+  const variant = { src: /** @type {[string]} */ ([`./src/assets/fonts/${file}.woff2`]), weight, style: "normal" };
+  return {
+    provider: fontProviders.local(),
+    name,
+    cssVariable,
+    options: {
+      variants: /** @type {[any]} */ ([{ ...variant, unicodeRange: /** @type {[string]} */ (characters) }]),
+    },
+    fallbacks: [fallback],
+  };
+}
+
 export default defineConfig({
   site: site.url,
   trailingSlash: "never",
@@ -47,23 +73,9 @@ export default defineConfig({
           ],
     },
   },
-  // So are the fonts (no Google CDN).
+  // So are the fonts (no Google CDN). They are cut-down copies: see scripts/subset-fonts.sh.
   fonts: [
-    {
-      provider: fontProviders.fontsource(),
-      name: "Lora",
-      cssVariable: "--font-serif4",
-      weights: ["400 600"],
-      styles: ["normal"],
-      fallbacks: ["serif"],
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: "Public Sans",
-      cssVariable: "--font-public",
-      weights: ["400 800"],
-      styles: ["normal"],
-      fallbacks: ["sans-serif"],
-    },
+    font("Lora", "--font-serif4", "lora", "400 600", "serif"),
+    font("Public Sans", "--font-public", "public-sans", "400 700", "sans-serif"),
   ],
 });
