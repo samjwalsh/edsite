@@ -17,6 +17,7 @@ Marketing site for a loss assessor business. Static [Astro](https://astro.build)
 | Photos (names and descriptions)                              | `src/data/photos.ts`                                  |
 | Photo files                                                  | `src/assets/photos/<name>.jpg`                        |
 | Brand colours                                                | `src/styles/global.css` (`@theme`)                    |
+| Logo and cover pictures for Google, Apple and directories    | `brand/` (not part of the site)                       |
 
 The file name becomes the URL slug, e.g. `src/content/services/fire.md` → `/services/fire`. Frontmatter is validated by `src/content.config.ts`, so a typo fails the build instead of breaking the page. Quote frontmatter strings that contain a `:`.
 
