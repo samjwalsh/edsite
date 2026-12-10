@@ -72,7 +72,9 @@ const areas = (await getCollection("areas")).sort(byOrder);
             <a href="/fees">Fees</a>
           </li>
           <li>
-            <a href="/terms-of-business.pdf">Terms of business (PDF)</a>
+            <a href="/terms-of-business.pdf" data-astro-prefetch="false">
+              Terms of business (PDF)
+            </a>
           </li>
           <li>
             <a href="/complaints">Regulation and complaints</a>

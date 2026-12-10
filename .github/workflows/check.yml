@@ -20,6 +20,16 @@ jobs:
       - run: docker compose -f deploy/compose.yaml up -d --wait --wait-timeout 240
       - run: docker run --rm --network npm_default curlimages/curl:8.11.1 -fsS -o /dev/null http://edsite:8080/services/fire
       - run: docker run --rm --network npm_default curlimages/curl:8.11.1 -fsS -o /dev/null http://edsite-umami:3000/script.js
+      - name: Pages name their fonts for Early Hints
+        run: |
+          set -euo pipefail
+          get() { docker run --rm --network npm_default curlimages/curl:8.11.1 -fsS -o /dev/null -D - "http://edsite:8080$1"; }
+          headers=$(get /services/fire)
+          fonts=$(grep -i '^link:' <<<"$headers" | grep -o '/_astro/fonts/[^>]*')
+          test "$(wc -l <<<"$fonts")" = 2
+          for font in $fonts; do
+            if get "$font" | grep -i '^link:'; then exit 1; fi
+          done
       # The tracker is served from the site's own domain. Only its script and send address get through.
       - name: Analytics works through the site
         run: |

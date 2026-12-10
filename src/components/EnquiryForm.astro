@@ -78,6 +78,9 @@ import { site } from "../site.config";
   const button = form?.querySelector("button");
   const status = form?.querySelector<HTMLElement>(".status");
   const opened = Date.now();
+  // Counted in Umami, never with anything that was typed. Started against sent shows how many give up partway.
+  const track = (event: string) => (window as { umami?: { track: (event: string) => void } }).umami?.track(event);
+  form?.addEventListener("input", () => track("enquiry-started"), { once: true });
 
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -96,10 +99,11 @@ import { site } from "../site.config";
     );
 
     if (sent) {
-      (window as { umami?: { track: (event: string) => void } }).umami?.track("enquiry");
+      track("enquiry");
       form.reset();
       status.textContent = "Thanks, that's sent. If it can't wait, call us.";
     } else {
+      track("enquiry-failed");
       // Keep what they typed, and offer the same answers as an email.
       const body = [...form.querySelectorAll<HTMLInputElement>("input, select, textarea")]
         .filter((field) => field.name !== "website" && field.value)

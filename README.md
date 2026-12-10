@@ -84,7 +84,7 @@ visitor ─https─▶ VPS: NPM (TLS) ─Docker network─▶ edsite:8080 / edsi
 1. Edit content on a branch, open a pull request, merge it.
 2. GitHub Actions builds and publishes a new image (~2 min).
 3. The server's `edsite-update.timer` pulls it within 15 minutes. To update immediately: `sudo systemctl start edsite-update`.
-4. Cloudflare keeps pages for 10 minutes. When the update finds a new site version, `update.sh` clears Cloudflare's copy, if `CF_ZONE_ID` and `CF_API_TOKEN` are in the server's `.env` (a token that can only purge this zone's cache). Without them old pages expire on their own.
+4. Cloudflare keeps pages for a day. When the update finds a new site version, `update.sh` clears Cloudflare's copy, if `CF_ZONE_ID` and `CF_API_TOKEN` are in the server's `.env` (a token that can only purge this zone's cache). Without them, or if clearing fails, old pages stay for up to a day: clear the cache by hand.
 
 Rollback: every image is also tagged `sha-<commit>`. `git revert` and push, or pin that tag in `/opt/stacks/edsite/compose.yaml`.
 

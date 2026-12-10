@@ -68,4 +68,16 @@ const { umamiScript, websiteId } = site.analytics;
 <Font cssVariable="--font-public" preload />
 
 <script type="application/ld+json" set:html={JSON.stringify([business, ...jsonLd])} />
-{import.meta.env.PROD && websiteId && <script is:inline defer src={umamiScript} data-website-id={websiteId} />}
+{/* Chrome loads some pages in the background before anyone opens them. The tracker is only added once a page is
+    shown, so those aren't counted as visits. data-performance also records how fast pages load for real visitors. */}
+{import.meta.env.PROD && websiteId && <script is:inline define:vars={{ umamiScript, websiteId }}>
+  const track = () => {
+    const script = document.createElement("script");
+    script.src = umamiScript;
+    script.dataset.websiteId = websiteId;
+    script.dataset.performance = "true";
+    document.head.append(script);
+  };
+  if (document.prerendering) document.addEventListener("prerenderingchange", track, { once: true });
+  else track();
+</script>}
