@@ -3,5 +3,7 @@
 FROM python:3.14-alpine
 LABEL org.opencontainers.image.source="https://github.com/samjwalsh/edsite"
 COPY enquiry.py /app/enquiry.py
+# The folder for enquiries that couldn't be emailed. Owned by the service's user, so a new volume mounted here is too.
+COPY --chown=65534:65534 queue/.gitkeep /queue/.gitkeep
 USER 65534:65534
 CMD ["python", "-u", "/app/enquiry.py"]

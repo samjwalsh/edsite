@@ -42,6 +42,8 @@ services:
       SMTP_HOST: ${SMTP_HOST:-smtp0101.titan.email}
       ENQUIRY_TO: ${ENQUIRY_TO:-info@claimmanagementservices.ie}
       KUMA_PUSH_URL: ${KUMA_PUSH_URL:-}
+    volumes:
+      - enquiries:/queue
     cap_drop:
       - ALL
     security_opt:
@@ -111,6 +113,8 @@ services:
 
 volumes:
   umami-db:
+  # Enquiries the mailbox refused, until they can be sent. Deleted once sent, or after seven days.
+  enquiries:
 
 networks:
   proxy:

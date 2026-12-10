@@ -97,7 +97,7 @@ Rollback: every image is also tagged `sha-<commit>`. `git revert` and push, or p
 
 ### Contact form
 
-The form posts to `/api/enquiry`, which nginx passes to the form service (`deploy/enquiry.py`). That emails the answers through the business mailbox and keeps no copy. To switch it on:
+The form posts to `/api/enquiry`, which nginx passes to the form service (`deploy/enquiry.py`). That emails the answers through the business mailbox and keeps no copy, unless the email fails (see "Watching the form"). To switch it on:
 
 1. Copy `deploy/` to the server and run `sudo bash install.sh`.
 2. On the server, run `sudo nano /opt/stacks/edsite/.env` and add `SMTP_PASSWORD='the mailbox password'` (keep the single quotes). `SMTP_USER` and `ENQUIRY_TO` default to info@.
@@ -109,13 +109,21 @@ If it fails, `sudo docker logs edsite-enquiry` names the error. The mailbox was 
 
 ### Watching the form
 
-The form service can report to an Uptime Kuma "push" monitor, so a broken mailbox reaches whoever Kuma alerts. Every five minutes it logs in to the mailbox (without sending anything) and reports up or down, and a failed send reports down at once. If the service stops reporting, Kuma notices that too.
+If the mailbox refuses an enquiry, the service keeps it in a private folder on the server (the `enquiries` Docker volume, `/queue` in the container) instead of losing it. It retries every five minutes, emails it to `info@` with "(delayed)" in the subject once the mailbox works, and deletes it. It deletes anything still waiting after seven days. The visitor still sees "That didn't send. Please call us", because the email isn't delivered yet.
+
+To read what is waiting, for example to ring someone back before the mailbox is fixed:
+
+```sh
+sudo docker exec edsite-enquiry sh -c 'cat /queue/*.txt'
+```
+
+The service can also report to an Uptime Kuma "push" monitor, so a broken mailbox reaches whoever Kuma alerts. Every five minutes it logs in to the mailbox (without sending anything) and reports up or down, and a failed send reports down at once, with the number of enquiries waiting. If the service stops reporting, Kuma notices that too.
 
 1. In Kuma, add a monitor of type Push with a heartbeat interval of 600 seconds and no retries. Copy its push URL.
 2. On the server, add `KUMA_PUSH_URL='the push URL'` to `/opt/stacks/edsite/.env`.
-3. Run `sudo bash install.sh` (the compose file passes the new setting through), or `cd /opt/stacks/edsite && sudo docker compose up -d` if `compose.yaml` there is already current.
+3. Run `sudo bash install.sh` (the compose file passes the new setting through, and creates the `enquiries` volume), or `cd /opt/stacks/edsite && sudo docker compose up -d` if `compose.yaml` there is already current.
 
-With `KUMA_PUSH_URL` unset, nothing is reported and the form works as before. The reports hold only the kind of error, never what anyone typed.
+With `KUMA_PUSH_URL` unset nothing is reported, but waiting enquiries are still kept and retried. The reports hold only the kind of error and a count, never what anyone typed.
 
 ### Domain
 
