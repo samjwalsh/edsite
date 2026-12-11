@@ -24,7 +24,7 @@ const fullTitle = title ? (title.length > 40 ? title : `${title} | ${site.name}`
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 
-const { street, region, country } = site.address;
+const { street, locality, region, country } = site.address;
 
 // Sitewide business data so search engines can tie the site to the business listing and the Central Bank register.
 const business = {
@@ -36,12 +36,36 @@ const business = {
   description: site.description,
   url: Astro.site?.href,
   image: new URL("/og.jpg", Astro.site).href,
+  logo: new URL("/logo.png", Astro.site).href,
   telephone: ["+353 1 524 2980", "+353 87 912 2270"],
   email: site.email,
-  address: { "@type": "PostalAddress", streetAddress: street, addressRegion: region, addressCountry: country },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: street.replace(`, ${locality}`, ""),
+    addressLocality: locality,
+    addressRegion: region,
+    addressCountry: country,
+  },
+  openingHoursSpecification: site.hours
+    ? {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: site.openingHours.days,
+        opens: site.openingHours.opens,
+        closes: site.openingHours.closes,
+      }
+    : undefined,
   areaServed: { "@type": "Country", name: "Ireland" },
   identifier: { "@type": "PropertyValue", name: "Central Bank of Ireland reference", value: site.centralBankRef },
   sameAs: site.sameAs,
+};
+
+// Tells search engines what to call the site in results. Google only reads it from the home page.
+const website = Astro.url.pathname === "/" && {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.name,
+  alternateName: Astro.site?.hostname,
+  url: Astro.site?.href,
 };
 const { umamiScript, websiteId } = site.analytics;
 ---
@@ -67,7 +91,7 @@ const { umamiScript, websiteId } = site.analytics;
 <Font cssVariable="--font-serif4" preload />
 <Font cssVariable="--font-public" preload />
 
-<script type="application/ld+json" set:html={JSON.stringify([business, ...jsonLd])} />
+<script type="application/ld+json" set:html={JSON.stringify([business, ...(website ? [website] : []), ...jsonLd])} />
 {/* Chrome loads some pages in the background before anyone opens them. The tracker is only added once a page is
     shown, so those aren't counted as visits. data-performance also records how fast pages load for real visitors. */}
 {import.meta.env.PROD && websiteId && <script is:inline define:vars={{ umamiScript, websiteId }}>

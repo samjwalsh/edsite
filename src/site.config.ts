@@ -28,6 +28,8 @@ export const site = {
     country: "IE",
   },
   hours: "Monday to Friday, 8am to 9pm", // Hidden while empty.
+  // The same hours for search engines. Change both together.
+  openingHours: { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "21:00" },
 
   // Wording is fixed by Regulation 71(4) of S.I. 81/2025 and must not have anything added to it.
   regulatoryStatement: "Edmond Walsh, trading as Claim Management Services is regulated by the Central Bank of Ireland",
