@@ -1,4 +1,5 @@
 ---
+import { getImage } from "astro:assets";
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import ProseLayout from "../../layouts/ProseLayout.astro";
 
@@ -13,6 +14,9 @@ const { Content } = await render(guide);
 const { title, description, summary, photo, pubDate, updatedDate } = guide.data;
 const fmt = new Intl.DateTimeFormat("en-IE", { dateStyle: "long" });
 const business = { "@id": new URL("/#business", Astro.site).href };
+const files = import.meta.glob<{ default: ImageMetadata }>("../../assets/photos/*.jpg", { eager: true });
+const image =
+  photo && (await getImage({ src: files[`../../assets/photos/${photo}.jpg`].default, width: 1200, format: "jpg" }));
 
 const jsonLd = [
   {
@@ -20,6 +24,7 @@ const jsonLd = [
     "@type": "Article",
     headline: title,
     description,
+    image: image && new URL(image.src, Astro.site).href,
     datePublished: pubDate.toISOString(),
     dateModified: (updatedDate ?? pubDate).toISOString(),
     author: business,
