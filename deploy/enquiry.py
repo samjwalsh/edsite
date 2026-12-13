@@ -1,6 +1,8 @@
-"""Emails the website's enquiry form to the business. Standard library only; nothing is saved to disk."""
+"""Emails the website's enquiry form to the business, over SMTP or Microsoft Graph. Standard library only."""
 
 import glob
+import http.client
+import json
 import os
 import re
 import secrets
@@ -9,6 +11,7 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from email.message import EmailMessage
@@ -21,7 +24,18 @@ PORT = int(os.environ.get("SMTP_PORT", "587"))
 STARTTLS = os.environ.get("SMTP_STARTTLS", "1") == "1"
 USER = os.environ.get("SMTP_USER", "")
 PASSWORD = os.environ.get("SMTP_PASSWORD", "")
-TO = os.environ.get("ENQUIRY_TO", USER)
+# Microsoft Graph: used instead of SMTP when any GRAPH_ setting is present (README, "Sending through Microsoft 365").
+# An app registration with the Mail.Send application permission, limited to the one mailbox it sends as.
+GRAPH_TENANT_ID = os.environ.get("GRAPH_TENANT_ID", "")
+GRAPH_CLIENT_ID = os.environ.get("GRAPH_CLIENT_ID", "")
+GRAPH_CLIENT_SECRET = os.environ.get("GRAPH_CLIENT_SECRET", "")
+GRAPH_SENDER = os.environ.get("GRAPH_SENDER", "")
+GRAPH = any((GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET, GRAPH_SENDER))
+# Overridable for testing against a fake server only.
+GRAPH_LOGIN_URL = os.environ.get("GRAPH_LOGIN_URL", "https://login.microsoftonline.com").rstrip("/")
+GRAPH_API_URL = os.environ.get("GRAPH_API_URL", "https://graph.microsoft.com").rstrip("/")
+TOKEN_MARGIN_SECONDS = 300  # get a new token this long before the old one expires
+TO = os.environ.get("ENQUIRY_TO", GRAPH_SENDER if GRAPH else USER)
 # An Uptime Kuma "push" monitor's address. When set, this service reports to it (see report() below). Unset: nothing is sent.
 KUMA_PUSH_URL = os.environ.get("KUMA_PUSH_URL", "")
 # A second push monitor, down while an enquiry is stuck. Kuma only alerts on a change, so this can't share the first one,
@@ -67,7 +81,90 @@ def body_of(values):
     return "\n".join(f"{label}: {values[key]}" for key, label in FIELDS.items() if values[key]) + "\n"
 
 
+class GraphError(Exception):
+    """Microsoft's sign-in or Graph answered, but not as expected. The message is a short fixed reason, never addresses."""
+
+
+def error_name(error):
+    """What the log and Kuma may show: the error's type, and the HTTP status if there is one. Never its text."""
+    if isinstance(error, GraphError):
+        return f"GraphError ({error})"
+    status = getattr(error, "code", None)
+    return f"{type(error).__name__} {status}" if isinstance(status, int) else type(error).__name__
+
+
+# Every way a send or a mailbox check can fail. urllib's HTTPError and URLError are OSErrors; a reply cut short is an
+# http.client.HTTPException.
+SEND_ERRORS = (OSError, smtplib.SMTPException, http.client.HTTPException, GraphError)
+
+token_lock = threading.Lock()
+token_cache = {"token": "", "expires": 0.0}
+
+
+def graph_token(fresh=False):
+    """An app-only access token for Graph (client credentials), kept until shortly before it expires."""
+    with token_lock:
+        if not fresh and token_cache["token"] and time.time() < token_cache["expires"]:
+            return token_cache["token"]
+        data = urlencode(
+            {
+                "grant_type": "client_credentials",
+                "client_id": GRAPH_CLIENT_ID,
+                "client_secret": GRAPH_CLIENT_SECRET,
+                "scope": "https://graph.microsoft.com/.default",
+            }
+        ).encode()
+        url = f"{GRAPH_LOGIN_URL}/{GRAPH_TENANT_ID}/oauth2/v2.0/token"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=20) as response:
+                answer = json.load(response)
+            token, lifetime = answer["access_token"], int(answer["expires_in"])
+        except urllib.error.HTTPError as error:
+            # 400 or 401: a wrong tenant, app or secret, or the secret has expired.
+            raise GraphError(f"sign-in refused, HTTP {error.code}") from None
+        except (ValueError, KeyError, TypeError):
+            raise GraphError("sign-in answer unreadable") from None
+        token_cache["token"] = token
+        token_cache["expires"] = time.time() + lifetime - TOKEN_MARGIN_SECONDS
+        return token
+
+
+def graph_send(text, subject):
+    message = {
+        "message": {
+            "subject": subject,
+            "body": {"contentType": "Text", "content": text},
+            "toRecipients": [{"emailAddress": {"address": TO}}],
+        },
+        "saveToSentItems": False,
+    }
+    request = urllib.request.Request(
+        f"{GRAPH_API_URL}/v1.0/users/{urllib.parse.quote(GRAPH_SENDER, safe='@')}/sendMail",
+        data=json.dumps(message).encode(),
+        headers={"Authorization": f"Bearer {graph_token()}", "Content-Type": "application/json"},
+    )
+    try:
+        response = urllib.request.urlopen(request, timeout=20)
+    except urllib.error.HTTPError as error:
+        if error.code == 401:  # the token was refused: get a new one next time
+            with token_lock:
+                token_cache["token"] = ""
+        raise
+    with response:
+        if response.status != 202:
+            raise GraphError(f"sendMail answered {response.status}")
+
+
+def configured():
+    """Whether there is enough in the environment to try sending."""
+    if GRAPH:
+        return all((GRAPH_TENANT_ID, GRAPH_CLIENT_ID, GRAPH_CLIENT_SECRET, GRAPH_SENDER, TO))
+    return bool(USER) and not (STARTTLS and not PASSWORD)
+
+
 def send_text(text, subject="Website enquiry"):
+    if GRAPH:
+        return graph_send(text, subject)
     mail = EmailMessage()
     mail["Subject"] = subject
     mail["From"] = USER
@@ -116,7 +213,16 @@ def deliver_pending():
 
 
 def check_mailbox():
-    """Connects and logs in to the mailbox, without sending anything. Catches a wrong password or a blocked port."""
+    """Connects and logs in to the mailbox, without sending anything. Catches a wrong password or a blocked port.
+
+    Graph: gets a new token (not the cached one), which catches a wrong tenant or app, or a secret that is wrong,
+    expired or deleted. It goes no further: Mail.Send allows no read-only call on the mailbox, and a read permission
+    added just for this check would let the app read the mail. A send refused for the mailbox shows up as a failed send."""
+    if GRAPH:
+        if not configured():
+            raise GraphError("Graph settings incomplete")
+        graph_token(fresh=True)
+        return
     with smtplib.SMTP(HOST, PORT, timeout=20) as smtp:
         if STARTTLS:
             smtp.starttls()
@@ -158,10 +264,10 @@ def watch_mailbox():
                 check_mailbox()
                 deliver_pending()
                 report(KUMA_PUSH_URL, True, "OK" + waiting_note())
-            except (OSError, smtplib.SMTPException) as error:
+            except SEND_ERRORS as error:
                 # The type only: error text can contain addresses.
-                print(f"mailbox check failed: {type(error).__name__}", file=sys.stderr, flush=True)
-                report(KUMA_PUSH_URL, False, f"mailbox login failed: {type(error).__name__}" + waiting_note())
+                print(f"mailbox check failed: {error_name(error)}", file=sys.stderr, flush=True)
+                report(KUMA_PUSH_URL, False, f"mailbox login failed: {error_name(error)}" + waiting_note())
             report_waiting()
         time.sleep(CHECK_EVERY_SECONDS)
 
@@ -200,15 +306,15 @@ class Handler(BaseHTTPRequestHandler):
         if reason:
             print(f"rejected: {reason}", file=sys.stderr, flush=True)
             return self.reply(400, "That couldn't be sent. Please call or email us.")
-        if not USER or (STARTTLS and not PASSWORD):
+        if not configured():
             return self.reply(503, "The form isn't set up yet. Please call or email us.")
         try:
             send_text(body_of(values))
-        except (OSError, smtplib.SMTPException) as error:
+        except SEND_ERRORS as error:
             # The type only: error text can contain addresses.
-            print(f"send failed: {type(error).__name__}", file=sys.stderr, flush=True)
+            print(f"send failed: {error_name(error)}", file=sys.stderr, flush=True)
             kept = save_pending(values)
-            report(KUMA_PUSH_URL, False, f"send failed: {type(error).__name__}" + waiting_note() + ("" if kept else ", NOT KEPT"))
+            report(KUMA_PUSH_URL, False, f"send failed: {error_name(error)}" + waiting_note() + ("" if kept else ", NOT KEPT"))
             if kept:
                 report_waiting()
             else:
@@ -221,5 +327,6 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    print(f"sending through {'Microsoft Graph' if GRAPH else 'SMTP'}", file=sys.stderr, flush=True)
     threading.Thread(target=watch_mailbox, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("LISTEN_PORT", "8000"))), Handler).serve_forever()
