@@ -5,7 +5,7 @@ export const site = {
   // While false, every page is noindex so the staging copy can't compete with the real domain.
   live: true,
 
-  url: "https://claimmanagementservices.ie",
+  url: "https://cmsla.ie",
   name: "Claim Management Services",
   legalName: "Edmond Walsh",
   homeTitle: "Claim Management Services | Loss Assessor in Ireland",
@@ -18,7 +18,7 @@ export const site = {
   mobileHref: "tel:+353879122270",
   textHref: "sms:+353879122270",
   whatsappHref: "https://wa.me/353879122270",
-  email: "info@claimmanagementservices.ie",
+  email: "info@cmsla.ie",
 
   address: {
     street: "Johnstown Avenue, Kilpedder",

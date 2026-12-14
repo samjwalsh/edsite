@@ -1,6 +1,6 @@
 # Notes for agents
 
-The website of Claim Management Services, a loss assessor in Ireland. Live at https://claimmanagementservices.ie.
+The website of Claim Management Services, a loss assessor in Ireland. Live at https://cmsla.ie (the older claimmanagementservices.ie redirects to it).
 [README.md](README.md) explains the layout, content, deployment and contact form. Read it first.
 
 ## Private notes
