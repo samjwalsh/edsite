@@ -134,7 +134,7 @@ With both unset nothing is reported, but waiting enquiries are still kept and re
 
 ### Domain
 
-`claimmanagementservices.ie` serves the site, `www.` redirects to it, and `stats.` is Umami (the site loads Umami's tracker through its own address, `/u/script.js`, so `stats.` is only for signing in to the dashboard). Each has an A record pointing at the server and its own entry and certificate in NPM. The domain's MX and TXT records run the email: leave them alone.
+`cmsla.ie` serves the site, `www.` redirects to it, and `stats.` is Umami (the site loads Umami's tracker through its own address, `/u/script.js`, so `stats.` is only for signing in to the dashboard). Each has an A record pointing at the server and its own entry and certificate in NPM. The old domain, `claimmanagementservices.ie`, is kept for good: Cloudflare redirects it to the same page on `cmsla.ie`, and it still receives email (as an alias on the same mailbox). Never let it lapse: old links, printed terms and account logins use it. The domain's MX and TXT records run the email: leave them alone.
 
 The previous WordPress addresses (`/2015/?page_id=…`) are redirected in `nginx.conf`.
 

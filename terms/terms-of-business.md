@@ -18,7 +18,7 @@ Further information about our regulatory status, the legislation that applies an
 
 ## 2. Fees
 
-There is no charge for our first call and visit. Our schedule of fees is on our website at [claimmanagementservices.ie/fees](https://claimmanagementservices.ie/fees).
+There is no charge for our first call and visit. Our schedule of fees is on our website at [cmsla.ie/fees](https://cmsla.ie/fees).
 
 Our fee for loss assessing is a percentage of the settlement. We will explain it at the first visit and confirm it in writing before we start work for you.
 
