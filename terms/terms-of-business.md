@@ -8,7 +8,7 @@ date: "Effective 9 December 2026"
 
 Edmond Walsh T/A Claim Management Services is registered with the Central Bank of Ireland (reference number C48645) as an insurance, reinsurance or ancillary insurance intermediary under the European Union (Insurance Distribution) Regulations 2018 (S.I. No. 229 of 2018), as amended. You can check the entry on the [Central Bank register](https://registers.centralbank.ie/FirmDataPage.aspx?firmReferenceNumber=C48645).
 
-Our address is Johnstown Avenue, Kilpedder, Co. Wicklow. You can call 01 524 2980 or 087 912 2270, or email [info@cmsla.ie](mailto:info@cmsla.ie).
+Our address is Johnstown Avenue, Kilpedder, Co. Wicklow. You can call 01 524 2980 or 087 912 2270, or email [info@claimmanagementservices.ie](mailto:info@claimmanagementservices.ie).
 
 We are required to comply with all applicable legislation, regulatory requirements and Central Bank of Ireland codes and regulations, including the Consumer Protection Code 2025, which came into effect on 24 March 2026, together with the applicable Standards for Business and Consumer Protection Regulations.
 
@@ -62,11 +62,11 @@ The data may include personal details, policy and claim information, photographs
 
 Where necessary to handle and progress your claim, to comply with the law or to protect your interests, we may share relevant information with insurance companies, loss adjusters, brokers, solicitors, surveyors, engineers, contractors, experts and other professionals appointed for the claim. We do not share it otherwise, except where the law requires.
 
-We keep claim records for 6 years after the claim closes. Your data is handled under the General Data Protection Regulation (GDPR) and the Data Protection Act 2018. You can ask for a copy of the data we hold about you and use the other rights those laws give you by contacting [info@cmsla.ie](mailto:info@cmsla.ie). If you are unhappy with how we handle your data, you can complain to the [Data Protection Commission](https://www.dataprotection.ie).
+We keep claim records for 6 years after the claim closes. Your data is handled under the General Data Protection Regulation (GDPR) and the Data Protection Act 2018. You can ask for a copy of the data we hold about you and use the other rights those laws give you by contacting [info@claimmanagementservices.ie](mailto:info@claimmanagementservices.ie). If you are unhappy with how we handle your data, you can complain to the [Data Protection Commission](https://www.dataprotection.ie).
 
 ## 6. Complaints
 
-We operate a written complaints procedure so that any complaint is handled fairly, promptly and effectively. To make a complaint, call 01 524 2980, email [info@cmsla.ie](mailto:info@cmsla.ie) or write to Johnstown Avenue, Kilpedder, Co. Wicklow.
+We operate a written complaints procedure so that any complaint is handled fairly, promptly and effectively. To make a complaint, call 01 524 2980, email [info@claimmanagementservices.ie](mailto:info@claimmanagementservices.ie) or write to Johnstown Avenue, Kilpedder, Co. Wicklow.
 
 1. **Acknowledgement:** we will acknowledge your complaint in writing within five working days.
 2. **Progress updates:** a nominated representative of our business will give you a written update every 20 working days.
