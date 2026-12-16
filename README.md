@@ -138,6 +138,8 @@ With both unset nothing is reported, but waiting enquiries are still kept and re
 
 The previous WordPress addresses (`/2015/?page_id=…`) are redirected in `nginx.conf`.
 
+`/review` is a short address that redirects to the business's Google review page (in `nginx.conf`). If Google ever gives a new review link, change it there.
+
 ### Backups
 
 The site is fully rebuildable from git. Only Umami's Postgres data holds state:
