@@ -18,7 +18,7 @@ export const site = {
   mobileHref: "tel:+353879122270",
   textHref: "sms:+353879122270",
   whatsappHref: "https://wa.me/353879122270",
-  email: "info@claimmanagementservices.ie",
+  email: "info@cmsla.ie",
 
   address: {
     street: "Johnstown Avenue, Kilpedder",

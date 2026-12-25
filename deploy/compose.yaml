@@ -37,10 +37,10 @@ services:
     restart: unless-stopped
     read_only: true
     environment:
-      SMTP_USER: ${SMTP_USER:-info@claimmanagementservices.ie}
+      SMTP_USER: ${SMTP_USER:-info@cmsla.ie}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_HOST: ${SMTP_HOST:-smtp0101.titan.email}
-      ENQUIRY_TO: ${ENQUIRY_TO:-info@claimmanagementservices.ie}
+      ENQUIRY_TO: ${ENQUIRY_TO:-info@cmsla.ie}
       # Microsoft Graph instead of SMTP, when set (README, "Sending through Microsoft 365").
       GRAPH_TENANT_ID: ${GRAPH_TENANT_ID:-}
       GRAPH_CLIENT_ID: ${GRAPH_CLIENT_ID:-}
